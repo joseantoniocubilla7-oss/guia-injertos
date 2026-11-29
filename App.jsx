@@ -851,47 +851,8 @@ function Papers() {
               </div>
               <span className="flex items-center gap-1" style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.75rem", color: COLORS.blue }}>
                 Ver original <ExternalLink size={12} />
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export default function App() {
-  const [view, setView] = useState("inicio");
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const renderView = () => {
-    switch (view) {
-      case "tecnicas":
-        return <Tecnicas />;
-      case "calculadora":
-        return <Calculadora />;
-      case "implantes":
-        return <Implantes />;
-      case "papers":
-        return <Papers />;
-      default:
-        return <Inicio setView={setView} />;
-    }
-  };
-
-  return (
-    <div style={{ background: COLORS.bg, minHeight: "600px", fontFamily: "'IBM Plex Sans',sans-serif" }} className="flex relative">
-      <style>{FONTS}</style>
-      <Sidebar view={view} setView={setView} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      {mobileOpen && <div className="fixed inset-0 bg-black/50 z-10 md:hidden" onClick={() => setMobileOpen(false)} />}
-      <div className="flex-1 min-w-0">
-        <div className="md:hidden flex items-center justify-between p-4" style={{ borderBottom: `1px solid ${COLORS.border}` }}>
-          <button onClick={() => setMobileOpen(true)} style={{ color: COLORS.text }}>
-            <Menu size={22} />
-          </button>
-          <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, color: COLORS.text, fontSize: "0.95rem" }}>
-            Injerta
-          </span>
+              
+              
           <div style={{ width: "22px" }} />
         </div>
         <div className="p-6 md:p-10 max-w-4xl">{renderView()}</div>
