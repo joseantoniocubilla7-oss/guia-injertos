@@ -393,7 +393,16 @@ const PAPERS = [
     nuevo: true,
     resumen: "Metaanálisis con Camilo Helito como coautor: la aumentación con cinta de sutura sobre injerto de isquiotibiales muestra menor tasa de falla que la técnica sin aumentar, con tasas de complicación similares.",
   },
-// AGENTE: agregar nuevos papers arriba de esta línea
+  {
+    titulo: "Reconstrucción de ligamento cruzado anterior con tenodesis extraarticular lateral mejora la fuerza y grosor del cuádriceps en los primeros 9 meses, predominantemente en el vasto intermedio",
+    revista: "The Knee",
+    fecha: "2026 Dec",
+    tags: ["lca", "tenodesis extraarticular", "cuádriceps", "rehabilitación"],
+    nuevo: true,
+    resumen: "La adición de tenodesis extraarticular lateral a la reconstrucción del ligamento cruzado anterior favorece la recuperación temprana de la fuerza y la hipertrofia muscular del cuádriceps, con énfasis en el vasto intermedio durante los primeros 9 meses postoperatorios. Este hallazgo sugiere que la estabilización adicional podría optimizar la rehabilitación neuromuscular en fases tempranas tras la reconstrucción ligamentaria.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42623902/",
+  },
+  // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
   function Sidebar({ view, setView, mobileOpen, setMobileOpen }) {
