@@ -149,6 +149,7 @@ def create_issue_for_paper(paper, fuente_autor=None):
         "fecha": paper["fecha"],
         "tags": paper["tags"],
         "resumen": paper["resumen"],
+        "url": paper["url"],
         "nuevo": True,
     }
 
