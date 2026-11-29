@@ -66,6 +66,21 @@ def main():
 
     paper = json.loads(match.group(1))
 
+    # Protección: no publicar borradores con resumen fallido o sin revisar.
+    resumen = paper.get("resumen", "")
+    if resumen.startswith("[Error") or resumen.startswith("[Revisar manualmente"):
+        api_request(
+            f"https://api.github.com/repos/{GITHUB_REPOSITORY}/issues/{issue_number}/comments",
+            method="POST",
+            payload={
+                "body": (
+                    "⛔ Este borrador tiene el resumen sin generar (" + resumen[:80] + "). "
+                    "No lo publiqué. Cerralo y esperá a la próxima corrida con la API key corregida."
+                )
+            },
+        )
+        return
+
     # Armar el bloque de texto JS para insertar en el array PAPERS
     tags_js = ", ".join(json.dumps(t, ensure_ascii=False) for t in paper.get("tags", []))
     entry = (
@@ -76,6 +91,7 @@ def main():
         f"    tags: [{tags_js}],\n"
         f"    nuevo: true,\n"
         f"    resumen: {json.dumps(paper['resumen'], ensure_ascii=False)},\n"
+        f"    url: {json.dumps(paper.get('url', ''), ensure_ascii=False)},\n"
         "  },\n"
     )
 
