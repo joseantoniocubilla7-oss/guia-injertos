@@ -501,6 +501,15 @@ const PAPERS = [
     resumen: "La técnica de injerto trenzado de triple banda produjo injertos de mayor diámetro y mejores puntuaciones funcionales (IKDC y Lysholm) en seguimiento a medio plazo en comparación con la técnica convencional de cuádruple banda, manteniendo ventaja funcional incluso después de ajustar por diámetro del injerto, lo que sugiere una ventaja estructural independiente del grosor.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42616116/",
   },
+    {
+    titulo: "Índice de amplitud intercondílea y fracaso del injerto en reconstrucción de ligamento cruzado anterior: estudio de cohorte retrospectivo",
+    revista: "The Knee",
+    fecha: "2026 Dec",
+    tags: ["lca", "fracaso del injerto", "amplitud intercondílea", "diámetro del injerto"],
+    nuevo: true,
+    resumen: "El índice de amplitud intercondílea no se asoció significativamente con fracaso del injerto en reconstrucción de LCA, mientras que la edad menor y el diámetro más pequeño del injerto tibial fueron factores independientemente asociados al fracaso. La selección adecuada del tamaño del injerto y procedimientos complementarios como la tenodesis extraarticular lateral pueden considerarse en pacientes de alto riesgo.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42641205/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
