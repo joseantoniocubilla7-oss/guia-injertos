@@ -510,6 +510,15 @@ const PAPERS = [
     resumen: "El índice de amplitud intercondílea no se asoció significativamente con fracaso del injerto en reconstrucción de LCA, mientras que la edad menor y el diámetro más pequeño del injerto tibial fueron factores independientemente asociados al fracaso. La selección adecuada del tamaño del injerto y procedimientos complementarios como la tenodesis extraarticular lateral pueden considerarse en pacientes de alto riesgo.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42641205/",
   },
+    {
+    titulo: "Reconstrucción del ligamento cruzado anterior con injerto de recto femoral cuádruple y fijación con botón suspensorio",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Nov 23",
+    tags: ["LCA", "recto femoral", "autoinjerto", "fijación suspensoria"],
+    nuevo: true,
+    resumen: "Se presenta una técnica quirúrgica reproducible para reconstrucción del LCA utilizando autoinjerto de recto femoral cuádruple, que permite obtener diámetros de injerto comparables o superiores a los constructos de isquiotibiales tradicionales, preservando estructuras profundas del cuádriceps. Esta alternativa ofrece una opción con potencial biomecánico e integración biológica favorable, reduciendo la morbilidad del sitio donante.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43075503/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
