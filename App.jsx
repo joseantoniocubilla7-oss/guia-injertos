@@ -465,6 +465,15 @@ const PAPERS = [
     resumen: "Pacientes sometidos a reconstrucción del LCA combinada con restauración cartilaginosa muestran mejora general en función de rodilla, dolor y actividad, aunque la confianza en la magnitud de estos efectos es limitada por la heterogeneidad sustancial, diseños predominantemente observacionales y comparaciones pre-post sin control. La tasa de retorno al deporte fue de 83,6%, con mayores efectos en cohorts de injerto osteocondral autólogo y reoperaciones reportadas solo en grupos de implante de condrocitos autólogos.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43103023/",
   },
+    {
+    titulo: "La recuperación de la fuerza muscular absoluta preoperatoria en cuádriceps e isquiotibiales al momento del retorno al deporte no afectó la tasa de segunda lesión de ligamento cruzado anterior: estudio de registro",
+    revista: "BMC sports science, medicine & rehabilitation",
+    fecha: "2026 Nov 28",
+    tags: ["LCA", "fuerza muscular", "retorno al deporte", "lesión recurrente"],
+    nuevo: true,
+    resumen: "En 190 pacientes sometidos a reconstrucción de LCA, la recuperación de ≥90% de la fuerza muscular absoluta preoperatoria en cuádriceps e isquiotibiales al retorno al deporte no mostró diferencias significativas en la tasa de segunda lesión de LCA (16,3% de incidencia global). Este hallazgo sugiere que otros factores biomecánicos y neuromusculares más allá de la fuerza absoluta pueden ser relevantes para la prevención de lesiones recurrentes.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43106637/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
