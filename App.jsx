@@ -456,6 +456,15 @@ const PAPERS = [
     resumen: "La cirugía revisional del ligamento cruzado anterior requiere evaluación integral de múltiples factores contribuyentes a la sobrecarga del injerto e inestabilidad persistente, incluyendo laxitud rotatoria, inestabilidad del lado medial, pendiente tibial posterior aumentada y deficiencia meniscal. Esta aproximación comprehensiva difiere significativamente de la reconstrucción primaria y es esencial para el éxito quirúrgico.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43076651/",
   },
+    {
+    titulo: "Resultados clínicos después de reconstrucción del ligamento cruzado anterior combinada con restauración del cartílago: revisión sistemática con síntesis narrativa y metaanálisis exploratorio",
+    revista: "The Knee",
+    fecha: "2026 Nov 27",
+    tags: ["LCA", "cartílago articular", "restauración cartilaginosa", "resultados clínicos"],
+    nuevo: true,
+    resumen: "Pacientes sometidos a reconstrucción del LCA combinada con restauración cartilaginosa muestran mejora general en función de rodilla, dolor y actividad, aunque la confianza en la magnitud de estos efectos es limitada por la heterogeneidad sustancial, diseños predominantemente observacionales y comparaciones pre-post sin control. La tasa de retorno al deporte fue de 83,6%, con mayores efectos en cohorts de injerto osteocondral autólogo y reoperaciones reportadas solo en grupos de implante de condrocitos autólogos.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43103023/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
