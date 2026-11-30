@@ -429,6 +429,15 @@ const PAPERS = [
     resumen: "Se describe una técnica de reparación meniscal que combina fijación inicial all-inside con suturas adicionales outside-in utilizando el extremo libre del implante, logrando múltiples puntos de fijación desde un único dispositivo de manera segura y costo-efectiva. Esta estrategia híbrida expande la aplicabilidad de las técnicas de sutura continua y potencialmente mejora la estabilidad biomecánica en la preservación meniscal.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42831213/",
   },
+    {
+    titulo: "La tenodesis extraarticular lateral en la reconstrucción del ligamento cruzado anterior mejora la fuerza y el grosor del cuádriceps en los primeros 9 meses, con predominio en el vasto intermedio",
+    revista: "The Knee",
+    fecha: "2026 Dec",
+    tags: ["LCA", "tenodesis extraarticular", "cuádriceps", "atrofia muscular"],
+    nuevo: true,
+    resumen: "La adición de tenodesis extraarticular lateral a la reconstrucción del ligamento cruzado anterior acelera la recuperación de la fuerza y el grosor del cuádriceps entre los 3 y 9 meses postoperatorios, particularmente en el vasto intermedio, sin diferencias significativas en las puntuaciones funcionales IKDC. Esta técnica ofrece una ventaja biomecánica en la restauración precoz de la masa muscular del cuádriceps durante el primer año de rehabilitación.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42623902/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
