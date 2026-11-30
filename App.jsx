@@ -420,6 +420,15 @@ const PAPERS = [
     resumen: "El preempapado de injertos con vancomicina se asocia con menores tasas de artritis séptica después de reconstrucción del ligamento cruzado anterior, particularmente con autoinjertos de isquiotibiales, aunque la evidencia clínica es predominantemente observacional y limitada para otros tipos de injertos. Su uso debe considerarse como complemento a la profilaxis sistémica estándar dentro de protocolos estandarizados, sin reemplazar medidas establecidas de prevención de infecciones.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42998406/",
   },
+    {
+    titulo: "Técnica Híbrida Secuencial de Sutura Meniscal",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Nov",
+    tags: ["menisco", "sutura continua", "reparación meniscal", "técnica híbrida"],
+    nuevo: true,
+    resumen: "Se describe una técnica de reparación meniscal que combina fijación inicial all-inside con suturas adicionales outside-in utilizando el extremo libre del implante, logrando múltiples puntos de fijación desde un único dispositivo de manera segura y costo-efectiva. Esta estrategia híbrida expande la aplicabilidad de las técnicas de sutura continua y potencialmente mejora la estabilidad biomecánica en la preservación meniscal.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42831213/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
