@@ -1,20 +1,126 @@
-import React, { useState, useMemo } from "react";
-import { Home, Layers, Ruler, BookOpen, FlaskConical, ChevronDown, ChevronRight, Tag, ExternalLink, Menu, X } from "lucide-react";
+import React, { useState, useMemo, useEffect } from "react";
+import { ExternalLink, ArrowRight, Plus, Minus } from "lucide-react";
 
-const COLORS = {
-  bg: "#0F2624",
-  surface: "#17362F",
-  surface2: "#1F423B",
-  border: "#2C5A4F",
-  text: "#EDE7DA",
-  textDim: "#93AFA4",
-  blue: "#63A9AE",
-  rust: "#C4693F",
-  bone: "#D9CFB8",
+/* Paleta: paño quirúrgico, tinta verde, tendón, y violeta de marcador para las medidas */
+const C = {
+  page: "#EAF1EE",
+  paper: "#F8FAF7",
+  drape: "#DDE9E5",
+  line: "#C6D8D2",
+  lineDeep: "#AFC6BE",
+  ink: "#11312B",
+  inkSoft: "#4C6861",
+  green: "#2B6A5C",
+  greenDeep: "#1D4A40",
+  tendon: "#EADBBB",
+  tendonLight: "#F6EBD3",
+  tendonShade: "#CDB88B",
+  bone: "#F4EDDC",
+  boneShade: "#D6C79F",
+  violet: "#5B3E9C",
+  violetSoft: "#ECE6F7",
+  suture: "#2F6DB5",
+  steel: "#A3B5B2",
+  steelDark: "#6B8480",
 };
 
-const FONTS = `
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600&display=swap');
+
+.gi-app { min-height: 100vh; background: ${C.page}; color: ${C.ink}; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
+.gi-app * { box-sizing: border-box; }
+.gi-app button { font-family: inherit; cursor: pointer; }
+.gi-app :focus-visible { outline: 2px solid ${C.violet}; outline-offset: 2px; }
+.gi-display { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em; }
+
+.gi-header { position: sticky; top: 0; z-index: 20; background: rgba(248,250,247,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid ${C.line}; }
+.gi-header-in { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.gi-brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: ${C.ink}; }
+.gi-brand-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+.gi-nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.gi-nav::-webkit-scrollbar { display: none; }
+.gi-nav button { background: none; border: 0; padding: 8px 14px; border-radius: 10px; font-size: 0.93rem; font-weight: 500; color: ${C.inkSoft}; white-space: nowrap; }
+.gi-nav button:hover { background: ${C.drape}; color: ${C.ink}; }
+.gi-nav button[aria-current="page"] { background: ${C.green}; color: #fff; font-weight: 600; }
+@media (max-width: 640px) { .gi-nav { margin-left: 0; width: 100%; justify-content: space-between; } .gi-nav button { padding: 8px 9px; font-size: 0.86rem; } .gi-header-in { gap: 6px; } }
+
+.gi-main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
+
+.gi-hero { display: grid; gap: 28px; align-items: center; grid-template-columns: 1fr; padding: 8px 0 12px; }
+@media (min-width: 920px) { .gi-hero { grid-template-columns: 0.92fr 1.08fr; gap: 44px; padding: 28px 0 20px; } }
+.gi-h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(2.3rem, 5.2vw, 3.7rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0; }
+.gi-lead { color: ${C.inkSoft}; font-size: 1.1rem; max-width: 46ch; margin: 18px 0 0; }
+.gi-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.gi-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 12px 18px; font-weight: 600; font-size: 0.97rem; border: 1.5px solid ${C.green}; }
+.gi-btn-primary { background: ${C.green}; color: #fff; }
+.gi-btn-primary:hover { background: ${C.greenDeep}; }
+.gi-btn-ghost { background: transparent; color: ${C.green}; }
+.gi-btn-ghost:hover { background: ${C.drape}; }
+.gi-hero-plate { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid ${C.lineDeep}; }
+.gi-graft { animation: gi-in 1.1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes gi-in { from { transform: translate(-34px,-22px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gi-graft { animation: none; } }
+
+.gi-section { margin-top: 52px; }
+.gi-h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin: 0; }
+.gi-sub { color: ${C.inkSoft}; margin: 6px 0 0; max-width: 60ch; }
+
+.gi-grid { display: grid; gap: 16px; margin-top: 22px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.gi-card { background: ${C.paper}; border: 1px solid ${C.line}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; text-align: left; }
+.gi-card-btn { background: ${C.paper}; border: 1px solid ${C.line}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; color: inherit; transition: border-color .15s; }
+.gi-card-btn:hover { border-color: ${C.green}; }
+.gi-plate, .gi-implant { display: block; width: 100%; height: auto; }
+.gi-card-body { padding: 16px 18px 18px; }
+.gi-card-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
+.gi-card-text { color: ${C.inkSoft}; font-size: 0.93rem; margin: 6px 0 0; }
+
+.gi-chip { display: inline-block; border-radius: 999px; padding: 4px 11px; font-size: 0.8rem; font-weight: 600; background: ${C.violetSoft}; color: ${C.violet}; }
+.gi-chip-plain { background: ${C.drape}; color: ${C.inkSoft}; font-weight: 500; }
+.gi-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.gi-filter { border-radius: 999px; padding: 7px 14px; font-size: 0.87rem; font-weight: 500; border: 1px solid ${C.line}; background: ${C.paper}; color: ${C.inkSoft}; }
+.gi-filter:hover { border-color: ${C.green}; color: ${C.ink}; }
+.gi-filter[aria-pressed="true"] { background: ${C.green}; border-color: ${C.green}; color: #fff; }
+
+.gi-open { grid-column: 1 / -1; }
+.gi-open-in { display: grid; grid-template-columns: 1fr; }
+.gi-open-left { padding: 14px; display: grid; gap: 14px; align-content: start; }
+.gi-open-left .gi-plate { border-radius: 12px; }
+.gi-grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+@media (min-width: 820px) { .gi-open-in { grid-template-columns: 0.9fr 1.1fr; } .gi-open-left { padding: 14px; display: grid; gap: 14px; align-content: start; } .gi-open-left .gi-plate { border-radius: 12px; } }
+.gi-steps { list-style: none; counter-reset: s; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.gi-steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 12px; font-size: 0.97rem; }
+.gi-steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: ${C.violetSoft}; color: ${C.violet}; font-weight: 700; display: grid; place-items: center; font-size: 0.85rem; }
+.gi-tip { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: ${C.tendonLight}; border: 1px solid ${C.tendon}; font-size: 0.93rem; }
+
+.gi-calc { display: grid; gap: 22px; margin-top: 22px; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .gi-calc { grid-template-columns: 1fr 1fr; } }
+.gi-panel { background: ${C.paper}; border: 1px solid ${C.line}; border-radius: 16px; padding: 22px; }
+.gi-label { font-weight: 600; font-size: 0.95rem; display: flex; justify-content: space-between; }
+.gi-range { width: 100%; margin: 10px 0 22px; accent-color: ${C.green}; }
+.gi-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid ${C.line}; gap: 12px; }
+.gi-row b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.1rem; }
+.gi-row-main b { font-size: 1.9rem; color: ${C.violet}; }
+.gi-note { margin-top: 18px; font-size: 0.88rem; color: ${C.inkSoft}; }
+
+.gi-impl { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; background: ${C.paper}; border: 1px solid ${C.line}; border-radius: 16px; }
+.gi-impl-cols { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .gi-impl-cols { grid-template-columns: 1fr 1fr; } }
+.gi-pro { border-left: 3px solid ${C.green}; padding-left: 10px; font-size: 0.92rem; }
+.gi-con { border-left: 3px solid ${C.violet}; padding-left: 10px; font-size: 0.92rem; }
+.gi-mini { display: block; font-size: 0.76rem; font-weight: 700; color: ${C.inkSoft}; margin-bottom: 2px; }
+
+.gi-papers { display: grid; gap: 14px; margin-top: 22px; }
+.gi-paper { background: ${C.paper}; border: 1px solid ${C.line}; border-left: 4px solid ${C.line}; border-radius: 14px; padding: 18px 20px; }
+.gi-paper-new { border-left-color: ${C.violet}; }
+.gi-paper h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 1.08rem; line-height: 1.3; margin: 0; letter-spacing: -0.01em; }
+.gi-meta { color: ${C.green}; font-weight: 600; font-size: 0.86rem; margin-top: 6px; }
+.gi-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; color: ${C.violet}; text-decoration: none; margin-top: 12px; }
+.gi-link:hover { text-decoration: underline; }
+.gi-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+.gi-latest { display: grid; gap: 12px; margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+.gi-foot { margin-top: 64px; padding-top: 22px; border-top: 1px solid ${C.lineDeep}; color: ${C.inkSoft}; font-size: 0.88rem; max-width: 70ch; }
 `;
 
 const LIGAMENTOS = [
@@ -26,16 +132,6 @@ const LIGAMENTOS = [
   { id: "otras", label: "Otras aumentaciones" },
 ];
 
-function Stitch() {
-  return (
-    <svg width="100%" height="14" viewBox="0 0 400 14" preserveAspectRatio="none" style={{ display: "block", opacity: 0.55 }}>
-      <line x1="0" y1="7" x2="400" y2="7" stroke={COLORS.blue} strokeWidth="1" strokeDasharray="10 8" />
-      {Array.from({ length: 20 }).map((_, i) => (
-        <line key={i} x1={i * 21 + 4} y1="2" x2={i * 21} y2="12" stroke={COLORS.rust} strokeWidth="1.2" />
-      ))}
-    </svg>
-  );
-}
 
 const GRAFTS = [
   {
@@ -199,7 +295,7 @@ const GRAFTS = [
     ligamentos: ["lcp"],
     nombre: "Tenodesis posterolateral no anatómica para aumentación de LCP",
     diametro: "según injerto elegido (isquiotibiales habitual)",
-    resumen: "Técnica no anatómica descrita por Álvarez Salinas, Civetta y colaboradores (Arthroscopy Techniques, 2024). Indicada en inestabilidad de colateral externo asociada, pacientes hiperlaxos y cirugías de revisión — el concepto es análogo al del refuerzo tipo Lemaire modificada.",
+    resumen: "Técnica no anatómica descrita en Arthroscopy Techniques. Indicada en inestabilidad de colateral externo asociada, pacientes hiperlaxos y cirugías de revisión — el concepto es análogo al del refuerzo tipo Lemaire modificada.",
     pasos: [
       "Confirmar indicación: inestabilidad de colateral externo concomitante, hiperlaxitud del paciente, o revisión de LCP previa.",
       "Preparar el injerto de aumentación (isquiotibiales) con whipstitch en extremos libres.",
@@ -476,131 +572,647 @@ const PAPERS = [
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
-  function Sidebar({ view, setView, mobileOpen, setMobileOpen }) {
-  const items = [
-    { id: "inicio", label: "Inicio", icon: Home },
-    { id: "tecnicas", label: "Técnicas de injerto", icon: Layers },
-    { id: "calculadora", label: "Calculadora de diámetro", icon: Ruler },
-    { id: "implantes", label: "Comparador de implantes", icon: FlaskConical },
-    { id: "papers", label: "Papers y actualizaciones", icon: BookOpen },
-  ];
+
+/* ───────── Ilustraciones: láminas técnicas planas (SVG propio, sin derechos de autor) ───────── */
+
+function PlateBase({ children, w = 320, h = 200, label }) {
   return (
-    <div
-      className={`flex flex-col fixed md:static top-0 left-0 h-full md:h-auto z-20 transition-transform duration-200 ${
-        mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-      }`}
-      style={{ width: "260px", background: COLORS.surface, borderRight: `1px solid ${COLORS.border}` }}
-    >
-      <div className="flex items-center justify-between p-5" style={{ borderBottom: `1px solid ${COLORS.border}` }}>
-        <div>
-          <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.05rem", color: COLORS.text }}>
-            Injerta
-          </div>
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>
-            GUÍA TÉCNICA · LIGAMENTOS
-          </div>
-        </div>
-        <button className="md:hidden" onClick={() => setMobileOpen(false)} style={{ color: COLORS.textDim }}>
-          <X size={20} />
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="gi-plate">
+      <defs>
+        <pattern id="gi-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke={C.line} strokeWidth="0.8" />
+        </pattern>
+        <pattern id="gi-grid-big" width="100" height="100" patternUnits="userSpaceOnUse">
+          <path d="M100 0H0V100" fill="none" stroke={C.lineDeep} strokeWidth="1.1" />
+        </pattern>
+      </defs>
+      <rect width={w} height={h} fill={C.drape} />
+      <rect width={w} height={h} fill="url(#gi-grid)" />
+      <rect width={w} height={h} fill="url(#gi-grid-big)" />
+      {children}
+    </svg>
+  );
+}
+
+function Dim({ x1, y1, x2, y2, label, lx, ly, anchor = "middle" }) {
+  const vertical = x1 === x2;
+  const t = 4;
+  return (
+    <g stroke={C.violet} strokeWidth="1.4" fill="none" strokeLinecap="round">
+      <line x1={x1} y1={y1} x2={x2} y2={y2} />
+      {vertical ? (
+        <>
+          <line x1={x1 - t} y1={y1} x2={x1 + t} y2={y1} />
+          <line x1={x2 - t} y1={y2} x2={x2 + t} y2={y2} />
+        </>
+      ) : (
+        <>
+          <line x1={x1} y1={y1 - t} x2={x1} y2={y1 + t} />
+          <line x1={x2} y1={y2 - t} x2={x2} y2={y2 + t} />
+        </>
+      )}
+      {label && (
+        <text x={lx} y={ly} textAnchor={anchor} fill={C.violet} stroke="none" fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
+function Whip({ x, y, w, h, dir = 1 }) {
+  // puntos de sutura en "whipstitch" sobre el extremo del tendón
+  const n = 6;
+  const step = w / n;
+  let d = `M${x} ${y}`;
+  for (let i = 0; i < n; i++) {
+    const x0 = x + i * step * dir;
+    d += ` L${x0 + step * 0.5 * dir} ${y + h} L${x0 + step * dir} ${y}`;
+  }
+  return <path d={d} fill="none" stroke={C.suture} strokeWidth="1.6" strokeLinejoin="round" />;
+}
+
+function fibers(x, y, w, h, count) {
+  return Array.from({ length: count }).map((_, i) => (
+    <line key={i} x1={x} x2={x + w} y1={y + ((i + 1) * h) / (count + 1)} y2={y + ((i + 1) * h) / (count + 1)} stroke={C.tendonShade} strokeWidth="0.9" opacity="0.7" />
+  ));
+}
+
+function PlateBTB() {
+  return (
+    <PlateBase label="Esquema de injerto hueso-tendón-hueso con tacos óseos en ambos extremos">
+      <rect x="92" y="89" width="136" height="22" rx="3" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.2" />
+      {fibers(92, 89, 136, 22, 3)}
+      <path d="M38 83 L96 88 L96 112 L38 117 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M282 83 L224 88 L224 112 L282 117 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.4" strokeLinejoin="round" />
+      {[[52, 95], [66, 103], [80, 94], [60, 108], [250, 96], [264, 104], [238, 94], [270, 94]].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="1.5" fill={C.boneShade} />
+      ))}
+      <circle cx="50" cy="100" r="3.4" fill={C.drape} stroke={C.boneShade} />
+      <circle cx="270" cy="100" r="3.4" fill={C.drape} stroke={C.boneShade} />
+      <path d="M50 100 C40 90 30 88 20 92 M50 100 C40 110 30 112 20 108" fill="none" stroke={C.suture} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M270 100 C280 90 290 88 300 92 M270 100 C280 110 290 112 300 108" fill="none" stroke={C.suture} strokeWidth="1.6" strokeLinecap="round" />
+      <Dim x1={38} y1={140} x2={96} y2={140} label="25 mm" lx={67} ly={158} />
+      <Dim x1={20} y1={83} x2={20} y2={117} label="9–10" lx={20} ly={74} />
+      <text x="160" y="146" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">tendón rotuliano</text>
+    </PlateBase>
+  );
+}
+
+function PlateHamstring() {
+  return (
+    <PlateBase label="Esquema de injerto de isquiotibiales cuádruple con botón cortical y suturas de tracción">
+      {/* botón cortical */}
+      <rect x="40" y="88" width="14" height="40" rx="7" fill={C.steel} stroke={C.steelDark} strokeWidth="1.4" transform="rotate(0)" />
+      <circle cx="47" cy="98" r="2.6" fill={C.drape} />
+      <circle cx="47" cy="118" r="2.6" fill={C.drape} />
+      {/* lazo */}
+      <path d="M54 98 C78 90 96 90 112 96 M54 118 C78 126 96 126 112 120" fill="none" stroke={C.suture} strokeWidth="1.8" strokeLinecap="round" />
+      {/* injerto doblado */}
+      <path d="M112 96 C102 96 102 120 112 120 L238 120 L238 96 Z" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" strokeLinejoin="round" />
+      {[102, 108, 114].map((y) => (
+        <line key={y} x1="112" x2="238" y1={y} y2={y} stroke={C.tendonShade} strokeWidth="0.9" opacity="0.7" />
+      ))}
+      <Whip x={206} y={96} w={36} h={24} />
+      <path d="M242 100 L282 96 M242 108 L284 108 M242 116 L282 120" stroke={C.suture} strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      {/* corte transversal */}
+      <circle cx="262" cy="160" r="18" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" />
+      {[[254, 152], [270, 152], [254, 168], [270, 168]].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="6.5" fill={C.tendonLight} stroke={C.tendonShade} strokeWidth="0.9" />
+      ))}
+      <Dim x1={236} y1={160} x2={288} y2={160} />
+      <text x="212" y="164" textAnchor="end" fill={C.violet} fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">calibrar Ø</text>
+      <text x="47" y="150" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">botón</text>
+    </PlateBase>
+  );
+}
+
+function PlateQuad() {
+  return (
+    <PlateBase label="Esquema de tendón cuadricipital en cinta con extremo afinado">
+      <path d="M44 80 L206 88 L276 96 L276 104 L206 112 L44 120 Z" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" strokeLinejoin="round" />
+      {fibers(44, 82, 232, 36, 4)}
+      <rect x="30" y="78" width="30" height="44" rx="6" fill="none" stroke={C.violet} strokeWidth="1.4" strokeDasharray="4 3" />
+      <text x="45" y="140" textAnchor="middle" fill={C.violet} fontSize="11" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">taco óseo</text>
+      <text x="45" y="153" textAnchor="middle" fill={C.violet} fontSize="11" fontFamily="'Schibsted Grotesk',sans-serif">(opcional)</text>
+      <Whip x={236} y={95} w={34} h={10} />
+      <path d="M276 100 L300 96 M276 100 L302 104" stroke={C.suture} strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      <Dim x1={110} y1={60} x2={110} y2={140} />
+      <text x="124" y="64" fill={C.violet} fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">ancho</text>
+    </PlateBase>
+  );
+}
+
+function PlateAllo() {
+  return (
+    <PlateBase label="Esquema de aloinjerto de tendón de Aquiles con taco óseo de calcáneo">
+      <path d="M30 100 C30 76 46 66 66 66 L96 70 L96 130 L66 134 C46 134 30 124 30 100 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.4" strokeLinejoin="round" />
+      {[[48, 88], [64, 100], [52, 114], [78, 84], [80, 116], [70, 76]].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="1.6" fill={C.boneShade} />
+      ))}
+      <path d="M96 76 L196 86 L288 96 L288 104 L196 114 L96 124 Z" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" strokeLinejoin="round" />
+      {fibers(96, 78, 190, 44, 4)}
+      <Whip x={246} y={95} w={38} h={10} />
+      <text x="63" y="160" textAnchor="middle" fill={C.violet} fontSize="11" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">calcáneo</text>
+      <text x="190" y="150" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">tendón de Aquiles</text>
+    </PlateBase>
+  );
+}
+
+function PlateTape() {
+  return (
+    <PlateBase label="Esquema de cinta de sutura fijada con dos anclas">
+      {[70, 250].map((x) => (
+        <g key={x}>
+          <rect x={x - 9} y="102" width="18" height="62" rx="4" fill={C.steel} stroke={C.steelDark} strokeWidth="1.4" />
+          {[110, 120, 130, 140, 150].map((y) => (
+            <line key={y} x1={x - 9} x2={x + 9} y1={y} y2={y - 5} stroke={C.steelDark} strokeWidth="1" />
+          ))}
+          <ellipse cx={x} cy="96" rx="13" ry="9" fill="none" stroke={C.steelDark} strokeWidth="2.2" />
+        </g>
+      ))}
+      <path d="M70 90 C110 54 210 54 250 90" fill="none" stroke={C.suture} strokeWidth="12" strokeLinecap="round" opacity="0.9" />
+      <path d="M70 90 C110 54 210 54 250 90" fill="none" stroke="#ffffff" strokeWidth="1.2" strokeDasharray="5 5" strokeLinecap="round" opacity="0.7" />
+      <text x="160" y="46" textAnchor="middle" fill={C.violet} fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">cinta de sutura</text>
+      <text x="70" y="182" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">ancla</text>
+      <text x="250" y="182" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">ancla</text>
+    </PlateBase>
+  );
+}
+
+function PlateRemnant() {
+  const cx = 160, cy = 100;
+  return (
+    <PlateBase label="Corte de la meseta tibial con el túnel, el injerto y el remanente del LCA preservado">
+      <ellipse cx={cx} cy={cy} rx="118" ry="78" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" />
+      {[[70, 70], [96, 140], [230, 60], [250, 124], [120, 52], [200, 148], [60, 112], [270, 96]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="1.8" fill={C.boneShade} />
+      ))}
+      <circle cx={cx} cy={cy} r="34" fill={C.ink} opacity="0.85" />
+      {/* remanente */}
+      {Array.from({ length: 22 }).map((_, i) => {
+        const a = (i / 22) * Math.PI * 2;
+        const r1 = 34, r2 = 46 + (i % 3) * 3;
+        return <line key={i} x1={cx + Math.cos(a) * r1} y1={cy + Math.sin(a) * r1} x2={cx + Math.cos(a) * r2} y2={cy + Math.sin(a) * r2} stroke={C.tendonShade} strokeWidth="2" strokeLinecap="round" />;
+      })}
+      <circle cx={cx} cy={cy} r="22" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.6" />
+      {[[152, 92], [168, 92], [152, 108], [168, 108]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="6.6" fill={C.tendonLight} stroke={C.tendonShade} strokeWidth="0.9" />
+      ))}
+      <path d="M215 52 L190 76" stroke={C.violet} strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <text x="218" y="48" fill={C.violet} fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">remanente</text>
+      <path d="M105 160 L145 122" stroke={C.violet} strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <text x="62" y="172" fill={C.violet} fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">injerto</text>
+    </PlateBase>
+  );
+}
+
+function PlateRectus() {
+  return (
+    <PlateBase label="Esquema del tendón del recto anterior con su vientre muscular, para ligamento cruzado posterior">
+      <path d="M22 100 C34 70 80 66 118 82 L180 94 L292 97 L292 103 L180 106 L118 118 C80 134 34 130 22 100 Z" fill="#CF9A87" stroke="#A8705E" strokeWidth="1.4" strokeLinejoin="round" />
+      {[84, 92, 100, 108, 116].map((y, i) => (
+        <path key={i} d={`M${34 + i * 2} ${y} C70 ${y - 4} 100 ${y} 126 ${y < 100 ? 90 : y > 100 ? 110 : 100}`} fill="none" stroke="#A8705E" strokeWidth="0.9" opacity="0.7" />
+      ))}
+      <path d="M118 82 L180 94 L292 97 L292 103 L180 106 L118 118 Z" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" strokeLinejoin="round" />
+      <Whip x={252} y={96} w={34} h={8} />
+      <text x="70" y="56" textAnchor="middle" fill={C.violet} fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">vientre muscular</text>
+      <text x="230" y="82" textAnchor="middle" fill={C.violet} fontSize="12" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">tendón</text>
+      <Dim x1={118} y1={150} x2={292} y2={150} label="longitud disponible" lx={205} ly={168} />
+    </PlateBase>
+  );
+}
+
+function KneeBase({ children, side }) {
+  return (
+    <PlateBase label={`Esquema de rodilla, vista ${side}`}>
+      {/* fémur */}
+      <path d="M128 6 L168 6 L176 56 C196 62 198 92 178 104 C166 111 134 111 122 104 C102 92 104 62 124 56 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" strokeLinejoin="round" />
+      {/* tibia */}
+      <path d="M116 120 L184 120 L176 150 L172 194 L132 194 L128 150 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" strokeLinejoin="round" />
+      {/* peroné */}
+      <path d="M196 128 C206 126 212 134 210 144 L204 194 L192 194 L192 146 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" strokeLinejoin="round" />
+      <line x1="118" y1="113" x2="182" y2="113" stroke={C.drape} strokeWidth="5" />
+      <text x="60" y="40" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">fémur</text>
+      <text x="62" y="170" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">tibia</text>
+      {side === "lateral" && <text x="214" y="188" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">peroné</text>}
+      {children}
+    </PlateBase>
+  );
+}
+
+function Anchor({ x, y }) {
+  return <circle cx={x} cy={y} r="4.4" fill={C.steel} stroke={C.steelDark} strokeWidth="1.4" />;
+}
+
+function PlateKneeLateral() {
+  return (
+    <KneeBase side="lateral">
+      <path d="M176 84 C192 92 204 108 203 134" fill="none" stroke={C.violet} strokeWidth="5" strokeLinecap="round" />
+      <path d="M203 138 C196 150 186 156 176 160" fill="none" stroke={C.violet} strokeWidth="4" strokeLinecap="round" strokeDasharray="1 7" />
+      <Anchor x={176} y={84} />
+      <Anchor x={203} y={136} />
+      <Anchor x={176} y={160} />
+      <text x="214" y="82" fontSize="12" fontWeight="700" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">epicóndilo</text>
+      <text x="220" y="128" fontSize="12" fontWeight="700" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">cabeza del</text>
+      <text x="220" y="142" fontSize="12" fontWeight="700" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">peroné</text>
+    </KneeBase>
+  );
+}
+
+function PlateKneeLemaire() {
+  return (
+    <KneeBase side="lateral">
+      <path d="M180 80 C206 92 206 108 190 118 C184 124 180 130 178 138" fill="none" stroke={C.violet} strokeWidth="5" strokeLinecap="round" />
+      <Anchor x={180} y={80} />
+      <Anchor x={178} y={140} />
+      <text x="216" y="78" fontSize="12" fontWeight="700" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">fémur lateral</text>
+      <text x="216" y="118" fontSize="12" fontWeight="700" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">tubérculo</text>
+      <text x="216" y="132" fontSize="12" fontWeight="700" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">de Gerdy</text>
+    </KneeBase>
+  );
+}
+
+function PlateKneeMedial() {
+  return (
+    <KneeBase side="medial">
+      <path d="M124 84 C112 110 112 140 126 176" fill="none" stroke={C.violet} strokeWidth="5" strokeLinecap="round" />
+      <path d="M124 90 C132 104 134 116 134 126" fill="none" stroke={C.violet} strokeWidth="3.4" strokeLinecap="round" strokeDasharray="1 7" />
+      <Anchor x={124} y={84} />
+      <Anchor x={134} y={126} />
+      <Anchor x={126} y={176} />
+      <text x="20" y="80" fontSize="12" fontWeight="700" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">colateral interno</text>
+    </KneeBase>
+  );
+}
+
+const PLATES = {
+  btb: PlateBTB,
+  hamstring: PlateHamstring,
+  quad: PlateQuad,
+  allo: PlateAllo,
+  tape: PlateTape,
+  remnant: PlateRemnant,
+  rectus: PlateRectus,
+  lateral: PlateKneeLateral,
+  lemaire: PlateKneeLemaire,
+  medial: PlateKneeMedial,
+};
+
+const PLATE_FOR = {
+  hth: "btb",
+  "sherman-rp": "remnant",
+  isq: "hamstring",
+  cuad: "quad",
+  alo: "allo",
+  "lci-aum": "medial",
+  "lce-recon": "lateral",
+  "recto-ant-lcp": "rectus",
+  "aug-cinta": "tape",
+  "larson-mod": "lateral",
+  "lemaire-mod": "lemaire",
+  "lcp-no-anat": "lateral",
+};
+
+function GraftPlate({ id }) {
+  const Comp = PLATES[PLATE_FOR[id]] || PlateHamstring;
+  return <Comp />;
+}
+
+/* ───────── Íconos de implantes ───────── */
+
+function ImplantBody({ nombre }) {
+  const n = nombre.toLowerCase();
+  let body;
+  if (n.includes("híbrido")) {
+    body = (
+      <>
+        <rect x="22" y="28" width="46" height="12" rx="6" fill={C.steel} stroke={C.steelDark} strokeWidth="1.6" />
+        <circle cx="32" cy="34" r="2.2" fill={C.paper} />
+        <circle cx="58" cy="34" r="2.2" fill={C.paper} />
+        <g transform="rotate(40 70 76)">
+          <rect x="56" y="48" width="28" height="56" rx="6" fill={C.steel} stroke={C.steelDark} strokeWidth="1.6" />
+          {[58, 66, 74, 82, 90, 98].map((y) => <line key={y} x1="56" x2="84" y1={y} y2={y - 4} stroke={C.steelDark} strokeWidth="1.2" />)}
+        </g>
+      </>
+    );
+  } else if (n.includes("botón")) {
+    body = (
+      <>
+        <rect x="20" y="46" width="62" height="16" rx="8" fill={C.steel} stroke={C.steelDark} strokeWidth="1.6" />
+        <circle cx="38" cy="54" r="3" fill={C.paper} />
+        <circle cx="64" cy="54" r="3" fill={C.paper} />
+        <path d="M38 54 C30 80 40 98 56 104 M64 54 C72 80 66 98 56 104" fill="none" stroke={C.suture} strokeWidth="2.4" strokeLinecap="round" />
+      </>
+    );
+  } else if (n.includes("ancla")) {
+    body = (
+      <>
+        <rect x="42" y="50" width="18" height="52" rx="5" fill={C.steel} stroke={C.steelDark} strokeWidth="1.6" />
+        {[60, 70, 80, 90].map((y) => <line key={y} x1="42" x2="60" y1={y} y2={y - 5} stroke={C.steelDark} strokeWidth="1.2" />)}
+        <ellipse cx="51" cy="44" rx="13" ry="9" fill="none" stroke={C.steelDark} strokeWidth="2.4" />
+        <path d="M38 40 C20 26 18 14 30 12 M64 40 C82 26 86 14 74 12" fill="none" stroke={C.suture} strokeWidth="6" strokeLinecap="round" />
+      </>
+    );
+  } else if (n.includes("grapa")) {
+    body = (
+      <>
+        <path d="M30 40 L30 94 L40 104 L50 94 L50 56 L70 56 L70 94 L80 104 L90 94 L90 40 Z" fill="none" />
+        <path d="M32 44 L88 44 L88 92 M32 44 L32 92" fill="none" stroke={C.steelDark} strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M32 44 L88 44 L88 92 M32 44 L32 92" fill="none" stroke={C.steel} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M32 92 l-3 12 M88 92 l3 12" stroke={C.steelDark} strokeWidth="3" strokeLinecap="round" />
+      </>
+    );
+  } else {
+    const bio = n.includes("bioabsorbible");
+    body = (
+      <g transform="rotate(38 60 60)">
+        <rect x="44" y="22" width="32" height="76" rx="8" fill={bio ? C.tendonLight : C.steel} stroke={bio ? C.tendonShade : C.steelDark} strokeWidth="1.8" strokeDasharray={bio ? "4 3" : "0"} />
+        {[34, 44, 54, 64, 74, 84].map((y) => <line key={y} x1="44" x2="76" y1={y} y2={y - 5} stroke={bio ? C.tendonShade : C.steelDark} strokeWidth="1.4" />)}
+        <polygon points="60,27 66,31 66,38 60,42 54,38 54,31" fill={C.drape} stroke={bio ? C.tendonShade : C.steelDark} strokeWidth="1.2" />
+      </g>
+    );
+  }
+  return body;
+}
+
+function ImplantIcon({ nombre }) {
+  return (
+    <svg viewBox="0 0 120 120" className="gi-implant" role="img" aria-label={nombre}>
+      <rect width="120" height="120" rx="14" fill={C.drape} />
+      <rect width="120" height="120" rx="14" fill="url(#gi-grid)" />
+      <ImplantBody nombre={nombre} />
+    </svg>
+  );
+}
+
+/* ───────── Calibrador de la portada ───────── */
+
+function HeroPlate() {
+  const holes = [
+    { d: 7, x: 100 },
+    { d: 8, x: 190 },
+    { d: 9, x: 280 },
+    { d: 10, x: 370 },
+    { d: 11, x: 460 },
+  ];
+  const s = 6.5;
+  return (
+    <svg viewBox="0 0 560 430" className="gi-hero-plate" role="img" aria-label="Calibrador de injertos con un injerto de 9 milímetros pasando por el orificio de 9">
+      <defs>
+        <pattern id="gi-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke={C.line} strokeWidth="0.8" />
+        </pattern>
+        <pattern id="gi-grid-big" width="100" height="100" patternUnits="userSpaceOnUse">
+          <path d="M100 0H0V100" fill="none" stroke={C.lineDeep} strokeWidth="1.1" />
+        </pattern>
+        <linearGradient id="gi-steel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#B5C4C1" />
+          <stop offset="1" stopColor="#8DA19D" />
+        </linearGradient>
+      </defs>
+      <rect width="560" height="430" rx="22" fill={C.drape} />
+      <rect width="560" height="430" rx="22" fill="url(#gi-grid)" />
+      <rect width="560" height="430" rx="22" fill="url(#gi-grid-big)" />
+
+      {/* calibrador */}
+      <rect x="40" y="150" width="480" height="150" rx="18" fill="url(#gi-steel)" stroke={C.steelDark} strokeWidth="2" />
+      <rect x="48" y="158" width="464" height="134" rx="12" fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1.2" />
+      {holes.map((h) => (
+        <g key={h.d}>
+          <circle cx={h.x} cy={215} r={(h.d * s) / 2 + 3} fill="none" stroke={C.steelDark} strokeWidth="1.2" opacity="0.55" />
+          <circle cx={h.x} cy={215} r={(h.d * s) / 2} fill={C.ink} />
+          <text x={h.x} y={284} textAnchor="middle" fontSize="22" fontWeight="800" fill={C.ink} fontFamily="'Bricolage Grotesque',sans-serif">{h.d}</text>
+        </g>
+      ))}
+      <text x="56" y="172" fontSize="12" fontWeight="600" fill={C.ink} fontFamily="'Schibsted Grotesk',sans-serif">mm</text>
+
+      {/* injerto saliendo del orificio 9 */}
+      <g className="gi-graft">
+        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendonShade} strokeWidth="44" strokeLinecap="round" />
+        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendon} strokeWidth="39" strokeLinecap="round" />
+        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendonLight} strokeWidth="8" strokeLinecap="round" opacity="0.8" transform="translate(-6 -6)" />
+        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendonShade} strokeWidth="1" strokeDasharray="2 6" transform="translate(7 5)" />
+        <circle cx="280" cy="215" r={(9 * s) / 2 - 1} fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.6" />
+        {[[270, 205], [290, 205], [270, 225], [290, 225]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="8.4" fill={C.tendonLight} stroke={C.tendonShade} strokeWidth="1" />
+        ))}
+        {/* sutura de tracción */}
+        <path d="M120 82 L104 70 L90 62 M120 82 L102 92 L86 94" fill="none" stroke={C.suture} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <line key={i} x1={128 + i * 14} y1={86 + i * 10} x2={140 + i * 14} y2={72 + i * 10} stroke={C.suture} strokeWidth="1.8" strokeLinecap="round" />
+        ))}
+      </g>
+
+      {/* anotación con marcador */}
+      <path d="M352 78 C334 88 318 110 308 150" fill="none" stroke={C.violet} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M305 142 L308 154 L317 146" fill="none" stroke={C.violet} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="360" y="72" fontSize="46" fontWeight="800" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">Ø 9 mm</text>
+      <text x="362" y="96" fontSize="15" fontWeight="500" fill={C.violet} fontFamily="'Schibsted Grotesk',sans-serif">pasa en 9, no en 8</text>
+      <path d="M362 104 C400 110 440 100 482 106" fill="none" stroke={C.violet} strokeWidth="1.8" strokeLinecap="round" />
+
+      {/* regla */}
+      <rect x="40" y="352" width="480" height="40" rx="6" fill={C.paper} stroke={C.lineDeep} strokeWidth="1.2" />
+      {Array.from({ length: 97 }).map((_, i) => {
+        const x = 52 + i * 4.8;
+        const big = i % 10 === 0;
+        const mid = i % 5 === 0;
+        return <line key={i} x1={x} x2={x} y1={352} y2={352 + (big ? 20 : mid ? 14 : 8)} stroke={C.ink} strokeWidth={big ? 1.4 : 1} />;
+      })}
+      {Array.from({ length: 10 }).map((_, i) => (
+        <text key={i} x={52 + i * 48} y={384} textAnchor="middle" fontSize="11" fill={C.ink} fontFamily="'Schibsted Grotesk',sans-serif">{i * 10}</text>
+      ))}
+    </svg>
+  );
+}
+
+function BrandMark({ size = 30 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill={C.green} />
+      <path d="M5 16 H27" stroke="#fff" strokeWidth="1.8" strokeDasharray="4 3" strokeLinecap="round" />
+      {[9, 15, 21].map((x) => (
+        <path key={x} d={`M${x} 10 L${x + 4} 22`} stroke={C.tendon} strokeWidth="2.2" strokeLinecap="round" />
+      ))}
+    </svg>
+  );
+}
+
+
+/* ───────── Interfaz ───────── */
+
+const VIEWS = [
+  { id: "inicio", label: "Inicio" },
+  { id: "tecnicas", label: "Técnicas" },
+  { id: "calculadora", label: "Calculadora" },
+  { id: "implantes", label: "Implantes" },
+  { id: "papers", label: "Papers" },
+];
+
+function Header({ view, setView }) {
+  return (
+    <header className="gi-header">
+      <div className="gi-header-in">
+        <button className="gi-brand" onClick={() => setView("inicio")} aria-label="Ir al inicio">
+          <BrandMark />
+          <span className="gi-brand-name">Guía de Injertos</span>
         </button>
-      </div>
-      <nav className="flex-1 p-3 flex flex-col gap-1">
-        {items.map((it) => {
-          const Icon = it.icon;
-          const active = view === it.id;
-          return (
-            <button
-              key={it.id}
-              onClick={() => {
-                setView(it.id);
-                setMobileOpen(false);
-              }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors"
-              style={{
-                background: active ? COLORS.surface2 : "transparent",
-                color: active ? COLORS.bone : COLORS.textDim,
-                fontFamily: "'IBM Plex Sans',sans-serif",
-                fontSize: "0.88rem",
-                fontWeight: active ? 600 : 500,
-                border: active ? `1px solid ${COLORS.border}` : "1px solid transparent",
-              }}
-            >
-              <Icon size={17} style={{ color: active ? COLORS.blue : COLORS.textDim, flexShrink: 0 }} />
-              {it.label}
+        <nav className="gi-nav" aria-label="Secciones">
+          {VIEWS.map((v) => (
+            <button key={v.id} onClick={() => setView(v.id)} aria-current={view === v.id ? "page" : undefined}>
+              {v.label}
             </button>
-          );
-        })}
-      </nav>
-      <div className="p-4" style={{ borderTop: `1px solid ${COLORS.border}` }}>
-        <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: COLORS.textDim, lineHeight: 1.5 }}>
-          LCA · LCP · Colateral interno y externo · Otras aumentaciones.
-          <br />
-          Verificar siempre con el protocolo institucional.
-        </div>
+          ))}
+        </nav>
       </div>
-    </div>
+    </header>
+  );
+}
+
+function MiniGauge() {
+  return (
+    <svg viewBox="0 0 320 200" className="gi-plate" role="img" aria-label="Calibrador con anillos de referencia">
+      <rect width="320" height="200" fill={C.drape} />
+      <rect width="320" height="200" fill="url(#gi-grid)" />
+      {[28, 44, 60, 76].map((r) => (
+        <circle key={r} cx="160" cy="100" r={r} fill="none" stroke={C.steelDark} strokeWidth="1.2" strokeDasharray="3 4" />
+      ))}
+      <circle cx="160" cy="100" r="50" fill={C.tendon} stroke={C.violet} strokeWidth="2.2" />
+      <text x="160" y="108" textAnchor="middle" fontSize="24" fontWeight="800" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">Ø 9</text>
+    </svg>
+  );
+}
+
+function PapersThumb() {
+  return (
+    <svg viewBox="0 0 320 200" className="gi-plate" role="img" aria-label="Fichas de artículos">
+      <rect width="320" height="200" fill={C.drape} />
+      <rect width="320" height="200" fill="url(#gi-grid)" />
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(${52 + i * 12} ${34 + i * 20})`}>
+          <rect width="190" height="72" rx="8" fill={C.paper} stroke={C.lineDeep} strokeWidth="1.4" />
+          <rect x="14" y="14" width="110" height="7" rx="3" fill={C.ink} opacity="0.8" />
+          <rect x="14" y="30" width="150" height="5" rx="2.5" fill={C.steel} />
+          <rect x="14" y="42" width="130" height="5" rx="2.5" fill={C.steel} />
+          <rect x="14" y="56" width="40" height="8" rx="4" fill={C.violetSoft} stroke={C.violet} strokeWidth="1" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function PaperCard({ p }) {
+  return (
+    <article className={`gi-paper ${p.nuevo ? "gi-paper-new" : ""}`}>
+      <div style={{ display: "flex", gap: 12, justifyContent: "space-between", alignItems: "flex-start" }}>
+        <h3>{p.titulo}</h3>
+        {p.nuevo && <span className="gi-chip" style={{ flexShrink: 0 }}>Nuevo</span>}
+      </div>
+      <div className="gi-meta">{p.revista} · {p.fecha}</div>
+      <p className="gi-card-text" style={{ marginTop: 10, fontSize: "0.97rem", color: C.ink }}>{p.resumen}</p>
+      <div className="gi-tags">
+        {p.tags.map((t) => <span key={t} className="gi-chip gi-chip-plain">{t}</span>)}
+      </div>
+      {p.url && (
+        <a href={p.url} target="_blank" rel="noopener noreferrer" className="gi-link">
+          Ver original <ExternalLink size={14} />
+        </a>
+      )}
+    </article>
   );
 }
 
 function Inicio({ setView }) {
-  const cards = [
-    { id: "tecnicas", label: "Técnicas de injerto", desc: "LCA, LCP, colaterales y otras aumentaciones, con pasos de preparación y tips de armado.", icon: Layers },
-    { id: "calculadora", label: "Calculadora de diámetro", desc: "Estimá el diámetro combinado según fascículos y grosor.", icon: Ruler },
-    { id: "implantes", label: "Comparador de implantes", desc: "Sistemas de fijación lado a lado: ventajas y consideraciones.", icon: FlaskConical },
-    { id: "papers", label: "Papers y actualizaciones", desc: "Últimos artículos académicos resumidos, filtrables por ligamento y tema.", icon: BookOpen },
+  const latest = useMemo(() => [...PAPERS].reverse().slice(0, 3), []);
+  const areas = [
+    { id: "tecnicas", title: "Técnicas de injerto", text: "Cómo se arma cada injerto en la mesa, paso a paso, para LCA, LCP, colaterales y aumentaciones.", thumb: <GraftPlate id="isq" /> },
+    { id: "calculadora", title: "Calculadora de diámetro", text: "Estimá el diámetro combinado según la cantidad de hebras y su grosor.", thumb: <MiniGauge /> },
+    { id: "implantes", title: "Comparador de implantes", text: "Tornillos, botones, anclas y grapas: ventajas y consideraciones, lado a lado.", thumb: <ImplantRow /> },
+    { id: "papers", title: "Papers y actualizaciones", text: "Literatura reciente resumida en español, con enlace a la fuente original.", thumb: <PapersThumb /> },
   ];
   return (
     <div>
-      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.9rem", color: COLORS.text }}>
-        Guía técnica de plásticas ligamentarias
-      </h1>
-      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.5rem", maxWidth: "640px", lineHeight: 1.6 }}>
-        LCA, LCP, colateral interno, colateral externo y otras aumentaciones: técnicas de armado de injerto, medidas de referencia, comparación de implantes y literatura académica actualizada, en un solo lugar.
-      </p>
-      <div className="my-6">
-        <Stitch />
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {cards.map((c) => {
-          const Icon = c.icon;
-          return (
-            <button
-              key={c.id}
-              onClick={() => setView(c.id)}
-              className="text-left p-5 rounded-xl transition-transform hover:-translate-y-0.5"
-              style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}
-            >
-              <Icon size={20} style={{ color: COLORS.blue }} />
-              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: "1.05rem", color: COLORS.text, marginTop: "0.75rem" }}>
-                {c.label}
-              </div>
-              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.85rem", color: COLORS.textDim, marginTop: "0.35rem", lineHeight: 1.5 }}>
-                {c.desc}
+      <section className="gi-hero">
+        <div>
+          <h1 className="gi-h1">Cada injerto, medido y armado paso a paso.</h1>
+          <p className="gi-lead">
+            Técnicas de armado, calculadora de diámetro, comparador de implantes y literatura actualizada sobre LCA, LCP, colaterales y otras aumentaciones. En español y en un solo lugar.
+          </p>
+          <div className="gi-cta">
+            <button className="gi-btn gi-btn-primary" onClick={() => setView("tecnicas")}>Ver técnicas <ArrowRight size={18} /></button>
+            <button className="gi-btn gi-btn-ghost" onClick={() => setView("calculadora")}>Calcular diámetro</button>
+          </div>
+        </div>
+        <HeroPlate />
+      </section>
+
+      <section className="gi-section">
+        <h2 className="gi-h2">Qué vas a encontrar</h2>
+        <div className="gi-grid gi-grid-4">
+          {areas.map((a) => (
+            <button key={a.id} className="gi-card-btn" onClick={() => setView(a.id)}>
+              {a.thumb}
+              <div className="gi-card-body">
+                <h3 className="gi-card-title">{a.title}</h3>
+                <p className="gi-card-text">{a.text}</p>
               </div>
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="gi-section">
+        <h2 className="gi-h2">Últimos papers</h2>
+        <p className="gi-sub">Los más recientes que se incorporaron a la guía.</p>
+        <div className="gi-latest">
+          {latest.map((p, i) => (
+            <div key={i} className="gi-card" style={{ padding: "16px 18px" }}>
+              <h3 className="gi-card-title" style={{ fontSize: "1rem" }}>{p.titulo}</h3>
+              <div className="gi-meta">{p.revista} · {p.fecha}</div>
+              {p.url && (
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="gi-link">
+                  Ver original <ExternalLink size={14} />
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+        <button className="gi-btn gi-btn-ghost" style={{ marginTop: 18 }} onClick={() => setView("papers")}>Ver todos los papers</button>
+      </section>
+
+      <p className="gi-foot">
+        Contenido de referencia para profesionales de la salud. No reemplaza el protocolo de tu institución ni el criterio del cirujano: verificá siempre antes de aplicar una técnica.
+      </p>
     </div>
   );
 }
 
-function LigamentoTabs({ selected, setSelected }) {
+function ImplantRow() {
   return (
-    <div className="flex flex-wrap gap-2 mt-5">
+    <svg viewBox="0 0 320 200" className="gi-plate" role="img" aria-label="Tornillo, botón y ancla">
+      <rect width="320" height="200" fill={C.drape} />
+      <rect width="320" height="200" fill="url(#gi-grid)" />
+      <g transform="translate(6 40) scale(0.9)"><ImplantInner kind="Tornillo interferencial metálico" /></g>
+      <g transform="translate(112 40) scale(0.9)"><ImplantInner kind="Botón cortical" /></g>
+      <g transform="translate(218 40) scale(0.9)"><ImplantInner kind="Ancla de sutura" /></g>
+    </svg>
+  );
+}
+
+function ImplantInner({ kind }) {
+  // reutiliza el ícono completo recortado: se dibuja en un svg anidado
+  return (
+    <svg width="110" height="110" viewBox="0 0 120 120" overflow="visible">
+      <ImplantBody nombre={kind} />
+    </svg>
+  );
+}
+
+function LigamentoFilter({ selected, setSelected }) {
+  return (
+    <div className="gi-filters" role="group" aria-label="Filtrar por ligamento">
       {LIGAMENTOS.map((l) => (
-        <button
-          key={l.id}
-          onClick={() => setSelected(l.id)}
-          className="px-3 py-1.5 rounded-full"
-          style={{
-            fontFamily: "'IBM Plex Mono',monospace",
-            fontSize: "0.72rem",
-            background: selected === l.id ? COLORS.blue : COLORS.surface,
-            color: selected === l.id ? COLORS.bg : COLORS.textDim,
-            border: `1px solid ${COLORS.border}`,
-          }}
-        >
+        <button key={l.id} className="gi-filter" aria-pressed={selected === l.id} onClick={() => setSelected(l.id)}>
           {l.label}
         </button>
       ))}
@@ -611,77 +1223,52 @@ function LigamentoTabs({ selected, setSelected }) {
 function Tecnicas() {
   const [open, setOpen] = useState("hth");
   const [ligamento, setLigamento] = useState("todos");
-
-  const filtered = useMemo(() => {
-    if (ligamento === "todos") return GRAFTS;
-    return GRAFTS.filter((g) => g.ligamentos.includes(ligamento));
-  }, [ligamento]);
+  const filtered = useMemo(() => (ligamento === "todos" ? GRAFTS : GRAFTS.filter((g) => g.ligamentos.includes(ligamento))), [ligamento]);
 
   return (
     <div>
-      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
-        Técnicas de armado de injerto
-      </h1>
-      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem" }}>
-        Pasos de preparación en mesa y diámetro objetivo, por tipo de injerto y ligamento.
-      </p>
-      <LigamentoTabs selected={ligamento} setSelected={setLigamento} />
-      <div className="flex flex-col gap-3 mt-5">
+      <h1 className="gi-h2" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)" }}>Técnicas de armado de injerto</h1>
+      <p className="gi-sub">Pasos de preparación en mesa y diámetro objetivo, por tipo de injerto y ligamento. Tocá una técnica para ver el detalle.</p>
+      <LigamentoFilter selected={ligamento} setSelected={setLigamento} />
+      <div className="gi-grid">
         {filtered.map((g) => {
           const isOpen = open === g.id;
-          return (
-            <div key={g.id} className="rounded-xl overflow-hidden" style={{ border: `1px solid ${COLORS.border}`, background: COLORS.surface }}>
-              <button
-                onClick={() => setOpen(isOpen ? null : g.id)}
-                className="w-full flex items-center justify-between p-4 text-left"
-              >
-                <div>
-                  <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, color: COLORS.text, fontSize: "1rem" }}>
-                    {g.nombre}
+          if (!isOpen) {
+            return (
+              <button key={g.id} className="gi-card-btn" onClick={() => setOpen(g.id)} aria-expanded="false">
+                <GraftPlate id={g.id} />
+                <div className="gi-card-body">
+                  <h3 className="gi-card-title">{g.nombre}</h3>
+                  <p className="gi-card-text">{g.resumen}</p>
+                  <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                    <span className="gi-chip">Ø {g.diametro}</span>
+                    <span style={{ marginLeft: "auto", color: C.green, fontWeight: 600, fontSize: "0.88rem", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                      Ver pasos <Plus size={15} />
+                    </span>
                   </div>
-                  <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.82rem", color: COLORS.textDim, marginTop: "0.2rem" }}>
-                    {g.resumen}
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 flex-shrink-0 ml-4">
-                  <span
-                    style={{
-                      fontFamily: "'IBM Plex Mono',monospace",
-                      fontSize: "0.75rem",
-                      color: COLORS.blue,
-                      background: COLORS.surface2,
-                      padding: "3px 8px",
-                      borderRadius: "6px",
-                      border: `1px solid ${COLORS.border}`,
-                    }}
-                  >
-                    ⌀ {g.diametro}
-                  </span>
-                  {isOpen ? <ChevronDown size={18} color={COLORS.textDim} /> : <ChevronRight size={18} color={COLORS.textDim} />}
                 </div>
               </button>
-              {isOpen && (
-                <div className="px-4 pb-5" style={{ borderTop: `1px solid ${COLORS.border}` }}>
-                  <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, marginTop: "0.9rem", letterSpacing: "0.04em" }}>
-                    PASOS DE PREPARACIÓN
-                  </div>
-                  <ol className="mt-2 flex flex-col gap-2">
-                    {g.pasos.map((p, i) => (
-                      <li key={i} className="flex gap-3" style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.87rem", color: COLORS.text, lineHeight: 1.5 }}>
-                        <span style={{ color: COLORS.rust, fontFamily: "'IBM Plex Mono',monospace", flexShrink: 0 }}>{String(i + 1).padStart(2, "0")}</span>
-                        {p}
-                      </li>
-                    ))}
-                  </ol>
-                  <div
-                    className="mt-4 p-3 rounded-lg"
-                    style={{ background: COLORS.surface2, border: `1px solid ${COLORS.border}`, fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.bone, lineHeight: 1.5 }}
-                  >
-                    <span style={{ color: COLORS.blue, fontWeight: 600 }}>Tip: </span>
-                    {g.tip}
-                  </div>
+            );
+          }
+          return (
+            <div key={g.id} className="gi-card gi-open">
+              <div className="gi-open-in">
+                <div className="gi-open-left">
+                  <GraftPlate id={g.id} />
+                  <div className="gi-tip"><b>Tip: </b>{g.tip}</div>
                 </div>
-              )}
+                <div className="gi-card-body" style={{ padding: "20px 22px 22px" }}>
+                  <h3 className="gi-card-title" style={{ fontSize: "1.3rem" }}>{g.nombre}</h3>
+                  <p className="gi-card-text">{g.resumen}</p>
+                  <div style={{ marginTop: 10 }}><span className="gi-chip">Ø {g.diametro}</span></div>
+                  <ol className="gi-steps">
+                    {g.pasos.map((p, i) => <li key={i}><span>{p}</span></li>)}
+                  </ol>
+                  <button className="gi-btn gi-btn-ghost" style={{ marginTop: 16, padding: "8px 14px" }} onClick={() => setOpen(null)}>
+                    <Minus size={16} /> Cerrar
+                  </button>
+                </div>
+              </div>
             </div>
           );
         })}
@@ -690,109 +1277,59 @@ function Tecnicas() {
   );
 }
 
-function Calculadora() {
-  const [strands, setStrands] = useState(4);
-  const [diameter, setDiameter] = useState(5.5);
-
-  const { area, combined, suggested } = useMemo(() => {
-    const singleArea = Math.PI * Math.pow(diameter / 2, 2);
-    const totalArea = singleArea * strands;
-    const combinedDiameter = 2 * Math.sqrt(totalArea / Math.PI);
-    return {
-      area: totalArea,
-      combined: combinedDiameter,
-      suggested: Math.round((combinedDiameter + 0.5) * 2) / 2,
-    };
-  }, [strands, diameter]);
-
-  const maxPx = 130;
-  const pxPerMm = maxPx / 12;
-  const r = Math.min((combined / 2) * pxPerMm, maxPx);
-
+function Gauge({ combined }) {
+  const rings = [6, 8, 10, 12, 14, 16, 18];
+  const k = 8; // px de radio por mm de diámetro
+  const r = Math.min((combined / 2) * (k * 2), 168);
   return (
-    <div>
-      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
-        Calculadora de diámetro de injerto
-      </h1>
-      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem", maxWidth: "560px", lineHeight: 1.5 }}>
-        Estimación orientativa del diámetro combinado a partir del número de fascículos y su grosor promedio medido en mesa. Aplica a injertos de isquiotibiales usados en LCA, LCP o como fuente de aumentación en colaterales.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-        <div className="p-5 rounded-xl" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>
-            FASCÍCULOS: {strands}
-          </div>
-          <input
-            type="range"
-            min="2"
-            max="6"
-            step="1"
-            value={strands}
-            onChange={(e) => setStrands(Number(e.target.value))}
-            className="w-full mt-2"
-            style={{ accentColor: COLORS.blue }}
-          />
-          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, letterSpacing: "0.04em", marginTop: "1.3rem" }}>
-            GROSOR PROMEDIO POR HEBRA: {diameter.toFixed(1)} mm
-          </div>
-          <input
-            type="range"
-            min="3.5"
-            max="8"
-            step="0.1"
-            value={diameter}
-            onChange={(e) => setDiameter(Number(e.target.value))}
-            className="w-full mt-2"
-            style={{ accentColor: COLORS.blue }}
-          />
-
-          <div className="mt-6 flex flex-col gap-2">
-            <Row label="Área total combinada" value={`${area.toFixed(1)} mm²`} />
-            <Row label="Diámetro combinado estimado" value={`${combined.toFixed(1)} mm`} highlight />
-            <Row label="Túnel sugerido (+0.5 mm)" value={`${suggested.toFixed(1)} mm`} />
-          </div>
-        </div>
-
-        <div className="p-5 rounded-xl flex flex-col items-center justify-center" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-          <svg width="280" height="280" viewBox="0 0 280 280">
-            <circle cx="140" cy="140" r="130" fill="none" stroke={COLORS.border} strokeWidth="1" strokeDasharray="3 6" />
-            <circle cx="140" cy="140" r={r} fill={COLORS.surface2} stroke={COLORS.blue} strokeWidth="2" />
-            <text x="140" y="136" textAnchor="middle" fill={COLORS.text} fontSize="26" fontFamily="'Space Grotesk',sans-serif" fontWeight="700">
-              {combined.toFixed(1)}
-            </text>
-            <text x="140" y="158" textAnchor="middle" fill={COLORS.textDim} fontSize="12" fontFamily="'IBM Plex Mono',monospace">
-              mm ⌀
-            </text>
-          </svg>
-          <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.78rem", color: COLORS.textDim, textAlign: "center", marginTop: "0.5rem" }}>
-            Círculo exterior punteado = referencia de 26 mm de diámetro
-          </div>
-        </div>
-      </div>
-      <div
-        className="mt-5 p-3 rounded-lg"
-        style={{ background: COLORS.surface2, border: `1px solid ${COLORS.border}`, fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.8rem", color: COLORS.textDim, lineHeight: 1.5, maxWidth: "700px" }}
-      >
-        Cálculo orientativo por suma de áreas circulares. Siempre confirmar el diámetro real con bloque calibrador en mesa antes de definir el túnel.
-      </div>
-    </div>
+    <svg viewBox="0 0 360 360" className="gi-plate" role="img" aria-label={`Diámetro combinado estimado: ${combined.toFixed(1)} milímetros`} style={{ borderRadius: 12 }}>
+      <rect width="360" height="360" fill={C.drape} />
+      <rect width="360" height="360" fill="url(#gi-grid)" />
+      {rings.map((d) => (
+        <circle key={d} cx="180" cy="180" r={d * k} fill="none" stroke={C.steelDark} strokeWidth="1.2" strokeDasharray="3 5" />
+      ))}
+      <circle cx="180" cy="180" r={r} fill={C.tendon} stroke={C.violet} strokeWidth="3" />
+      {rings.map((d) => (
+        <text key={d} x={180 + d * k * 0.707 + 3} y={180 - d * k * 0.707 - 3} fontSize="11" fontWeight="600" fill={C.inkSoft} stroke={C.drape} strokeWidth="3" paintOrder="stroke" fontFamily="'Schibsted Grotesk',sans-serif">{d}</text>
+      ))}
+      <text x="180" y="186" textAnchor="middle" fontSize="40" fontWeight="800" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">{combined.toFixed(1)}</text>
+      <text x="180" y="208" textAnchor="middle" fontSize="14" fill={C.violet} fontFamily="'Schibsted Grotesk',sans-serif">mm de diámetro</text>
+    </svg>
   );
 }
 
-function Row({ label, value, highlight }) {
+function Calculadora() {
+  const [strands, setStrands] = useState(4);
+  const [diameter, setDiameter] = useState(5.5);
+  const { area, combined, suggested } = useMemo(() => {
+    const single = Math.PI * Math.pow(diameter / 2, 2);
+    const total = single * strands;
+    const comb = 2 * Math.sqrt(total / Math.PI);
+    return { area: total, combined: comb, suggested: Math.round((comb + 0.5) * 2) / 2 };
+  }, [strands, diameter]);
+
   return (
-    <div className="flex items-center justify-between py-1.5" style={{ borderBottom: `1px solid ${COLORS.border}` }}>
-      <span style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.textDim }}>{label}</span>
-      <span
-        style={{
-          fontFamily: "'IBM Plex Mono',monospace",
-          fontSize: highlight ? "1rem" : "0.85rem",
-          fontWeight: 600,
-          color: highlight ? COLORS.rust : COLORS.text,
-        }}
-      >
-        {value}
-      </span>
+    <div>
+      <h1 className="gi-h2" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)" }}>Calculadora de diámetro de injerto</h1>
+      <p className="gi-sub">
+        Estimación orientativa del diámetro combinado a partir del número de fascículos y su grosor promedio medido en mesa. Aplica a injertos de isquiotibiales usados en LCA, LCP o como fuente de aumentación en colaterales.
+      </p>
+      <div className="gi-calc">
+        <div className="gi-panel">
+          <label className="gi-label" htmlFor="gi-strands"><span>Fascículos</span><span>{strands}</span></label>
+          <input id="gi-strands" className="gi-range" type="range" min="2" max="6" step="1" value={strands} onChange={(e) => setStrands(Number(e.target.value))} />
+          <label className="gi-label" htmlFor="gi-diam"><span>Grosor promedio por hebra</span><span>{diameter.toFixed(1)} mm</span></label>
+          <input id="gi-diam" className="gi-range" type="range" min="3.5" max="8" step="0.1" value={diameter} onChange={(e) => setDiameter(Number(e.target.value))} />
+          <div className="gi-row"><span>Área total combinada</span><b>{area.toFixed(1)} mm²</b></div>
+          <div className="gi-row gi-row-main"><span>Diámetro combinado estimado</span><b>{combined.toFixed(1)} mm</b></div>
+          <div className="gi-row"><span>Túnel sugerido (+0,5 mm)</span><b>{suggested.toFixed(1)} mm</b></div>
+          <p className="gi-note">Cálculo orientativo por suma de áreas circulares. Confirmá siempre el diámetro real con el calibrador en mesa antes de definir el túnel.</p>
+        </div>
+        <div className="gi-panel" style={{ padding: 14 }}>
+          <Gauge combined={combined} />
+          <p className="gi-note" style={{ margin: "10px 6px 0" }}>Los círculos punteados marcan referencias de 6 a 18 mm de diámetro.</p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -800,43 +1337,24 @@ function Row({ label, value, highlight }) {
 function Implantes() {
   return (
     <div>
-      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
-        Comparador de sistemas de fijación
-      </h1>
-      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem" }}>
-        Sistemas de fijación lado a lado, con uso típico en LCA, LCP y aumentación de colaterales.
-      </p>
-      <div className="flex flex-col gap-3 mt-6">
+      <h1 className="gi-h2" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)" }}>Comparador de sistemas de fijación</h1>
+      <p className="gi-sub">Sistemas de fijación lado a lado, con su uso típico en LCA, LCP y aumentación de colaterales.</p>
+      <div className="gi-papers">
         {IMPLANTES.map((imp, i) => (
-          <div key={i} className="p-4 rounded-xl grid grid-cols-1 sm:grid-cols-[1fr_1.4fr_1.4fr] gap-3" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
+          <article key={i} className="gi-impl">
+            <ImplantIcon nombre={imp.nombre} />
             <div>
-              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, color: COLORS.text, fontSize: "0.95rem" }}>{imp.nombre}</div>
-              <div
-                style={{
-                  fontFamily: "'IBM Plex Mono',monospace",
-                  fontSize: "0.68rem",
-                  color: COLORS.blue,
-                  marginTop: "0.4rem",
-                  display: "inline-block",
-                  background: COLORS.surface2,
-                  padding: "2px 7px",
-                  borderRadius: "5px",
-                  border: `1px solid ${COLORS.border}`,
-                }}
-              >
-                {imp.fijacion}
+              <h3 className="gi-card-title">{imp.nombre}</h3>
+              <div style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <span className="gi-chip">{imp.fijacion}</span>
               </div>
-              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.75rem", color: COLORS.textDim, marginTop: "0.5rem" }}>{imp.uso}</div>
+              <p className="gi-card-text">{imp.uso}</p>
+              <div className="gi-impl-cols">
+                <div className="gi-pro"><span className="gi-mini">Ventajas</span>{imp.ventajas}</div>
+                <div className="gi-con"><span className="gi-mini">Consideraciones</span>{imp.consideraciones}</div>
+              </div>
             </div>
-            <div>
-              <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.6rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>VENTAJAS</div>
-              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.text, marginTop: "0.25rem", lineHeight: 1.5 }}>{imp.ventajas}</div>
-            </div>
-            <div>
-              <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.6rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>CONSIDERACIONES</div>
-              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.text, marginTop: "0.25rem", lineHeight: 1.5 }}>{imp.consideraciones}</div>
-            </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
@@ -844,99 +1362,29 @@ function Implantes() {
 }
 
 function Papers() {
-  const allTags = useMemo(() => {
-    const s = new Set();
-    PAPERS.forEach((p) => p.tags.forEach((t) => s.add(t)));
-    return Array.from(s);
-  }, []);
   const [filter, setFilter] = useState(null);
-  const filtered = filter ? PAPERS.filter((p) => p.tags.includes(filter)) : PAPERS;
+  const ordered = useMemo(() => [...PAPERS].reverse(), []);
+  const topTags = useMemo(() => {
+    const count = {};
+    PAPERS.forEach((p) => p.tags.forEach((t) => { const k = t.toLowerCase(); count[k] = (count[k] || 0) + 1; }));
+    return Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([t]) => t);
+  }, []);
+  const filtered = filter ? ordered.filter((p) => p.tags.some((t) => t.toLowerCase() === filter)) : ordered;
 
   return (
     <div>
-      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
-        Papers y actualizaciones
-      </h1>
-      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem" }}>
-        Resúmenes de literatura reciente sobre LCA, LCP, colaterales y otras aumentaciones. En producción, este feed se alimentaría automáticamente desde PubMed.
+      <h1 className="gi-h2" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)" }}>Papers y actualizaciones</h1>
+      <p className="gi-sub">
+        Literatura reciente sobre LCA, LCP, colaterales y otras aumentaciones, resumida en español. Cada artículo se revisa antes de publicarse y enlaza a su fuente original.
       </p>
-      <div className="flex flex-wrap gap-2 mt-5">
-        <button
-          onClick={() => setFilter(null)}
-          className="px-3 py-1 rounded-full"
-          style={{
-            fontFamily: "'IBM Plex Mono',monospace",
-            fontSize: "0.72rem",
-            background: filter === null ? COLORS.blue : COLORS.surface,
-            color: filter === null ? COLORS.bg : COLORS.textDim,
-            border: `1px solid ${COLORS.border}`,
-          }}
-        >
-          todos
-        </button>
-        {allTags.map((t) => (
-          <button
-            key={t}
-            onClick={() => setFilter(t)}
-            className="px-3 py-1 rounded-full"
-            style={{
-              fontFamily: "'IBM Plex Mono',monospace",
-              fontSize: "0.72rem",
-              background: filter === t ? COLORS.blue : COLORS.surface,
-              color: filter === t ? COLORS.bg : COLORS.textDim,
-              border: `1px solid ${COLORS.border}`,
-            }}
-          >
-            {t}
-          </button>
+      <div className="gi-filters" role="group" aria-label="Filtrar por tema">
+        <button className="gi-filter" aria-pressed={filter === null} onClick={() => setFilter(null)}>Todos ({PAPERS.length})</button>
+        {topTags.map((t) => (
+          <button key={t} className="gi-filter" aria-pressed={filter === t} onClick={() => setFilter(t)}>{t}</button>
         ))}
       </div>
-      <div className="flex flex-col gap-3 mt-5">
-        {filtered.map((p, i) => (
-          <div key={i} className="p-4 rounded-xl" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
-            <div className="flex items-start justify-between gap-3">
-              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, color: COLORS.text, fontSize: "0.98rem", lineHeight: 1.4 }}>
-                {p.titulo}
-              </div>
-              {p.nuevo && (
-                <span
-                  className="flex-shrink-0"
-                  style={{
-                    fontFamily: "'IBM Plex Mono',monospace",
-                    fontSize: "0.62rem",
-                    color: COLORS.bg,
-                    background: COLORS.rust,
-                    padding: "2px 7px",
-                    borderRadius: "5px",
-                    fontWeight: 600,
-                  }}
-                >
-                  NUEVO
-                </span>
-              )}
-            </div>
-            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", color: COLORS.blue, marginTop: "0.4rem" }}>
-              {p.revista} · {p.fecha}
-            </div>
-            <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.85rem", color: COLORS.textDim, marginTop: "0.5rem", lineHeight: 1.55 }}>
-              {p.resumen}
-            </div>
-            <div className="flex items-center justify-between mt-3">
-              <div className="flex gap-1.5 flex-wrap">
-                {p.tags.map((t) => (
-                  <span key={t} className="flex items-center gap-1" style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: COLORS.textDim }}>
-                    <Tag size={10} /> {t}
-                  </span>
-                ))}
-              </div>
-                           {p.url && (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1" style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.75rem", color: COLORS.blue, textDecoration: "none" }}>
-                  Ver original <ExternalLink size={12} />
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
+      <div className="gi-papers">
+        {filtered.map((p, i) => <PaperCard key={i} p={p} />)}
       </div>
     </div>
   );
@@ -944,40 +1392,23 @@ function Papers() {
 
 export default function App() {
   const [view, setView] = useState("inicio");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
 
   const renderView = () => {
     switch (view) {
-      case "tecnicas":
-        return <Tecnicas />;
-      case "calculadora":
-        return <Calculadora />;
-      case "implantes":
-        return <Implantes />;
-      case "papers":
-        return <Papers />;
-      default:
-        return <Inicio setView={setView} />;
+      case "tecnicas": return <Tecnicas />;
+      case "calculadora": return <Calculadora />;
+      case "implantes": return <Implantes />;
+      case "papers": return <Papers />;
+      default: return <Inicio setView={setView} />;
     }
   };
 
   return (
-    <div style={{ background: COLORS.bg, minHeight: "600px", fontFamily: "'IBM Plex Sans',sans-serif" }} className="flex relative">
-      <style>{FONTS}</style>
-      <Sidebar view={view} setView={setView} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      {mobileOpen && <div className="fixed inset-0 bg-black/50 z-10 md:hidden" onClick={() => setMobileOpen(false)} />}
-      <div className="flex-1 min-w-0">
-        <div className="md:hidden flex items-center justify-between p-4" style={{ borderBottom: `1px solid ${COLORS.border}` }}>
-          <button onClick={() => setMobileOpen(true)} style={{ color: COLORS.text }}>
-            <Menu size={22} />
-          </button>
-          <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, color: COLORS.text, fontSize: "0.95rem" }}>
-            Injerta
-          </span>
-          <div style={{ width: "22px" }} />
-        </div>
-        <div className="p-6 md:p-10 max-w-4xl">{renderView()}</div>
-      </div>
+    <div className="gi-app">
+      <style>{CSS}</style>
+      <Header view={view} setView={setView} />
+      <main className="gi-main">{renderView()}</main>
     </div>
   );
 }
