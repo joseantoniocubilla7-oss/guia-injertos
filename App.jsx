@@ -492,6 +492,15 @@ const PAPERS = [
     resumen: "El diámetro del injerto de LCA demuestra un engrosamiento máximo al año postoperatorio seguido de reducción gradual hasta los 2 años, aunque permanece significativamente más grueso que en el período inmediato. Estos cambios morfológicos no se correlacionan con los resultados funcionales ni la estabilidad postoperatoria reportados por los pacientes.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42011883/",
   },
+    {
+    titulo: "Comparación de resultados clínicos entre injertos de isquiotibiales trenzados de triple banda versus convencionales de cuádruple banda en reconstrucción de ligamento cruzado anterior",
+    revista: "International orthopaedics",
+    fecha: "2026 Dec",
+    tags: ["lca", "injerto isquiotibial", "técnica trenzada", "diámetro del injerto"],
+    nuevo: true,
+    resumen: "La técnica de injerto trenzado de triple banda produjo injertos de mayor diámetro y mejores puntuaciones funcionales (IKDC y Lysholm) en seguimiento a medio plazo en comparación con la técnica convencional de cuádruple banda, manteniendo ventaja funcional incluso después de ajustar por diámetro del injerto, lo que sugiere una ventaja estructural independiente del grosor.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42616116/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
