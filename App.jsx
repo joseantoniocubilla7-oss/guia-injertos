@@ -411,6 +411,15 @@ const PAPERS = [
     resumen: "Se presenta una técnica artroscópica minimamente invasiva para estabilizar el menisco lateral hipermóvil mediante suturas verticales secuenciales, restaurando la integridad meniscocapsular mientras se preserva la movilidad fisiológica. Este abordaje tissue-preserving proporciona una estrategia reproducible para el tratamiento de esta causa poco frecuente de dolor posterolateral y síntomas mecánicos de rodilla.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42877523/",
   },
+    {
+    titulo: "Preempapado de injertos con vancomicina en reconstrucciones ligamentarias: estado actual y evidencia específica por tipo de injerto",
+    revista: "Journal of ISAKOS : joint disorders & orthopaedic sports medicine",
+    fecha: "2026 Nov 7",
+    tags: ["vancomicina", "LCA", "injertos ligamentarios", "profilaxis infecciones"],
+    nuevo: true,
+    resumen: "El preempapado de injertos con vancomicina se asocia con menores tasas de artritis séptica después de reconstrucción del ligamento cruzado anterior, particularmente con autoinjertos de isquiotibiales, aunque la evidencia clínica es predominantemente observacional y limitada para otros tipos de injertos. Su uso debe considerarse como complemento a la profilaxis sistémica estándar dentro de protocolos estandarizados, sin reemplazar medidas establecidas de prevención de infecciones.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42998406/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
