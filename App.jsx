@@ -474,6 +474,15 @@ const PAPERS = [
     resumen: "En 190 pacientes sometidos a reconstrucción de LCA, la recuperación de ≥90% de la fuerza muscular absoluta preoperatoria en cuádriceps e isquiotibiales al retorno al deporte no mostró diferencias significativas en la tasa de segunda lesión de LCA (16,3% de incidencia global). Este hallazgo sugiere que otros factores biomecánicos y neuromusculares más allá de la fuerza absoluta pueden ser relevantes para la prevención de lesiones recurrentes.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43106637/",
   },
+    {
+    titulo: "Estrategia innovadora de autoinjerto para lesión multiligamentaria crónica de rodilla utilizando tendón peroneo largo bilateral y tendón de Aquiles ipsilateral: reporte de caso",
+    revista: "Case reports in surgery",
+    fecha: "2026",
+    tags: ["lesión multiligamentaria", "autoinjerto", "reconstrucción ligamentaria", "rodilla"],
+    nuevo: true,
+    resumen: "Se presenta la reconstrucción exitosa de una lesión multiligamentaria completa (LCA, LCP y ángulo posterolateral) mediante autoinjertos de tendón peroneo largo ipsilateral para LCA, tendón de Aquiles ipsilateral para LCP, y tendón peroneo largo contralateral para el ángulo posterolateral. Esta estrategia preserva los estabilizadores dinámicos nativos de la rodilla y demuestra ser efectiva en contextos donde los aloinjertos no están disponibles.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43107363/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
