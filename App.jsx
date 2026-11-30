@@ -438,6 +438,15 @@ const PAPERS = [
     resumen: "La adición de tenodesis extraarticular lateral a la reconstrucción del ligamento cruzado anterior acelera la recuperación de la fuerza y el grosor del cuádriceps entre los 3 y 9 meses postoperatorios, particularmente en el vasto intermedio, sin diferencias significativas en las puntuaciones funcionales IKDC. Esta técnica ofrece una ventaja biomecánica en la restauración precoz de la masa muscular del cuádriceps durante el primer año de rehabilitación.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42623902/",
   },
+    {
+    titulo: "Lesiones combinadas del ligamento cruzado anterior y colateral medial: manejo no operatorio favorable en lesiones grado I y sin beneficio evidente del tratamiento agudo versus diferido en lesiones grado II y III. Estudio multicéntrico retrospectivo de la Sociedad Francesa de Artroscopia",
+    revista: "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+    fecha: "2026 Nov 24",
+    tags: ["LCA", "LCM", "manejo quirúrgico", "reconstrucción ligamentaria"],
+    nuevo: true,
+    resumen: "En lesiones combinadas de LCA-LCM, el manejo no operatorio de lesiones grado I del LCM mostró resultados funcionales favorables. Para lesiones grado II y III, no hubo diferencias significativas en resultados entre tratamiento quirúrgico agudo versus diferido, aunque estos hallazgos son exploratorios debido a tamaños muestrales pequeños en los subgrupos de comparación de timing.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43076092/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
