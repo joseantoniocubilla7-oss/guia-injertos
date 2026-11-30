@@ -447,6 +447,15 @@ const PAPERS = [
     resumen: "En lesiones combinadas de LCA-LCM, el manejo no operatorio de lesiones grado I del LCM mostró resultados funcionales favorables. Para lesiones grado II y III, no hubo diferencias significativas en resultados entre tratamiento quirúrgico agudo versus diferido, aunque estos hallazgos son exploratorios debido a tamaños muestrales pequeños en los subgrupos de comparación de timing.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43076092/",
   },
+    {
+    titulo: "Reconstrucción del ligamento cruzado anterior revisional y procedimientos asociados",
+    revista: "Instructional course lectures",
+    fecha: "2027",
+    tags: ["lca revisional", "inestabilidad rotatoria", "laxitud medial", "pendiente tibial"],
+    nuevo: true,
+    resumen: "La cirugía revisional del ligamento cruzado anterior requiere evaluación integral de múltiples factores contribuyentes a la sobrecarga del injerto e inestabilidad persistente, incluyendo laxitud rotatoria, inestabilidad del lado medial, pendiente tibial posterior aumentada y deficiencia meniscal. Esta aproximación comprehensiva difiere significativamente de la reconstrucción primaria y es esencial para el éxito quirúrgico.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43076651/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
