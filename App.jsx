@@ -483,6 +483,15 @@ const PAPERS = [
     resumen: "Se presenta la reconstrucción exitosa de una lesión multiligamentaria completa (LCA, LCP y ángulo posterolateral) mediante autoinjertos de tendón peroneo largo ipsilateral para LCA, tendón de Aquiles ipsilateral para LCP, y tendón peroneo largo contralateral para el ángulo posterolateral. Esta estrategia preserva los estabilizadores dinámicos nativos de la rodilla y demuestra ser efectiva en contextos donde los aloinjertos no están disponibles.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43107363/",
   },
+    {
+    titulo: "Cambios Seriales del Diámetro del Injerto en la Reconstrucción del Ligamento Cruzado Anterior Utilizando Aloinjerto",
+    revista: "Cartilage",
+    fecha: "2026 Dec",
+    tags: ["LCA", "aloinjerto", "diámetro del injerto", "MRI"],
+    nuevo: true,
+    resumen: "El diámetro del injerto de LCA demuestra un engrosamiento máximo al año postoperatorio seguido de reducción gradual hasta los 2 años, aunque permanece significativamente más grueso que en el período inmediato. Estos cambios morfológicos no se correlacionan con los resultados funcionales ni la estabilidad postoperatoria reportados por los pacientes.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42011883/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
