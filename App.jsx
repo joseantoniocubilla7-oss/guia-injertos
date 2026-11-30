@@ -146,7 +146,7 @@ const GRAFTS = [
       "Preservar el paratendón para reparar el sitio donante al cierre — se asocia a menor dolor anterior de rodilla al arrodillarse.",
       "Verificar el diámetro final con bloque calibrador de 10 mm antes de pasar a la mesa de preparación.",
     ],
-    tip: "Variante BTA (bone-tendon-autograft, sin taco patelar): si el constructo mide ≥70 mm de longitud total, se puede omitir el taco óseo patelar y usar solo electrocauterio en el polo inferior — reduce el riesgo de fractura patelar perioperatoria. Cuando el tendón entre tacos óseos es largo, la literatura describe reforzar la fijación distal con un anclaje SwivelLock de 4.75 mm (o tornillo interferencial retrógrado si el tendón supera ~55 mm) para asegurar mejor interferencia y ligamentización posterior. Alternativa reciente (técnica 'BPTB-plus', 2024): en vez de reforzar la fijación, se aumenta el propio injerto sumando un gracilis autólogo o contralateral, abordando la variabilidad de espesor del BTB en vez de la longitud. [VERIFICAR: confirmá el umbral exacto que usás vos — en tu práctica lo aplicás a partir de 4 cm entre tacos — y si preferís reforzar fijación (SwivelLock) o aumentar el injerto (BPTB-plus) en esos casos].",
+    tip: "Variante BTA (bone-tendon-autograft, sin taco patelar): si el constructo mide ≥70 mm de longitud total, se puede omitir el taco óseo patelar y usar solo electrocauterio en el polo inferior — reduce el riesgo de fractura patelar perioperatoria. Cuando el tendón entre tacos óseos es largo, la literatura describe reforzar la fijación distal con un anclaje SwivelLock de 4.75 mm (o tornillo interferencial retrógrado si el tendón supera ~55 mm) para asegurar mejor interferencia y ligamentización posterior. Alternativa reciente (técnica 'BPTB-plus', 2024): en vez de reforzar la fijación, se aumenta el propio injerto sumando un gracilis autólogo o contralateral, abordando la variabilidad de espesor del BTB en vez de la longitud. Criterio del equipo quirúrgico: cuando hay más de 4 cm de tendón entre los tacos óseos se realiza aumentación, que consiste en colocar un fragmento de hueso sobre el tendón para que el tornillo de interferencia comprima hueso y no tendón.",
   },
   {
     id: "sherman-rp",
@@ -231,7 +231,7 @@ const GRAFTS = [
       "Confirmar isometría del injerto en arco de movilidad antes de la fijación definitiva.",
       "Verificar estabilidad en varo y rotación externa tras la fijación.",
     ],
-    tip: "El posicionamiento del túnel femoral es el punto más sensible a errores — la referencia anatómica del epicóndilo lateral y el surco poplíteo debe confirmarse antes de perforar. [VERIFICAR: ¿usás LaPrade con aloinjerto o la variante de peroneo largo autólogo?]",
+    tip: "El posicionamiento del túnel femoral es el punto más sensible a errores — la referencia anatómica del epicóndilo lateral y el surco poplíteo debe confirmarse antes de perforar. Criterio del equipo quirúrgico: en cirugías multiligamentarias se prefiere la Larson modificada con isquiotibiales y se reserva el aloinjerto, cuando se tiene acceso, para LCA y LCP. Es un criterio según experiencia, que se revisa a medida que cambia la evidencia.",
   },
   {
     id: "recto-ant-lcp",
@@ -245,7 +245,7 @@ const GRAFTS = [
       "Plegar el injerto y confirmar que el largo total cubre el recorrido combinado de ambos túneles (tibial + femoral), más extensos que en LCA.",
       "Definir sistema de fijación (botón suspensorio o tornillos) según la longitud final y el diámetro de los túneles.",
     ],
-    tip: "A diferencia de HTH o isquiotibiales, no tiene grandes variantes de técnica — es tendón puro en toda su extensión. La literatura reciente lo describe también en reconstrucción de LCP con doble haz combinando recto anterior y semitendinoso. [VERIFICAR: ¿lo usás como injerto único plegado o combinado con semitendinoso para el doble haz?]",
+    tip: "A diferencia de HTH o isquiotibiales, no tiene grandes variantes de técnica — es tendón puro en toda su extensión. La literatura reciente lo describe también en reconstrucción de LCP con doble haz combinando recto anterior y semitendinoso. Criterio del equipo quirúrgico: se elige cuando se decide un sistema de botón cortical de fijación, generalmente autoajustable, combinado con tornillo de interferencia en LCP, por el largo total del injerto plegado y su buen diámetro cosechado con stripper de 9 mm. También se usa en LCA cuando los isquiotibiales se necesitan para otro gesto quirúrgico.",
   },
   {
     id: "aug-cinta",
@@ -274,7 +274,7 @@ const GRAFTS = [
       "Crear túnel fibular desde la inserción anatómica del LCL hasta la porción posteromedial proximal de la cabeza del peroné (inserción del PFL).",
       "Fijar cada fascículo de forma independiente con tornillo interferencial pequeño intrafibular, con la tensión y el ángulo de flexión correspondiente a cada uno.",
     ],
-    tip: "Estudios biomecánicos no encontraron diferencias en laxitud varo/rotación externa entre Larson, Larson modificada y LaPrade — es una alternativa válida cuando se busca simplicidad técnica con un solo injerto. Búsqueda honesta: no encontré en la literatura un criterio duro de cuándo elegir una sobre otra más allá de disponibilidad de injerto (LaPrade con aloinjerto necesita más tejido) y preferencia/experiencia del cirujano. [VERIFICAR: ¿tu criterio de elección es la disponibilidad de aloinjerto, la complejidad del caso, u otro factor?]",
+    tip: "Estudios biomecánicos no encontraron diferencias en laxitud varo/rotación externa entre Larson, Larson modificada y LaPrade — es una alternativa válida cuando se busca simplicidad técnica con un solo injerto. Criterio del equipo quirúrgico: en cirugías multiligamentarias se elige la Larson modificada porque funciona muy bien y demanda menos tiempo quirúrgico que la LaPrade, y se reserva el aloinjerto para LCA y LCP. Es un criterio según experiencia que se revisa a medida que cambia la evidencia científica.",
   },
   {
     id: "lemaire-mod",
