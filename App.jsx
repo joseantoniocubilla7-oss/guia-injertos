@@ -402,6 +402,15 @@ const PAPERS = [
     resumen: "La adición de tenodesis extraarticular lateral a la reconstrucción del ligamento cruzado anterior favorece la recuperación temprana de la fuerza y la hipertrofia muscular del cuádriceps, con énfasis en el vasto intermedio durante los primeros 9 meses postoperatorios. Este hallazgo sugiere que la estabilización adicional podría optimizar la rehabilitación neuromuscular en fases tempranas tras la reconstrucción ligamentaria.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42623902/",
   },
+    {
+    titulo: "Estabilización artroscópica del menisco lateral hipermóvil mediante técnica de reparación todo dentro",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Nov",
+    tags: ["menisco lateral", "hipermobilidad", "artroscopia", "técnica all-inside"],
+    nuevo: true,
+    resumen: "Se presenta una técnica artroscópica minimamente invasiva para estabilizar el menisco lateral hipermóvil mediante suturas verticales secuenciales, restaurando la integridad meniscocapsular mientras se preserva la movilidad fisiológica. Este abordaje tissue-preserving proporciona una estrategia reproducible para el tratamiento de esta causa poco frecuente de dolor posterolateral y síntomas mecánicos de rodilla.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42877523/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
   ];
 
