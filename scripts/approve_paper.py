@@ -74,8 +74,10 @@ def main():
             method="POST",
             payload={
                 "body": (
-                    "⛔ Este borrador tiene el resumen sin generar (" + resumen[:80] + "). "
-                    "No lo publiqué. Cerralo y esperá a la próxima corrida con la API key corregida."
+                    "⛔ Este borrador no tiene un resumen válido (" + resumen[:80] + "). "
+                    "No lo publiqué. Podés editar el Issue y reemplazar el texto de "
+                    "\"resumen\" en el bloque JSON por uno propio, y volver a comentar ok. "
+                    "O cerralo si no te interesa."
                 )
             },
         )
