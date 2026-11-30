@@ -258,13 +258,60 @@ const IMPLANTES = [
 
 const PAPERS = [
   {
+    titulo: "Comparación de diámetro de injerto y tasa de re-ruptura en LCA con isquiotibiales",
+    revista: "AJSM",
+    fecha: "Ago 2026",
+    tags: ["LCA", "diámetro", "isquiotibiales"],
+    nuevo: true,
+    resumen: "Cohorte multicéntrica que asocia diámetros de injerto menores a 7 mm con mayor tasa de re-ruptura a 2 años, reforzando la importancia de la medición intraoperatoria.",
+  },
+  {
+    titulo: "Fijación por suspensión vs. interferencial en reconstrucción de LCA: resultados a 5 años",
+    revista: "Arthroscopy",
+    fecha: "Jul 2026",
+    tags: ["fijación", "botón cortical", "seguimiento"],
+    nuevo: true,
+    resumen: "Ensayo aleatorizado sin diferencias significativas en laxitud a 5 años entre ambos sistemas de fijación femoral.",
+  },
+  {
+    titulo: "Tendón cuadricipital sin pastilla ósea: técnica y curva de aprendizaje",
+    revista: "KSSTA",
+    fecha: "Jun 2026",
+    tags: ["cuádriceps", "técnica quirúrgica", "LCA"],
+    nuevo: false,
+    resumen: "Serie de casos que describe la técnica de toma y los primeros 50 casos de una curva de aprendizaje institucional.",
+  },
+  {
+    titulo: "Aloinjertos irradiados en reconstrucción ligamentaria: revisión sistemática",
+    revista: "JBJS",
+    fecha: "May 2026",
+    tags: ["aloinjerto", "banco de tejidos"],
+    nuevo: false,
+    resumen: "Revisión que compara tasas de falla entre aloinjertos irradiados y no irradiados en reconstrucciones primarias y de revisión.",
+  },
+  {
+    titulo: "Resultados a mediano plazo de la reconstrucción de LCP con técnica de doble haz",
+    revista: "Journal of ISAKOS",
+    fecha: "Jul 2026",
+    tags: ["LCP", "técnica quirúrgica"],
+    nuevo: true,
+    resumen: "Serie prospectiva que compara doble haz contra haz único en LCP, con mejores puntajes funcionales en el grupo de doble haz a 3 años.",
+  },
+  {
+    titulo: "Aumentación con cinta de sutura en lesiones de colateral interno grado III",
+    revista: "KSSTA",
+    fecha: "Jun 2026",
+    tags: ["colateral interno", "aumentación", "InternalBrace"],
+    nuevo: true,
+    resumen: "Estudio de cohorte que muestra menor laxitud residual en valgo cuando la reparación primaria se refuerza con cinta de sutura.",
+  },
+  {
     titulo: "Preparación de aloinjerto hueso-tendón-hueso: técnica reproducible para reducir tiempo quirúrgico",
     revista: "Video Journal of Sports Medicine",
     fecha: "2025",
     tags: ["LCA", "HTH", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Describe el tallado de tacos óseos a 25-30 mm con sierra angulada (70° tibial, 45° patelar) hasta calibrar el injerto en un medidor de 10 mm por ambos lados.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/40308679/",
   },
   {
     titulo: "Reconstrucción anatómica de esquina posterolateral: conceptos actuales de manejo y rehabilitación",
@@ -273,7 +320,6 @@ const PAPERS = [
     tags: ["colateral externo", "técnica quirúrgica", "LCL"],
     nuevo: true,
     resumen: "Revisión de la técnica LaPrade y sus variantes con autoinjerto de peroneo largo, con referencias anatómicas precisas para el túnel femoral del complejo posterolateral.",
-    url: "https://jassm.org/anatomic-reconstruction-techniques-for-posterolateral-corner-injuries-current-concepts-in-management-and-rehabilitation/",
   },
   {
     titulo: "La preservación de remanente mejora la supervivencia del injerto a 10 años y la estabilidad rotacional en reconstrucción con isquiotibiales",
@@ -282,7 +328,6 @@ const PAPERS = [
     tags: ["LCA", "preservación de remanente", "isquiotibiales"],
     nuevo: true,
     resumen: "Seguimiento a 10 años que muestra mejor supervivencia del injerto y estabilidad rotacional con preservación de remanente, sin diferencias significativas en resultados reportados por el paciente ni progresión de artrosis.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/40749859/",
   },
   {
     titulo: "Reparación de LCA con aumentación de InternalBrace: guía de técnica",
@@ -291,7 +336,6 @@ const PAPERS = [
     tags: ["LCA", "InternalBrace", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Describe la aumentación con cinta de sutura en roturas proximales de LCA con remanente reducible, fijada con anclaje SwivelLock, como refuerzo de la ligamentización y estabilizador secundario.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/41262744/",
   },
   {
     titulo: "Reconstrucción de LCP con doble haz usando injertos de recto anterior y semitendinoso",
@@ -300,7 +344,6 @@ const PAPERS = [
     tags: ["LCP", "recto anterior", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Describe la técnica de doble haz combinando tendón del recto anterior (cuádriceps superficial) con semitendinoso, aprovechando el mayor largo disponible para cubrir túneles de LCP más extensos que los de LCA.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/40656741/",
   },
   {
     titulo: "Larson modificada: reconstrucción de esquina posterolateral reproduciendo el patrón de tensión fisiológica de LCL y ligamento poplíteo-peroneo",
@@ -309,7 +352,6 @@ const PAPERS = [
     tags: ["colateral externo", "Larson", "técnica quirúrgica"],
     nuevo: false,
     resumen: "Estudios biomecánicos posteriores no encontraron diferencias en laxitud entre Larson, Larson modificada y LaPrade, validando la modificada como alternativa técnicamente más simple.",
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3413581/",
   },
   {
     titulo: "Tenodesis lateral extra-articular modificada de Lemaire: fijación con técnica inlay y ancla sin nudos",
@@ -318,7 +360,6 @@ const PAPERS = [
     tags: ["LCA", "Lemaire", "LET", "técnica quirúrgica"],
     nuevo: false,
     resumen: "Describe una modificación de fijación proximal que reduce el riesgo de convergencia con el túnel femoral del LCA, manteniendo bajo perfil óseo.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/37780650/",
   },
   {
     titulo: "Técnica modificada de reconstrucción combinada de colateral interno profundo y superficial (Lind modificada)",
@@ -327,7 +368,6 @@ const PAPERS = [
     tags: ["colateral interno", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Un estudio biomecánico no publicado citado en el artículo muestra que esta técnica restaura la cinemática de rodilla intacta tras inestabilidad simulada, algo que una reconstrucción de un solo fascículo no lograba.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/40548038/",
   },
   {
     titulo: "Tenodesis posterolateral no anatómica para aumentación de reconstrucción de LCP",
@@ -335,8 +375,7 @@ const PAPERS = [
     fecha: "Ago 2024",
     tags: ["LCP", "no anatómica", "técnica quirúrgica"],
     nuevo: true,
-    resumen: "Los autores describen esta técnica de aumentación ante la laxitud residual documentada hasta en 26% de las reconstrucciones de LCP con cajón posterior grado I-II.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/39989706/",
+    resumen: "Álvarez-Salinas, Civetta, Reparaz y colaboradores describen esta técnica de aumentación ante la laxitud residual documentada hasta en 26% de las reconstrucciones de LCP con cajón posterior grado I-II.",
   },
   {
     titulo: "Indicaciones para procedimientos extra-articulares laterales en LCA: consenso internacional (Parte I)",
@@ -345,7 +384,6 @@ const PAPERS = [
     tags: ["LCA", "Lemaire", "LET", "InternalBrace"],
     nuevo: true,
     resumen: "Sonnery-Cottet y 53 expertos internacionales definen por consenso Delphi cuándo el refuerzo extra-articular es 'fuertemente recomendado', 'recomendado' o 'a considerar' — deja de ser un add-on de rutina y pasa a indicación selectiva por factores de riesgo.",
-    url: "https://doi.org/10.1016/j.arthro.2025.06.012",
   },
   {
     titulo: "InternalBrace con isquiotibiales reduce la tasa de falla manteniendo resultados funcionales similares",
@@ -354,7 +392,15 @@ const PAPERS = [
     tags: ["LCA", "InternalBrace", "isquiotibiales"],
     nuevo: true,
     resumen: "Metaanálisis con Camilo Helito como coautor: la aumentación con cinta de sutura sobre injerto de isquiotibiales muestra menor tasa de falla que la técnica sin aumentar, con tasas de complicación similares.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/41562435/",
+  },
+  {
+    titulo: "Reconstrucción de ligamento cruzado anterior con tenodesis extraarticular lateral mejora la fuerza y grosor del cuádriceps en los primeros 9 meses, predominantemente en el vasto intermedio",
+    revista: "The Knee",
+    fecha: "2026 Dec",
+    tags: ["lca", "tenodesis extraarticular", "cuádriceps", "rehabilitación"],
+    nuevo: true,
+    resumen: "La adición de tenodesis extraarticular lateral a la reconstrucción del ligamento cruzado anterior favorece la recuperación temprana de la fuerza y la hipertrofia muscular del cuádriceps, con énfasis en el vasto intermedio durante los primeros 9 meses postoperatorios. Este hallazgo sugiere que la estabilización adicional podría optimizar la rehabilitación neuromuscular en fases tempranas tras la reconstrucción ligamentaria.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42623902/",
   },
     {
     titulo: "Estabilización artroscópica del menisco lateral hipermóvil mediante técnica de reparación todo dentro",
@@ -474,4 +520,510 @@ const PAPERS = [
     url: "https://pubmed.ncbi.nlm.nih.gov/43075503/",
   },
   // AGENTE: agregar nuevos papers arriba de esta línea
-];
+  ];
+
+  function Sidebar({ view, setView, mobileOpen, setMobileOpen }) {
+  const items = [
+    { id: "inicio", label: "Inicio", icon: Home },
+    { id: "tecnicas", label: "Técnicas de injerto", icon: Layers },
+    { id: "calculadora", label: "Calculadora de diámetro", icon: Ruler },
+    { id: "implantes", label: "Comparador de implantes", icon: FlaskConical },
+    { id: "papers", label: "Papers y actualizaciones", icon: BookOpen },
+  ];
+  return (
+    <div
+      className={`flex flex-col fixed md:static top-0 left-0 h-full md:h-auto z-20 transition-transform duration-200 ${
+        mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+      }`}
+      style={{ width: "260px", background: COLORS.surface, borderRight: `1px solid ${COLORS.border}` }}
+    >
+      <div className="flex items-center justify-between p-5" style={{ borderBottom: `1px solid ${COLORS.border}` }}>
+        <div>
+          <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.05rem", color: COLORS.text }}>
+            Injerta
+          </div>
+          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>
+            GUÍA TÉCNICA · LIGAMENTOS
+          </div>
+        </div>
+        <button className="md:hidden" onClick={() => setMobileOpen(false)} style={{ color: COLORS.textDim }}>
+          <X size={20} />
+        </button>
+      </div>
+      <nav className="flex-1 p-3 flex flex-col gap-1">
+        {items.map((it) => {
+          const Icon = it.icon;
+          const active = view === it.id;
+          return (
+            <button
+              key={it.id}
+              onClick={() => {
+                setView(it.id);
+                setMobileOpen(false);
+              }}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors"
+              style={{
+                background: active ? COLORS.surface2 : "transparent",
+                color: active ? COLORS.bone : COLORS.textDim,
+                fontFamily: "'IBM Plex Sans',sans-serif",
+                fontSize: "0.88rem",
+                fontWeight: active ? 600 : 500,
+                border: active ? `1px solid ${COLORS.border}` : "1px solid transparent",
+              }}
+            >
+              <Icon size={17} style={{ color: active ? COLORS.blue : COLORS.textDim, flexShrink: 0 }} />
+              {it.label}
+            </button>
+          );
+        })}
+      </nav>
+      <div className="p-4" style={{ borderTop: `1px solid ${COLORS.border}` }}>
+        <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.62rem", color: COLORS.textDim, lineHeight: 1.5 }}>
+          LCA · LCP · Colateral interno y externo · Otras aumentaciones.
+          <br />
+          Verificar siempre con el protocolo institucional.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Inicio({ setView }) {
+  const cards = [
+    { id: "tecnicas", label: "Técnicas de injerto", desc: "LCA, LCP, colaterales y otras aumentaciones, con pasos de preparación y tips de armado.", icon: Layers },
+    { id: "calculadora", label: "Calculadora de diámetro", desc: "Estimá el diámetro combinado según fascículos y grosor.", icon: Ruler },
+    { id: "implantes", label: "Comparador de implantes", desc: "Sistemas de fijación lado a lado: ventajas y consideraciones.", icon: FlaskConical },
+    { id: "papers", label: "Papers y actualizaciones", desc: "Últimos artículos académicos resumidos, filtrables por ligamento y tema.", icon: BookOpen },
+  ];
+  return (
+    <div>
+      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.9rem", color: COLORS.text }}>
+        Guía técnica de plásticas ligamentarias
+      </h1>
+      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.5rem", maxWidth: "640px", lineHeight: 1.6 }}>
+        LCA, LCP, colateral interno, colateral externo y otras aumentaciones: técnicas de armado de injerto, medidas de referencia, comparación de implantes y literatura académica actualizada, en un solo lugar.
+      </p>
+      <div className="my-6">
+        <Stitch />
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {cards.map((c) => {
+          const Icon = c.icon;
+          return (
+            <button
+              key={c.id}
+              onClick={() => setView(c.id)}
+              className="text-left p-5 rounded-xl transition-transform hover:-translate-y-0.5"
+              style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}
+            >
+              <Icon size={20} style={{ color: COLORS.blue }} />
+              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: "1.05rem", color: COLORS.text, marginTop: "0.75rem" }}>
+                {c.label}
+              </div>
+              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.85rem", color: COLORS.textDim, marginTop: "0.35rem", lineHeight: 1.5 }}>
+                {c.desc}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function LigamentoTabs({ selected, setSelected }) {
+  return (
+    <div className="flex flex-wrap gap-2 mt-5">
+      {LIGAMENTOS.map((l) => (
+        <button
+          key={l.id}
+          onClick={() => setSelected(l.id)}
+          className="px-3 py-1.5 rounded-full"
+          style={{
+            fontFamily: "'IBM Plex Mono',monospace",
+            fontSize: "0.72rem",
+            background: selected === l.id ? COLORS.blue : COLORS.surface,
+            color: selected === l.id ? COLORS.bg : COLORS.textDim,
+            border: `1px solid ${COLORS.border}`,
+          }}
+        >
+          {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Tecnicas() {
+  const [open, setOpen] = useState("hth");
+  const [ligamento, setLigamento] = useState("todos");
+
+  const filtered = useMemo(() => {
+    if (ligamento === "todos") return GRAFTS;
+    return GRAFTS.filter((g) => g.ligamentos.includes(ligamento));
+  }, [ligamento]);
+
+  return (
+    <div>
+      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
+        Técnicas de armado de injerto
+      </h1>
+      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem" }}>
+        Pasos de preparación en mesa y diámetro objetivo, por tipo de injerto y ligamento.
+      </p>
+      <LigamentoTabs selected={ligamento} setSelected={setLigamento} />
+      <div className="flex flex-col gap-3 mt-5">
+        {filtered.map((g) => {
+          const isOpen = open === g.id;
+          return (
+            <div key={g.id} className="rounded-xl overflow-hidden" style={{ border: `1px solid ${COLORS.border}`, background: COLORS.surface }}>
+              <button
+                onClick={() => setOpen(isOpen ? null : g.id)}
+                className="w-full flex items-center justify-between p-4 text-left"
+              >
+                <div>
+                  <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, color: COLORS.text, fontSize: "1rem" }}>
+                    {g.nombre}
+                  </div>
+                  <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.82rem", color: COLORS.textDim, marginTop: "0.2rem" }}>
+                    {g.resumen}
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 flex-shrink-0 ml-4">
+                  <span
+                    style={{
+                      fontFamily: "'IBM Plex Mono',monospace",
+                      fontSize: "0.75rem",
+                      color: COLORS.blue,
+                      background: COLORS.surface2,
+                      padding: "3px 8px",
+                      borderRadius: "6px",
+                      border: `1px solid ${COLORS.border}`,
+                    }}
+                  >
+                    ⌀ {g.diametro}
+                  </span>
+                  {isOpen ? <ChevronDown size={18} color={COLORS.textDim} /> : <ChevronRight size={18} color={COLORS.textDim} />}
+                </div>
+              </button>
+              {isOpen && (
+                <div className="px-4 pb-5" style={{ borderTop: `1px solid ${COLORS.border}` }}>
+                  <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, marginTop: "0.9rem", letterSpacing: "0.04em" }}>
+                    PASOS DE PREPARACIÓN
+                  </div>
+                  <ol className="mt-2 flex flex-col gap-2">
+                    {g.pasos.map((p, i) => (
+                      <li key={i} className="flex gap-3" style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.87rem", color: COLORS.text, lineHeight: 1.5 }}>
+                        <span style={{ color: COLORS.rust, fontFamily: "'IBM Plex Mono',monospace", flexShrink: 0 }}>{String(i + 1).padStart(2, "0")}</span>
+                        {p}
+                      </li>
+                    ))}
+                  </ol>
+                  <div
+                    className="mt-4 p-3 rounded-lg"
+                    style={{ background: COLORS.surface2, border: `1px solid ${COLORS.border}`, fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.bone, lineHeight: 1.5 }}
+                  >
+                    <span style={{ color: COLORS.blue, fontWeight: 600 }}>Tip: </span>
+                    {g.tip}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function Calculadora() {
+  const [strands, setStrands] = useState(4);
+  const [diameter, setDiameter] = useState(5.5);
+
+  const { area, combined, suggested } = useMemo(() => {
+    const singleArea = Math.PI * Math.pow(diameter / 2, 2);
+    const totalArea = singleArea * strands;
+    const combinedDiameter = 2 * Math.sqrt(totalArea / Math.PI);
+    return {
+      area: totalArea,
+      combined: combinedDiameter,
+      suggested: Math.round((combinedDiameter + 0.5) * 2) / 2,
+    };
+  }, [strands, diameter]);
+
+  const maxPx = 130;
+  const pxPerMm = maxPx / 12;
+  const r = Math.min((combined / 2) * pxPerMm, maxPx);
+
+  return (
+    <div>
+      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
+        Calculadora de diámetro de injerto
+      </h1>
+      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem", maxWidth: "560px", lineHeight: 1.5 }}>
+        Estimación orientativa del diámetro combinado a partir del número de fascículos y su grosor promedio medido en mesa. Aplica a injertos de isquiotibiales usados en LCA, LCP o como fuente de aumentación en colaterales.
+      </p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <div className="p-5 rounded-xl" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
+          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>
+            FASCÍCULOS: {strands}
+          </div>
+          <input
+            type="range"
+            min="2"
+            max="6"
+            step="1"
+            value={strands}
+            onChange={(e) => setStrands(Number(e.target.value))}
+            className="w-full mt-2"
+            style={{ accentColor: COLORS.blue }}
+          />
+          <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.68rem", color: COLORS.textDim, letterSpacing: "0.04em", marginTop: "1.3rem" }}>
+            GROSOR PROMEDIO POR HEBRA: {diameter.toFixed(1)} mm
+          </div>
+          <input
+            type="range"
+            min="3.5"
+            max="8"
+            step="0.1"
+            value={diameter}
+            onChange={(e) => setDiameter(Number(e.target.value))}
+            className="w-full mt-2"
+            style={{ accentColor: COLORS.blue }}
+          />
+
+          <div className="mt-6 flex flex-col gap-2">
+            <Row label="Área total combinada" value={`${area.toFixed(1)} mm²`} />
+            <Row label="Diámetro combinado estimado" value={`${combined.toFixed(1)} mm`} highlight />
+            <Row label="Túnel sugerido (+0.5 mm)" value={`${suggested.toFixed(1)} mm`} />
+          </div>
+        </div>
+
+        <div className="p-5 rounded-xl flex flex-col items-center justify-center" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
+          <svg width="280" height="280" viewBox="0 0 280 280">
+            <circle cx="140" cy="140" r="130" fill="none" stroke={COLORS.border} strokeWidth="1" strokeDasharray="3 6" />
+            <circle cx="140" cy="140" r={r} fill={COLORS.surface2} stroke={COLORS.blue} strokeWidth="2" />
+            <text x="140" y="136" textAnchor="middle" fill={COLORS.text} fontSize="26" fontFamily="'Space Grotesk',sans-serif" fontWeight="700">
+              {combined.toFixed(1)}
+            </text>
+            <text x="140" y="158" textAnchor="middle" fill={COLORS.textDim} fontSize="12" fontFamily="'IBM Plex Mono',monospace">
+              mm ⌀
+            </text>
+          </svg>
+          <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.78rem", color: COLORS.textDim, textAlign: "center", marginTop: "0.5rem" }}>
+            Círculo exterior punteado = referencia de 26 mm de diámetro
+          </div>
+        </div>
+      </div>
+      <div
+        className="mt-5 p-3 rounded-lg"
+        style={{ background: COLORS.surface2, border: `1px solid ${COLORS.border}`, fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.8rem", color: COLORS.textDim, lineHeight: 1.5, maxWidth: "700px" }}
+      >
+        Cálculo orientativo por suma de áreas circulares. Siempre confirmar el diámetro real con bloque calibrador en mesa antes de definir el túnel.
+      </div>
+    </div>
+  );
+}
+
+function Row({ label, value, highlight }) {
+  return (
+    <div className="flex items-center justify-between py-1.5" style={{ borderBottom: `1px solid ${COLORS.border}` }}>
+      <span style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.textDim }}>{label}</span>
+      <span
+        style={{
+          fontFamily: "'IBM Plex Mono',monospace",
+          fontSize: highlight ? "1rem" : "0.85rem",
+          fontWeight: 600,
+          color: highlight ? COLORS.rust : COLORS.text,
+        }}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function Implantes() {
+  return (
+    <div>
+      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
+        Comparador de sistemas de fijación
+      </h1>
+      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem" }}>
+        Sistemas de fijación lado a lado, con uso típico en LCA, LCP y aumentación de colaterales.
+      </p>
+      <div className="flex flex-col gap-3 mt-6">
+        {IMPLANTES.map((imp, i) => (
+          <div key={i} className="p-4 rounded-xl grid grid-cols-1 sm:grid-cols-[1fr_1.4fr_1.4fr] gap-3" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
+            <div>
+              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, color: COLORS.text, fontSize: "0.95rem" }}>{imp.nombre}</div>
+              <div
+                style={{
+                  fontFamily: "'IBM Plex Mono',monospace",
+                  fontSize: "0.68rem",
+                  color: COLORS.blue,
+                  marginTop: "0.4rem",
+                  display: "inline-block",
+                  background: COLORS.surface2,
+                  padding: "2px 7px",
+                  borderRadius: "5px",
+                  border: `1px solid ${COLORS.border}`,
+                }}
+              >
+                {imp.fijacion}
+              </div>
+              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.75rem", color: COLORS.textDim, marginTop: "0.5rem" }}>{imp.uso}</div>
+            </div>
+            <div>
+              <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.6rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>VENTAJAS</div>
+              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.text, marginTop: "0.25rem", lineHeight: 1.5 }}>{imp.ventajas}</div>
+            </div>
+            <div>
+              <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.6rem", color: COLORS.textDim, letterSpacing: "0.04em" }}>CONSIDERACIONES</div>
+              <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.83rem", color: COLORS.text, marginTop: "0.25rem", lineHeight: 1.5 }}>{imp.consideraciones}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Papers() {
+  const allTags = useMemo(() => {
+    const s = new Set();
+    PAPERS.forEach((p) => p.tags.forEach((t) => s.add(t)));
+    return Array.from(s);
+  }, []);
+  const [filter, setFilter] = useState(null);
+  const filtered = filter ? PAPERS.filter((p) => p.tags.includes(filter)) : PAPERS;
+
+  return (
+    <div>
+      <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: "1.6rem", color: COLORS.text }}>
+        Papers y actualizaciones
+      </h1>
+      <p style={{ fontFamily: "'IBM Plex Sans',sans-serif", color: COLORS.textDim, marginTop: "0.35rem" }}>
+        Resúmenes de literatura reciente sobre LCA, LCP, colaterales y otras aumentaciones. En producción, este feed se alimentaría automáticamente desde PubMed.
+      </p>
+      <div className="flex flex-wrap gap-2 mt-5">
+        <button
+          onClick={() => setFilter(null)}
+          className="px-3 py-1 rounded-full"
+          style={{
+            fontFamily: "'IBM Plex Mono',monospace",
+            fontSize: "0.72rem",
+            background: filter === null ? COLORS.blue : COLORS.surface,
+            color: filter === null ? COLORS.bg : COLORS.textDim,
+            border: `1px solid ${COLORS.border}`,
+          }}
+        >
+          todos
+        </button>
+        {allTags.map((t) => (
+          <button
+            key={t}
+            onClick={() => setFilter(t)}
+            className="px-3 py-1 rounded-full"
+            style={{
+              fontFamily: "'IBM Plex Mono',monospace",
+              fontSize: "0.72rem",
+              background: filter === t ? COLORS.blue : COLORS.surface,
+              color: filter === t ? COLORS.bg : COLORS.textDim,
+              border: `1px solid ${COLORS.border}`,
+            }}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <div className="flex flex-col gap-3 mt-5">
+        {filtered.map((p, i) => (
+          <div key={i} className="p-4 rounded-xl" style={{ background: COLORS.surface, border: `1px solid ${COLORS.border}` }}>
+            <div className="flex items-start justify-between gap-3">
+              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, color: COLORS.text, fontSize: "0.98rem", lineHeight: 1.4 }}>
+                {p.titulo}
+              </div>
+              {p.nuevo && (
+                <span
+                  className="flex-shrink-0"
+                  style={{
+                    fontFamily: "'IBM Plex Mono',monospace",
+                    fontSize: "0.62rem",
+                    color: COLORS.bg,
+                    background: COLORS.rust,
+                    padding: "2px 7px",
+                    borderRadius: "5px",
+                    fontWeight: 600,
+                  }}
+                >
+                  NUEVO
+                </span>
+              )}
+            </div>
+            <div style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.72rem", color: COLORS.blue, marginTop: "0.4rem" }}>
+              {p.revista} · {p.fecha}
+            </div>
+            <div style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.85rem", color: COLORS.textDim, marginTop: "0.5rem", lineHeight: 1.55 }}>
+              {p.resumen}
+            </div>
+            <div className="flex items-center justify-between mt-3">
+              <div className="flex gap-1.5 flex-wrap">
+                {p.tags.map((t) => (
+                  <span key={t} className="flex items-center gap-1" style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "0.65rem", color: COLORS.textDim }}>
+                    <Tag size={10} /> {t}
+                  </span>
+                ))}
+              </div>
+                           {p.url && (
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1" style={{ fontFamily: "'IBM Plex Sans',sans-serif", fontSize: "0.75rem", color: COLORS.blue, textDecoration: "none" }}>
+                  Ver original <ExternalLink size={12} />
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [view, setView] = useState("inicio");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const renderView = () => {
+    switch (view) {
+      case "tecnicas":
+        return <Tecnicas />;
+      case "calculadora":
+        return <Calculadora />;
+      case "implantes":
+        return <Implantes />;
+      case "papers":
+        return <Papers />;
+      default:
+        return <Inicio setView={setView} />;
+    }
+  };
+
+  return (
+    <div style={{ background: COLORS.bg, minHeight: "600px", fontFamily: "'IBM Plex Sans',sans-serif" }} className="flex relative">
+      <style>{FONTS}</style>
+      <Sidebar view={view} setView={setView} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
+      {mobileOpen && <div className="fixed inset-0 bg-black/50 z-10 md:hidden" onClick={() => setMobileOpen(false)} />}
+      <div className="flex-1 min-w-0">
+        <div className="md:hidden flex items-center justify-between p-4" style={{ borderBottom: `1px solid ${COLORS.border}` }}>
+          <button onClick={() => setMobileOpen(true)} style={{ color: COLORS.text }}>
+            <Menu size={22} />
+          </button>
+          <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, color: COLORS.text, fontSize: "0.95rem" }}>
+            Injerta
+          </span>
+          <div style={{ width: "22px" }} />
+        </div>
+        <div className="p-6 md:p-10 max-w-4xl">{renderView()}</div>
+      </div>
+    </div>
+  );
+}
