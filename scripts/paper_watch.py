@@ -18,13 +18,14 @@ import time
 import re
 import urllib.request
 import urllib.parse
+import xml.etree.ElementTree as ET
 
 PUBMED_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
 SEARCH_TERMS = [
     "ACL graft diameter",
     "ACL reconstruction technique",
-    "PCL reconstruction graft",
+    "posterior cruciate ligament reconstruction",
     "medial collateral ligament reconstruction",
     "lateral collateral ligament reconstruction",
     "posterolateral corner reconstruction",
@@ -63,6 +64,25 @@ def pubmed_search(term, days_back=8):
     return data.get("esearchresult", {}).get("idlist", [])
 
 
+def pubmed_abstract(pmid):
+    """Baja el abstract real del paper desde PubMed (vacío si no tiene)."""
+    params = {"db": "pubmed", "id": pmid, "rettype": "abstract", "retmode": "xml"}
+    url = f"{PUBMED_BASE}/efetch.fcgi?{urllib.parse.urlencode(params)}"
+    try:
+        with urllib.request.urlopen(url) as resp:
+            root = ET.fromstring(resp.read())
+        parts = []
+        for node in root.iter("AbstractText"):
+            label = node.get("Label")
+            text = "".join(node.itertext()).strip()
+            if text:
+                parts.append(f"{label}: {text}" if label else text)
+        return "\n".join(parts)
+    except Exception as e:
+        print(f"No se pudo bajar el abstract de {pmid}: {e}")
+        return ""
+
+
 def pubmed_summary(pmid):
     params = {"db": "pubmed", "id": pmid, "retmode": "json"}
     url = f"{PUBMED_BASE}/esummary.fcgi?{urllib.parse.urlencode(params)}"
@@ -75,6 +95,7 @@ def pubmed_summary(pmid):
         "revista": doc.get("fulljournalname", doc.get("source", "")),
         "fecha": doc.get("pubdate", ""),
         "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+        "abstract": pubmed_abstract(pmid),
     }
 
 
@@ -94,6 +115,9 @@ Título original: {article['titulo_original']}
 Revista: {article['revista']}
 Fecha: {article['fecha']}
 
+Abstract (puede estar vacío):
+{article.get('abstract', '')[:3500] or '[sin abstract]'}
+
 Devolvé SOLO un objeto JSON (sin markdown, sin explicación, sin ```), con
 estas claves exactas:
 - "titulo": el título adaptado al español, tono técnico, para instrumentadores
@@ -101,17 +125,18 @@ estas claves exactas:
   para que suene natural, pero sin inventar hallazgos que no estén en el
   título original.
 - "resumen": 1-2 oraciones en español con el hallazgo concreto y su
-  implicancia práctica. Si no podés inferir el hallazgo con confianza,
+  implicancia práctica, basadas SOLO en el abstract. Si no hay abstract o
+  no podés inferir el hallazgo con confianza,
   usá el texto exacto "[Revisar manualmente: sin abstract disponible]".
 - "tags": lista de 2-4 palabras clave en español en minúscula (ej:
   ["LCA", "diámetro", "isquiotibiales"]).
 
-No inventes datos que no estén en el título. Respondé solo el JSON."""
+No inventes datos que no estén en el título o el abstract. Respondé solo el JSON."""
 
     body = json.dumps(
         {
             "model": "claude-haiku-4-5-20251001",
-            "max_tokens": 400,
+            "max_tokens": 500,
             "messages": [{"role": "user", "content": prompt}],
         }
     ).encode()
