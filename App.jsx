@@ -258,60 +258,13 @@ const IMPLANTES = [
 
 const PAPERS = [
   {
-    titulo: "Comparación de diámetro de injerto y tasa de re-ruptura en LCA con isquiotibiales",
-    revista: "AJSM",
-    fecha: "Ago 2026",
-    tags: ["LCA", "diámetro", "isquiotibiales"],
-    nuevo: true,
-    resumen: "Cohorte multicéntrica que asocia diámetros de injerto menores a 7 mm con mayor tasa de re-ruptura a 2 años, reforzando la importancia de la medición intraoperatoria.",
-  },
-  {
-    titulo: "Fijación por suspensión vs. interferencial en reconstrucción de LCA: resultados a 5 años",
-    revista: "Arthroscopy",
-    fecha: "Jul 2026",
-    tags: ["fijación", "botón cortical", "seguimiento"],
-    nuevo: true,
-    resumen: "Ensayo aleatorizado sin diferencias significativas en laxitud a 5 años entre ambos sistemas de fijación femoral.",
-  },
-  {
-    titulo: "Tendón cuadricipital sin pastilla ósea: técnica y curva de aprendizaje",
-    revista: "KSSTA",
-    fecha: "Jun 2026",
-    tags: ["cuádriceps", "técnica quirúrgica", "LCA"],
-    nuevo: false,
-    resumen: "Serie de casos que describe la técnica de toma y los primeros 50 casos de una curva de aprendizaje institucional.",
-  },
-  {
-    titulo: "Aloinjertos irradiados en reconstrucción ligamentaria: revisión sistemática",
-    revista: "JBJS",
-    fecha: "May 2026",
-    tags: ["aloinjerto", "banco de tejidos"],
-    nuevo: false,
-    resumen: "Revisión que compara tasas de falla entre aloinjertos irradiados y no irradiados en reconstrucciones primarias y de revisión.",
-  },
-  {
-    titulo: "Resultados a mediano plazo de la reconstrucción de LCP con técnica de doble haz",
-    revista: "Journal of ISAKOS",
-    fecha: "Jul 2026",
-    tags: ["LCP", "técnica quirúrgica"],
-    nuevo: true,
-    resumen: "Serie prospectiva que compara doble haz contra haz único en LCP, con mejores puntajes funcionales en el grupo de doble haz a 3 años.",
-  },
-  {
-    titulo: "Aumentación con cinta de sutura en lesiones de colateral interno grado III",
-    revista: "KSSTA",
-    fecha: "Jun 2026",
-    tags: ["colateral interno", "aumentación", "InternalBrace"],
-    nuevo: true,
-    resumen: "Estudio de cohorte que muestra menor laxitud residual en valgo cuando la reparación primaria se refuerza con cinta de sutura.",
-  },
-  {
     titulo: "Preparación de aloinjerto hueso-tendón-hueso: técnica reproducible para reducir tiempo quirúrgico",
     revista: "Video Journal of Sports Medicine",
     fecha: "2025",
     tags: ["LCA", "HTH", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Describe el tallado de tacos óseos a 25-30 mm con sierra angulada (70° tibial, 45° patelar) hasta calibrar el injerto en un medidor de 10 mm por ambos lados.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40308679/",
   },
   {
     titulo: "Reconstrucción anatómica de esquina posterolateral: conceptos actuales de manejo y rehabilitación",
@@ -320,6 +273,7 @@ const PAPERS = [
     tags: ["colateral externo", "técnica quirúrgica", "LCL"],
     nuevo: true,
     resumen: "Revisión de la técnica LaPrade y sus variantes con autoinjerto de peroneo largo, con referencias anatómicas precisas para el túnel femoral del complejo posterolateral.",
+    url: "https://jassm.org/anatomic-reconstruction-techniques-for-posterolateral-corner-injuries-current-concepts-in-management-and-rehabilitation/",
   },
   {
     titulo: "La preservación de remanente mejora la supervivencia del injerto a 10 años y la estabilidad rotacional en reconstrucción con isquiotibiales",
@@ -328,6 +282,7 @@ const PAPERS = [
     tags: ["LCA", "preservación de remanente", "isquiotibiales"],
     nuevo: true,
     resumen: "Seguimiento a 10 años que muestra mejor supervivencia del injerto y estabilidad rotacional con preservación de remanente, sin diferencias significativas en resultados reportados por el paciente ni progresión de artrosis.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40749859/",
   },
   {
     titulo: "Reparación de LCA con aumentación de InternalBrace: guía de técnica",
@@ -336,6 +291,7 @@ const PAPERS = [
     tags: ["LCA", "InternalBrace", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Describe la aumentación con cinta de sutura en roturas proximales de LCA con remanente reducible, fijada con anclaje SwivelLock, como refuerzo de la ligamentización y estabilizador secundario.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41262744/",
   },
   {
     titulo: "Reconstrucción de LCP con doble haz usando injertos de recto anterior y semitendinoso",
@@ -344,6 +300,7 @@ const PAPERS = [
     tags: ["LCP", "recto anterior", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Describe la técnica de doble haz combinando tendón del recto anterior (cuádriceps superficial) con semitendinoso, aprovechando el mayor largo disponible para cubrir túneles de LCP más extensos que los de LCA.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40656741/",
   },
   {
     titulo: "Larson modificada: reconstrucción de esquina posterolateral reproduciendo el patrón de tensión fisiológica de LCL y ligamento poplíteo-peroneo",
@@ -352,6 +309,7 @@ const PAPERS = [
     tags: ["colateral externo", "Larson", "técnica quirúrgica"],
     nuevo: false,
     resumen: "Estudios biomecánicos posteriores no encontraron diferencias en laxitud entre Larson, Larson modificada y LaPrade, validando la modificada como alternativa técnicamente más simple.",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3413581/",
   },
   {
     titulo: "Tenodesis lateral extra-articular modificada de Lemaire: fijación con técnica inlay y ancla sin nudos",
@@ -360,6 +318,7 @@ const PAPERS = [
     tags: ["LCA", "Lemaire", "LET", "técnica quirúrgica"],
     nuevo: false,
     resumen: "Describe una modificación de fijación proximal que reduce el riesgo de convergencia con el túnel femoral del LCA, manteniendo bajo perfil óseo.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/37780650/",
   },
   {
     titulo: "Técnica modificada de reconstrucción combinada de colateral interno profundo y superficial (Lind modificada)",
@@ -368,6 +327,7 @@ const PAPERS = [
     tags: ["colateral interno", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Un estudio biomecánico no publicado citado en el artículo muestra que esta técnica restaura la cinemática de rodilla intacta tras inestabilidad simulada, algo que una reconstrucción de un solo fascículo no lograba.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40548038/",
   },
   {
     titulo: "Tenodesis posterolateral no anatómica para aumentación de reconstrucción de LCP",
@@ -375,7 +335,8 @@ const PAPERS = [
     fecha: "Ago 2024",
     tags: ["LCP", "no anatómica", "técnica quirúrgica"],
     nuevo: true,
-    resumen: "Álvarez-Salinas, Civetta, Reparaz y colaboradores describen esta técnica de aumentación ante la laxitud residual documentada hasta en 26% de las reconstrucciones de LCP con cajón posterior grado I-II.",
+    resumen: "Los autores describen esta técnica de aumentación ante la laxitud residual documentada hasta en 26% de las reconstrucciones de LCP con cajón posterior grado I-II.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39989706/",
   },
   {
     titulo: "Indicaciones para procedimientos extra-articulares laterales en LCA: consenso internacional (Parte I)",
@@ -384,6 +345,7 @@ const PAPERS = [
     tags: ["LCA", "Lemaire", "LET", "InternalBrace"],
     nuevo: true,
     resumen: "Sonnery-Cottet y 53 expertos internacionales definen por consenso Delphi cuándo el refuerzo extra-articular es 'fuertemente recomendado', 'recomendado' o 'a considerar' — deja de ser un add-on de rutina y pasa a indicación selectiva por factores de riesgo.",
+    url: "https://doi.org/10.1016/j.arthro.2025.06.012",
   },
   {
     titulo: "InternalBrace con isquiotibiales reduce la tasa de falla manteniendo resultados funcionales similares",
@@ -392,15 +354,7 @@ const PAPERS = [
     tags: ["LCA", "InternalBrace", "isquiotibiales"],
     nuevo: true,
     resumen: "Metaanálisis con Camilo Helito como coautor: la aumentación con cinta de sutura sobre injerto de isquiotibiales muestra menor tasa de falla que la técnica sin aumentar, con tasas de complicación similares.",
-  },
-  {
-    titulo: "Reconstrucción de ligamento cruzado anterior con tenodesis extraarticular lateral mejora la fuerza y grosor del cuádriceps en los primeros 9 meses, predominantemente en el vasto intermedio",
-    revista: "The Knee",
-    fecha: "2026 Dec",
-    tags: ["lca", "tenodesis extraarticular", "cuádriceps", "rehabilitación"],
-    nuevo: true,
-    resumen: "La adición de tenodesis extraarticular lateral a la reconstrucción del ligamento cruzado anterior favorece la recuperación temprana de la fuerza y la hipertrofia muscular del cuádriceps, con énfasis en el vasto intermedio durante los primeros 9 meses postoperatorios. Este hallazgo sugiere que la estabilización adicional podría optimizar la rehabilitación neuromuscular en fases tempranas tras la reconstrucción ligamentaria.",
-    url: "https://pubmed.ncbi.nlm.nih.gov/42623902/",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41562435/",
   },
     {
     titulo: "Estabilización artroscópica del menisco lateral hipermóvil mediante técnica de reparación todo dentro",
@@ -520,7 +474,7 @@ const PAPERS = [
     url: "https://pubmed.ncbi.nlm.nih.gov/43075503/",
   },
   // AGENTE: agregar nuevos papers arriba de esta línea
-  ];
+];
 
   function Sidebar({ view, setView, mobileOpen, setMobileOpen }) {
   const items = [
