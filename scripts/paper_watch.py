@@ -241,7 +241,7 @@ def main():
 
     for author_term in AUTHOR_SEARCHES:
         try:
-            ids = pubmed_search(author_term, days_back=30)
+            ids = pubmed_search(author_term, days_back=10)
         except Exception as e:
             print(f"Error buscando autor '{author_term}': {e}")
             continue
