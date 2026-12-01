@@ -51,7 +51,7 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY")
 
 
-def pubmed_search(term, days_back=8):
+def pubmed_search(term, days_back=10):
     params = {
         "db": "pubmed",
         "term": f"{term} AND (\"last {days_back} days\"[dp])",
