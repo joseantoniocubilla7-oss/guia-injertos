@@ -1108,23 +1108,23 @@ function BrandMark({ size = 30 }) {
 
 const FOTOS = {
   cuad: [
-    { src: "/img/cuadricipital-1.webp", cap: "Injerto cuadricipital armado, medido junto a la regla." },
-    { src: "/img/cuadricipital-2.webp", cap: "Control del injerto con tracción de las suturas." },
-    { src: "/img/cuadricipital-3.webp", cap: "Injerto completo, con ambos extremos suturados." },
-    { src: "/img/cuadricipital-boton.webp", cap: "Injerto con botón cortical y su lazo de suspensión." },
+    { src: "/img/public/img/cuadricipital-1.webp", cap: "Injerto cuadricipital armado, medido junto a la regla." },
+    { src: "/img/public/img/cuadricipital-2.webp", cap: "Control del injerto con tracción de las suturas." },
+    { src: "/img/public/img/cuadricipital-3.webp", cap: "Injerto completo, con ambos extremos suturados." },
+    { src: "/img/public/img/cuadricipital-boton.webp", cap: "Injerto con botón cortical y su lazo de suspensión." },
   ],
   isq: [
-    { src: "/img/isquiotibiales-tabla.webp", cap: "Tendones isquiotibiales sobre la tabla de armado. En el vaso: solución fisiológica con 1 g de vancomicina en 100 ml, para profilaxis antibiótica del injerto." },
-    { src: "/img/isquiotibiales-armado-1.webp", cap: "Injerto de isquiotibiales plegado y suturado, medido con regla." },
-    { src: "/img/isquiotibiales-armado-2.webp", cap: "Control de la longitud del injerto armado." },
-    { src: "/img/isquiotibiales-armado-3.webp", cap: "Verificación del injerto antes de pasar al botón." },
-    { src: "/img/isquiotibiales-gasa.webp", cap: "Injerto protegido con gasa sobre la tabla, con los botones de fijación preparados." },
-    { src: "/img/lca-segmentos.webp", cap: "Protección del tendón frente al tornillo de interferencia en el túnel femoral. Los extremos en rojo (3 cm y 2 cm) van dentro de los túneles y el segmento azul (3 cm) queda en posición intraarticular. El mismo criterio se aplica al hueso-tendón-hueso cuando hay más de 4 cm de tendón entre taco y taco." },
-    { src: "/img/fluoro-ap.webp", cap: "Fluoroscopía de frente: LCA all-inside con fijación bicortical con botones, que respeta la fisis (paciente pediátrico)." },
-    { src: "/img/fluoro-lateral.webp", cap: "Fluoroscopía de perfil de la misma técnica: botones femoral y tibial por fuera de la fisis." },
+    { src: "/img/public/img/isquiotibiales-tabla.webp", cap: "Tendones isquiotibiales sobre la tabla de armado. En el vaso: solución fisiológica con 1 g de vancomicina en 100 ml, para profilaxis antibiótica del injerto." },
+    { src: "/img/public/img/isquiotibiales-armado-1.webp", cap: "Injerto de isquiotibiales plegado y suturado, medido con regla." },
+    { src: "/img/public/img/isquiotibiales-armado-2.webp", cap: "Control de la longitud del injerto armado." },
+    { src: "/img/public/img/isquiotibiales-armado-3.webp", cap: "Verificación del injerto antes de pasar al botón." },
+    { src: "/img/public/img/isquiotibiales-gasa.webp", cap: "Injerto protegido con gasa sobre la tabla, con los botones de fijación preparados." },
+    { src: "/img/public/img/lca-segmentos.webp", cap: "Protección del tendón frente al tornillo de interferencia en el túnel femoral. Los extremos en rojo (3 cm y 2 cm) van dentro de los túneles y el segmento azul (3 cm) queda en posición intraarticular. El mismo criterio se aplica al hueso-tendón-hueso cuando hay más de 4 cm de tendón entre taco y taco." },
+    { src: "/img/public/img/fluoro-ap.webp", cap: "Fluoroscopía de frente: LCA all-inside con fijación bicortical con botones, que respeta la fisis (paciente pediátrico)." },
+    { src: "/img/public/img/fluoro-lateral.webp", cap: "Fluoroscopía de perfil de la misma técnica: botones femoral y tibial por fuera de la fisis." },
   ],
   hth: [
-    { src: "/img/hth.webp", cap: "Injerto hueso-tendón-hueso con ambos tacos óseos perforados y suturas pasadas." },
+    { src: "/img/public/img/hth.webp", cap: "Injerto hueso-tendón-hueso con ambos tacos óseos perforados y suturas pasadas." },
   ],
 };
 
