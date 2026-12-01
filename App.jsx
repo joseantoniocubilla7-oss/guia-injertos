@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { ExternalLink, ArrowRight, Plus, Minus } from "lucide-react";
+import { ExternalLink, ArrowRight, Plus, Minus, Camera } from "lucide-react";
 
 /* Paleta: paño quirúrgico, tinta verde, tendón, y violeta de marcador para las medidas */
 const C = {
@@ -120,6 +120,22 @@ const CSS = `
 
 .gi-latest { display: grid; gap: 12px; margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 
+.gi-tabs { display: inline-flex; gap: 4px; padding: 4px; background: ${C.drape}; border-radius: 12px; }
+.gi-tab { border: 0; background: transparent; color: ${C.inkSoft}; font-weight: 600; font-size: 0.88rem; padding: 7px 14px; border-radius: 9px; }
+.gi-tab[aria-pressed="true"] { background: ${C.paper}; color: ${C.ink}; box-shadow: 0 0 0 1px ${C.lineDeep}; }
+.gi-photo { margin: 0; }
+.gi-photo-frame { display: grid; place-items: center; background: ${C.drape}; border: 1px solid ${C.line}; border-radius: 12px; overflow: hidden; }
+.gi-photo-frame img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+.gi-photo-cap { font-size: 0.88rem; color: ${C.inkSoft}; margin-top: 8px; }
+.gi-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.gi-thumb { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; width: 58px; height: 58px; background: ${C.drape}; }
+.gi-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gi-thumb[aria-current="true"] { border-color: ${C.violet}; }
+.gi-more { margin-top: 14px; border: 1px solid ${C.line}; border-radius: 12px; background: ${C.paper}; }
+.gi-more summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 0.9rem; color: ${C.green}; }
+.gi-more .gi-plate { border-radius: 0 0 12px 12px; }
+.gi-photo-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 600; color: ${C.inkSoft}; }
+
 .gi-foot { margin-top: 64px; padding-top: 22px; border-top: 1px solid ${C.lineDeep}; color: ${C.inkSoft}; font-size: 0.88rem; max-width: 70ch; }
 `;
 
@@ -146,7 +162,7 @@ const GRAFTS = [
       "Preservar el paratendón para reparar el sitio donante al cierre — se asocia a menor dolor anterior de rodilla al arrodillarse.",
       "Verificar el diámetro final con bloque calibrador de 10 mm antes de pasar a la mesa de preparación.",
     ],
-    tip: "Variante BTA (bone-tendon-autograft, sin taco patelar): si el constructo mide ≥70 mm de longitud total, se puede omitir el taco óseo patelar y usar solo electrocauterio en el polo inferior — reduce el riesgo de fractura patelar perioperatoria. Cuando el tendón entre tacos óseos es largo, la literatura describe reforzar la fijación distal con un anclaje SwivelLock de 4.75 mm (o tornillo interferencial retrógrado si el tendón supera ~55 mm) para asegurar mejor interferencia y ligamentización posterior. Alternativa reciente (técnica 'BPTB-plus', 2024): en vez de reforzar la fijación, se aumenta el propio injerto sumando un gracilis autólogo o contralateral, abordando la variabilidad de espesor del BTB en vez de la longitud. Criterio del equipo quirúrgico: cuando hay más de 4 cm de tendón entre los tacos óseos se realiza aumentación, que consiste en colocar un fragmento de hueso sobre el tendón para que el tornillo de interferencia comprima hueso y no tendón.",
+    tip: "Variante BTA (bone-tendon-autograft, sin taco patelar): si el constructo mide ≥70 mm de longitud total, se puede omitir el taco óseo patelar y usar solo electrocauterio en el polo inferior — reduce el riesgo de fractura patelar perioperatoria. Cuando el tendón entre tacos óseos es largo, la literatura describe reforzar la fijación distal con un anclaje SwivelLock de 4.75 mm (o tornillo interferencial retrógrado si el tendón supera ~55 mm) para asegurar mejor interferencia y ligamentización posterior. Alternativa reciente (técnica 'BPTB-plus', 2024): en vez de reforzar la fijación, se aumenta el propio injerto sumando un gracilis autólogo o contralateral, abordando la variabilidad de espesor del BTB en vez de la longitud. Criterio del equipo quirúrgico: cuando hay más de 4 cm de tendón entre los tacos óseos se realiza aumentación, que consiste en colocar un fragmento de hueso sobre el tendón para que el tornillo de interferencia comprima hueso y no tendón. El fragmento se obtiene de la esponjosa sobrante al dar forma al taco óseo y se modela hasta lograr el diámetro deseado.",
   },
   {
     id: "sherman-rp",
@@ -846,6 +862,56 @@ function PlateKneeMedial() {
   );
 }
 
+function PlateFootprint() {
+  return (
+    <PlateBase w={320} h={216} label="Esquema de la huella femoral del LCA en la pared lateral de la escotadura, con los haces anteromedial y posterolateral">
+      <defs>
+        <clipPath id="gi-fp-am"><rect x="40" y="40" width="80" height="62" /></clipPath>
+        <clipPath id="gi-fp-pl"><rect x="40" y="102" width="80" height="70" /></clipPath>
+      </defs>
+      {/* pared lateral de la escotadura */}
+      <path d="M24 60 C24 34 60 24 100 24 L214 24 L214 150 C190 152 176 160 166 168 C140 190 70 192 44 164 C26 144 24 100 24 60 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.4" />
+      {[[120, 54], [150, 70], [178, 52], [196, 96], [150, 112], [126, 138], [184, 128], [110, 44]].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="1.5" fill={C.boneShade} />
+      ))}
+      {/* cartílago del borde posterior */}
+      <path d="M24 60 C24 100 26 144 44 164 C70 192 140 190 166 168 C176 160 190 152 214 150" fill="none" stroke="#E3EEEA" strokeWidth="13" strokeLinecap="round" />
+      <path d="M24 60 C24 100 26 144 44 164 C70 192 140 190 166 168 C176 160 190 152 214 150" fill="none" stroke={C.steelDark} strokeWidth="1" strokeLinecap="round" transform="translate(-6 0)" opacity="0.55" />
+      {/* interfaz hueso-cartílago */}
+      <path d="M34 64 C34 100 37 138 53 156 C75 180 134 180 158 162 C172 152 190 145 214 143" fill="none" stroke={C.ink} strokeWidth="1.6" strokeDasharray="6 5" strokeLinecap="round" />
+      {/* línea intercondílea */}
+      <path d="M28 58 C30 38 62 28 100 26 L214 26" fill="none" stroke={C.violet} strokeWidth="2.2" strokeDasharray="2 5" strokeLinecap="round" />
+      {/* huella: haz anteromedial (arriba) y posterolateral (abajo) */}
+      <g transform="rotate(-10 80 102)">
+        <ellipse cx="80" cy="102" rx="19" ry="40" fill={C.green} clipPath="url(#gi-fp-am)" />
+        <ellipse cx="80" cy="102" rx="19" ry="40" fill={C.greenDeep} clipPath="url(#gi-fp-pl)" />
+        <ellipse cx="80" cy="102" rx="19" ry="40" fill="none" stroke={C.paper} strokeWidth="1.6" />
+        <line x1="60" y1="102" x2="100" y2="102" stroke={C.paper} strokeWidth="1.6" />
+        <text x="80" y="88" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="800" fontFamily="'Bricolage Grotesque',sans-serif">AM</text>
+        <text x="80" y="122" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="800" fontFamily="'Bricolage Grotesque',sans-serif">PL</text>
+      </g>
+      {/* rótulos */}
+      <g stroke={C.inkSoft} strokeWidth="0.9" fill="none" strokeDasharray="2 3">
+        <line x1="150" y1="26" x2="226" y2="30" />
+        <line x1="100" y1="96" x2="226" y2="96" />
+        <line x1="150" y1="176" x2="226" y2="166" />
+      </g>
+      <g fill={C.ink} fontSize="11" fontWeight="600" fontFamily="'Schibsted Grotesk',sans-serif">
+        <text x="230" y="30">Línea</text><text x="230" y="43">intercondílea</text>
+        <text x="230" y="95">Huella del LCA</text><text x="230" y="108" fill={C.inkSoft} fontWeight="500">AM + PL</text>
+        <text x="230" y="165">Interfaz</text><text x="230" y="178">hueso–cartílago</text>
+      </g>
+      {/* orientación */}
+      <g stroke={C.violet} strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="24" y1="204" x2="214" y2="204" />
+        <path d="M32 199 L24 204 L32 209" /><path d="M206 199 L214 204 L206 209" />
+      </g>
+      <text x="40" y="200" fill={C.violet} fontSize="11" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">posterior</text>
+      <text x="206" y="200" textAnchor="end" fill={C.violet} fontSize="11" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">anterior</text>
+    </PlateBase>
+  );
+}
+
 const PLATES = {
   btb: PlateBTB,
   hamstring: PlateHamstring,
@@ -1038,6 +1104,54 @@ function BrandMark({ size = 30 }) {
   );
 }
 
+/* ───────── Fotos propias (las imágenes viven en /public/img del repositorio) ───────── */
+
+const FOTOS = {
+  cuad: [
+    { src: "/img/cuadricipital-1.webp", cap: "Injerto cuadricipital armado, medido junto a la regla." },
+    { src: "/img/cuadricipital-2.webp", cap: "Control del injerto con tracción de las suturas." },
+    { src: "/img/cuadricipital-3.webp", cap: "Injerto completo, con ambos extremos suturados." },
+    { src: "/img/cuadricipital-boton.webp", cap: "Injerto con botón cortical y su lazo de suspensión." },
+  ],
+  isq: [
+    { src: "/img/isquiotibiales-tabla.webp", cap: "Tendones isquiotibiales sobre la tabla de armado. En el vaso: solución fisiológica con 1 g de vancomicina en 100 ml, para profilaxis antibiótica del injerto." },
+    { src: "/img/isquiotibiales-armado-1.webp", cap: "Injerto de isquiotibiales plegado y suturado, medido con regla." },
+    { src: "/img/isquiotibiales-armado-2.webp", cap: "Control de la longitud del injerto armado." },
+    { src: "/img/isquiotibiales-armado-3.webp", cap: "Verificación del injerto antes de pasar al botón." },
+    { src: "/img/isquiotibiales-gasa.webp", cap: "Injerto protegido con gasa sobre la tabla, con los botones de fijación preparados." },
+    { src: "/img/lca-segmentos.webp", cap: "Protección del tendón frente al tornillo de interferencia en el túnel femoral. Los extremos en rojo (3 cm y 2 cm) van dentro de los túneles y el segmento azul (3 cm) queda en posición intraarticular. El mismo criterio se aplica al hueso-tendón-hueso cuando hay más de 4 cm de tendón entre taco y taco." },
+    { src: "/img/fluoro-ap.webp", cap: "Fluoroscopía de frente: LCA all-inside con fijación bicortical con botones, que respeta la fisis (paciente pediátrico)." },
+    { src: "/img/fluoro-lateral.webp", cap: "Fluoroscopía de perfil de la misma técnica: botones femoral y tibial por fuera de la fisis." },
+  ],
+  hth: [
+    { src: "/img/hth.webp", cap: "Injerto hueso-tendón-hueso con ambos tacos óseos perforados y suturas pasadas." },
+  ],
+};
+
+function Fotos({ id }) {
+  const lista = FOTOS[id] || [];
+  const [i, setI] = useState(0);
+  const f = lista[Math.min(i, lista.length - 1)];
+  if (!f) return null;
+  return (
+    <figure className="gi-photo">
+      <a className="gi-photo-frame" href={f.src} target="_blank" rel="noopener noreferrer" aria-label="Abrir la foto en tamaño completo">
+        <img src={f.src} alt={f.cap} loading="lazy" decoding="async" />
+      </a>
+      <figcaption className="gi-photo-cap">{f.cap}</figcaption>
+      {lista.length > 1 && (
+        <div className="gi-thumbs" role="group" aria-label="Fotos de esta técnica">
+          {lista.map((x, k) => (
+            <button key={x.src} className="gi-thumb" aria-current={k === i} aria-label={`Foto ${k + 1} de ${lista.length}`} onClick={() => setI(k)}>
+              <img src={x.src} alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      )}
+    </figure>
+  );
+}
+
 
 /* ───────── Interfaz ───────── */
 
@@ -1222,6 +1336,7 @@ function LigamentoFilter({ selected, setSelected }) {
 
 function Tecnicas() {
   const [open, setOpen] = useState("hth");
+  const [vista, setVista] = useState({});
   const [ligamento, setLigamento] = useState("todos");
   const filtered = useMemo(() => (ligamento === "todos" ? GRAFTS : GRAFTS.filter((g) => g.ligamentos.includes(ligamento))), [ligamento]);
 
@@ -1242,6 +1357,7 @@ function Tecnicas() {
                   <p className="gi-card-text">{g.resumen}</p>
                   <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     <span className="gi-chip">Ø {g.diametro}</span>
+                    {FOTOS[g.id] && <span className="gi-photo-badge"><Camera size={14} /> {FOTOS[g.id].length} {FOTOS[g.id].length === 1 ? "foto" : "fotos"}</span>}
                     <span style={{ marginLeft: "auto", color: C.green, fontWeight: 600, fontSize: "0.88rem", display: "inline-flex", alignItems: "center", gap: 4 }}>
                       Ver pasos <Plus size={15} />
                     </span>
@@ -1254,8 +1370,20 @@ function Tecnicas() {
             <div key={g.id} className="gi-card gi-open">
               <div className="gi-open-in">
                 <div className="gi-open-left">
-                  <GraftPlate id={g.id} />
+                  {FOTOS[g.id] && (
+                    <div className="gi-tabs" role="group" aria-label="Tipo de imagen">
+                      <button className="gi-tab" aria-pressed={(vista[g.id] || "fotos") === "fotos"} onClick={() => setVista({ ...vista, [g.id]: "fotos" })}>Fotos ({FOTOS[g.id].length})</button>
+                      <button className="gi-tab" aria-pressed={(vista[g.id] || "fotos") === "esquema"} onClick={() => setVista({ ...vista, [g.id]: "esquema" })}>Esquema</button>
+                    </div>
+                  )}
+                  {FOTOS[g.id] && (vista[g.id] || "fotos") === "fotos" ? <Fotos id={g.id} /> : <GraftPlate id={g.id} />}
                   <div className="gi-tip"><b>Tip: </b>{g.tip}</div>
+                  {g.ligamentos.includes("lca") && (
+                    <details className="gi-more">
+                      <summary>Dónde va el injerto: huella femoral del LCA</summary>
+                      <PlateFootprint />
+                    </details>
+                  )}
                 </div>
                 <div className="gi-card-body" style={{ padding: "20px 22px 22px" }}>
                   <h3 className="gi-card-title" style={{ fontSize: "1.3rem" }}>{g.nombre}</h3>
