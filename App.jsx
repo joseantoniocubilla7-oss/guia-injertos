@@ -136,6 +136,10 @@ const CSS = `
 .gi-more .gi-plate { border-radius: 0 0 12px 12px; }
 .gi-photo-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 600; color: ${C.inkSoft}; }
 
+.gi-author { max-width: 1120px; margin: 0 auto; padding: 22px 20px 44px; border-top: 1px solid ${C.lineDeep}; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; color: ${C.inkSoft}; font-size: 0.88rem; }
+.gi-author img { height: 38px; width: auto; display: block; }
+.gi-author p { margin: 0; max-width: 52ch; }
+
 .gi-foot { margin-top: 64px; padding-top: 22px; border-top: 1px solid ${C.lineDeep}; color: ${C.inkSoft}; font-size: 0.88rem; max-width: 70ch; }
 `;
 
@@ -1537,6 +1541,10 @@ export default function App() {
       <style>{CSS}</style>
       <Header view={view} setView={setView} />
       <main className="gi-main">{renderView()}</main>
+      <footer className="gi-author">
+        <img src="/logo-jose-cubilla.png" alt="José Cubilla, instrumentador quirúrgico" width="147" height="38" />
+        <p>Guía de Injertos es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
+      </footer>
     </div>
   );
 }
