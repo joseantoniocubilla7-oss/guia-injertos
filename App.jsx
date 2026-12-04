@@ -1542,7 +1542,7 @@ export default function App() {
       <Header view={view} setView={setView} />
       <main className="gi-main">{renderView()}</main>
       <footer className="gi-author">
-        <img src="/logo-jose-cubilla.png" alt="José Cubilla, instrumentador quirúrgico" width="147" height="38" />
+        <img src="/01%20jose%20cubilla%20IQ%20-%20elegido_Mesa%20de%20trabajo%202.png" alt="José Cubilla, instrumentador quirúrgico" width="147" height="38" />
         <p>Guía de Injertos es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
       </footer>
     </div>
