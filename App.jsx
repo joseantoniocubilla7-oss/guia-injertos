@@ -670,6 +670,15 @@ const PAPERS = [
     resumen: "La augmentación extraarticular lateral se asoció con menor laxitud rotatoria residual (pivot shift positivo en 12% versus 48%) después de reconstrucción del LCA con injerto de isquiotibiales en pacientes con laxitud preoperatoria grado 3. Los resultados sugieren que la augmentación mejora el control rotacional sin comprometer la estabilidad anterior ni la función temprana.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43144151/",
   },
+    {
+    titulo: "Reconstrucción del LCA con preservación de remanente mediante 'tensión suspensiva' promueve la maduración precoz del injerto ligamentario",
+    revista: "Orthopaedic surgery",
+    fecha: "2026 Dec",
+    tags: ["LCA", "preservación de remanente", "ligamentización", "túnel femoral"],
+    nuevo: true,
+    resumen: "La técnica de preservación de remanente del LCA mediante 'tensión suspensiva' demuestra ventajas significativas en la ligamentización precoz del injerto e inhibición del agrandamiento del túnel femoral a los 3 meses postoperatorios, con resultados funcionales clínicos equivalentes a los 6 meses. Esta aproximación optimiza el potencial biológico del remanente ligamentario, mejorando la cicatrización del injerto en fases tempranas.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42870671/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
