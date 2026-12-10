@@ -616,6 +616,15 @@ const PAPERS = [
     resumen: "La técnica MUIB combinó reconstrucción all-inside de LCA con refuerzo de sutura interna, logrando cero fallas de injerto, resolución completa del dolor a los 6 meses y 95.2% de los pacientes con recuperación funcional superior al 90% a los 12 meses, sin diferencias significativas entre aloinjerto y autoinjerto. Esta técnica presenta un perfil de complicaciones excepcional sin infecciones, artrofibrosis ni complicaciones relacionadas con hardware que requieran reintervención.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42878690/",
   },
+    {
+    titulo: "Técnica artroscópica para reparación de ligamento cruzado anterior aumentada con refuerzo interno: técnica actual",
+    revista: "Journal of ISAKOS : joint disorders & orthopaedic sports medicine",
+    fecha: "2026 Dec",
+    tags: ["ligamento cruzado anterior", "reparación primaria", "refuerzo interno", "artroscopia"],
+    nuevo: true,
+    resumen: "La reparación primaria del ligamento cruzado anterior mediante fijación del muñón proximal con suturas de alta resistencia y refuerzo interno (internal brace) constituye una opción preservadora articular para desgarros proximales agudos seleccionados, permitiendo mantener mecanorreceptores propioceptivos nativos y evitar morbilidad de sitio donante. El refuerzo interno actúa como estabilizador mecánico secundario durante la fase inicial de cicatrización, compartiendo cargas para prevenir separación del sitio de reparación durante el movimiento temprano.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43063765/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
