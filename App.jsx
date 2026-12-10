@@ -589,6 +589,15 @@ const PAPERS = [
     resumen: "Se presenta una técnica quirúrgica reproducible para reconstrucción del LCA utilizando autoinjerto de recto femoral cuádruple, que permite obtener diámetros de injerto comparables o superiores a los constructos de isquiotibiales tradicionales, preservando estructuras profundas del cuádriceps. Esta alternativa ofrece una opción con potencial biomecánico e integración biológica favorable, reduciendo la morbilidad del sitio donante.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43075503/",
   },
+    {
+    titulo: "Efectos clínicos de técnicas de preservación de remanente versus técnicas estándar sin preservación en reconstrucción de ligamento cruzado anterior: revisión sistemática y metaanálisis",
+    revista: "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+    fecha: "2026 Dec",
+    tags: ["LCA", "preservación de remanente", "reconstrucción ligamentosa", "estabilidad articular"],
+    nuevo: true,
+    resumen: "La reconstrucción de LCA con preservación de remanente muestra mejora en estabilidad y cobertura sinovial comparada con técnicas sin preservación, siendo la técnica de sparing superior en estabilidad y la de augmentation en reducción de fallos. La longitud aumentada del remanente preservado correlaciona con mejor estabilidad funcional y reducción de complicaciones, con un ratio óptimo de preservación del 75%.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41190954/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
