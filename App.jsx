@@ -643,6 +643,15 @@ const PAPERS = [
     resumen: "Un programa de investigación de dos décadas estableció landmarks óseos reproducibles para la reconstrucción doble fascículo del ligamento cruzado posterior, integrando estudios biomecánicos robóticos y métodos diagnósticos objetivos, logrando estabilidad comparable a la reconstrucción del ligamento cruzado anterior. Este abordaje anatómicamente fundamentado con protocolos de tensionamiento y rehabilitación validados representa una transformación en el manejo de esta lesión compleja.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42931031/",
   },
+    {
+    titulo: "Puntuación de indicación de tenodesis extraarticular lateral podría minimizar cirugías innecesarias en reconstrucción primaria del ligamento cruzado anterior",
+    revista: "Journal of ISAKOS : joint disorders & orthopaedic sports medicine",
+    fecha: "2026 Dec 1",
+    tags: ["ligamento cruzado anterior", "tenodesis extraarticular lateral", "fallo de injerto", "escala de indicación quirúrgica"],
+    nuevo: true,
+    resumen: "Se desarrolló una escala de indicación para tenodesis extraarticular lateral (LET) en reconstrucciones primarias del LCA que identifica candidatos con alto riesgo de fallo del injerto, proyectando prevenir fallas de injerto con un número necesario a tratar de 10, mientras minimiza procedimientos innecesarios. La escala mostró desempeño comparable a criterios establecidos y requiere validación externa antes de su adopción clínica.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43118829/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
