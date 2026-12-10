@@ -634,6 +634,15 @@ const PAPERS = [
     resumen: "Se describe una técnica de reconstrucción ligamentaria anatómica simultánea de la esquina posterolateral y la articulación tibioperonea proximal usando autoinjertos tendinosos, con fijación secuencial independiente que permite tensionamiento controlado. Esta estrategia proporciona una base estructural estable a nivel de la cabeza del peroné, mejorando la confiabilidad de la reconstrucción posterolateral en lesiones combinadas complejas sin tratamiento estandarizado previo.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42586932/",
   },
+    {
+    titulo: "Enfoque traslacional en el tratamiento de lesiones del ligamento cruzado posterior: desde estudios anatómicos y biomecánicos fundamentales hasta resultados quirúrgicos validados",
+    revista: "The Journal of the American Academy of Orthopaedic Surgeons",
+    fecha: "2026 Dec 15",
+    tags: ["ligamento cruzado posterior", "reconstrucción doble fascículo", "biomecánica", "landmarks óseos"],
+    nuevo: true,
+    resumen: "Un programa de investigación de dos décadas estableció landmarks óseos reproducibles para la reconstrucción doble fascículo del ligamento cruzado posterior, integrando estudios biomecánicos robóticos y métodos diagnósticos objetivos, logrando estabilidad comparable a la reconstrucción del ligamento cruzado anterior. Este abordaje anatómicamente fundamentado con protocolos de tensionamiento y rehabilitación validados representa una transformación en el manejo de esta lesión compleja.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42931031/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
