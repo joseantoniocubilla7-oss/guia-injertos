@@ -598,6 +598,15 @@ const PAPERS = [
     resumen: "La reconstrucción de LCA con preservación de remanente muestra mejora en estabilidad y cobertura sinovial comparada con técnicas sin preservación, siendo la técnica de sparing superior en estabilidad y la de augmentation en reducción de fallos. La longitud aumentada del remanente preservado correlaciona con mejor estabilidad funcional y reducción de complicaciones, con un ratio óptimo de preservación del 75%.",
     url: "https://pubmed.ncbi.nlm.nih.gov/41190954/",
   },
+    {
+    titulo: "El tejido remanente del ligamento cruzado anterior preservado se asocia con menor laxitud rotacional cuantitativa y mejor puntuación artroscópica del injerto en la reconstrucción doble haz: estudio pareado por propensity score",
+    revista: "Journal of experimental orthopaedics",
+    fecha: "2026 Oct",
+    tags: ["LCA", "reconstrucción doble haz", "laxitud rotacional", "remanente"],
+    nuevo: true,
+    resumen: "La preservación de la continuidad femorotibial del tejido remanente del LCA durante la reconstrucción doble haz se asocia con menor velocidad angular rotatoria externa postoperatoria y mejor apariencia artroscópica del injerto. Estos hallazgos sugieren que la técnica de preservación del remanente puede mejorar los resultados mecánicos y biológicos, aunque se requieren estudios prospectivos mayores para establecer su relevancia clínica.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43116232/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
