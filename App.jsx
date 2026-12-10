@@ -652,6 +652,15 @@ const PAPERS = [
     resumen: "Se desarrolló una escala de indicación para tenodesis extraarticular lateral (LET) en reconstrucciones primarias del LCA que identifica candidatos con alto riesgo de fallo del injerto, proyectando prevenir fallas de injerto con un número necesario a tratar de 10, mientras minimiza procedimientos innecesarios. La escala mostró desempeño comparable a criterios establecidos y requiere validación externa antes de su adopción clínica.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43118829/",
   },
+    {
+    titulo: "Reconstrucción del ligamento cruzado posterior all-inside sin portal posterior mediante sonda de radiofrecuencia personalizada",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 3",
+    tags: ["ligamento cruzado posterior", "all-inside", "portal anterior", "neurovascular"],
+    nuevo: true,
+    resumen: "Técnica modificada de reconstrucción all-inside del ligamento cruzado posterior utilizando únicamente portales anteriores, eliminando la necesidad de portal posterior y reduciendo el riesgo neurovascular. Se utiliza una sonda de radiofrecuencia conformada intraoperatoriamente a 70-80° para la preparación anatómica controlada de la entesis tibial.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43134943/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
