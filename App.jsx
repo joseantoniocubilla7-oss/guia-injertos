@@ -607,6 +607,15 @@ const PAPERS = [
     resumen: "La preservación de la continuidad femorotibial del tejido remanente del LCA durante la reconstrucción doble haz se asocia con menor velocidad angular rotatoria externa postoperatoria y mejor apariencia artroscópica del injerto. Estos hallazgos sugieren que la técnica de preservación del remanente puede mejorar los resultados mecánicos y biológicos, aunque se requieren estudios prospectivos mayores para establecer su relevancia clínica.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43116232/",
   },
+    {
+    titulo: "Excelentes resultados a 2 años de la reconstrucción de LCA all-inside con refuerzo interno (MUIB): Análisis de registro de 63 pacientes sin fallas de injerto",
+    revista: "Orthopaedic surgery",
+    fecha: "2026 Dec",
+    tags: ["lca", "all-inside", "refuerzo interno", "resultados funcionales"],
+    nuevo: true,
+    resumen: "La técnica MUIB combinó reconstrucción all-inside de LCA con refuerzo de sutura interna, logrando cero fallas de injerto, resolución completa del dolor a los 6 meses y 95.2% de los pacientes con recuperación funcional superior al 90% a los 12 meses, sin diferencias significativas entre aloinjerto y autoinjerto. Esta técnica presenta un perfil de complicaciones excepcional sin infecciones, artrofibrosis ni complicaciones relacionadas con hardware que requieran reintervención.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42878690/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
