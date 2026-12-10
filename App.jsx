@@ -661,6 +661,15 @@ const PAPERS = [
     resumen: "Técnica modificada de reconstrucción all-inside del ligamento cruzado posterior utilizando únicamente portales anteriores, eliminando la necesidad de portal posterior y reduciendo el riesgo neurovascular. Se utiliza una sonda de radiofrecuencia conformada intraoperatoriamente a 70-80° para la preparación anatómica controlada de la entesis tibial.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43134943/",
   },
+    {
+    titulo: "Estabilidad rotacional de la rodilla después de reconstrucción del ligamento cruzado anterior con o sin augmentación extraarticular lateral - Estudio prospectivo observacional",
+    revista: "Journal of orthopaedic case reports",
+    fecha: "2026 Dec",
+    tags: ["lca", "estabilidad rotatoria", "augmentación extraarticular", "pivot shift"],
+    nuevo: true,
+    resumen: "La augmentación extraarticular lateral se asoció con menor laxitud rotatoria residual (pivot shift positivo en 12% versus 48%) después de reconstrucción del LCA con injerto de isquiotibiales en pacientes con laxitud preoperatoria grado 3. Los resultados sugieren que la augmentación mejora el control rotacional sin comprometer la estabilidad anterior ni la función temprana.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43144151/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
