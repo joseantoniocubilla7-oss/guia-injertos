@@ -625,6 +625,15 @@ const PAPERS = [
     resumen: "La reparación primaria del ligamento cruzado anterior mediante fijación del muñón proximal con suturas de alta resistencia y refuerzo interno (internal brace) constituye una opción preservadora articular para desgarros proximales agudos seleccionados, permitiendo mantener mecanorreceptores propioceptivos nativos y evitar morbilidad de sitio donante. El refuerzo interno actúa como estabilizador mecánico secundario durante la fase inicial de cicatrización, compartiendo cargas para prevenir separación del sitio de reparación durante el movimiento temprano.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43063765/",
   },
+    {
+    titulo: "Reconstrucción anatómica combinada de la esquina posterolateral y la articulación tibioperonea proximal: estrategia quirúrgica para la inestabilidad posterolateral compleja de rodilla",
+    revista: "Orthopaedic surgery",
+    fecha: "2026 Dec",
+    tags: ["esquina posterolateral", "tibioperonea proximal", "inestabilidad de rodilla", "reconstrucción ligamentaria"],
+    nuevo: true,
+    resumen: "Se describe una técnica de reconstrucción ligamentaria anatómica simultánea de la esquina posterolateral y la articulación tibioperonea proximal usando autoinjertos tendinosos, con fijación secuencial independiente que permite tensionamiento controlado. Esta estrategia proporciona una base estructural estable a nivel de la cabeza del peroné, mejorando la confiabilidad de la reconstrucción posterolateral en lesiones combinadas complejas sin tratamiento estandarizado previo.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42586932/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
