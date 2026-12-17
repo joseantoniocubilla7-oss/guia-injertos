@@ -1,57 +1,57 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { ExternalLink, ArrowRight, Plus, Minus, Camera } from "lucide-react";
 
-/* Paleta: paño quirúrgico, tinta verde, tendón, y violeta de marcador para las medidas */
+/* Paleta: azul institucional (#004884), blanco frío, tendón y violeta de marcador para las medidas */
 const C = {
-  page: "#EAF1EE",
-  paper: "#F8FAF7",
-  drape: "#DDE9E5",
-  line: "#C6D8D2",
-  lineDeep: "#AFC6BE",
-  ink: "#11312B",
-  inkSoft: "#4C6861",
-  green: "#2B6A5C",
-  greenDeep: "#1D4A40",
+  page: "#F2F6FA",
+  paper: "#FFFFFF",
+  drape: "#E6EEF7",
+  line: "#DAE4EF",
+  lineDeep: "#BCCDE0",
+  ink: "#0B2239",
+  inkSoft: "#4A6078",
+  green: "#004884",
+  greenDeep: "#00315C",
   tendon: "#EADBBB",
   tendonLight: "#F6EBD3",
   tendonShade: "#CDB88B",
   bone: "#F4EDDC",
   boneShade: "#D6C79F",
   violet: "#5B3E9C",
-  violetSoft: "#ECE6F7",
+  violetSoft: "#E3EEF9",
   suture: "#2F6DB5",
-  steel: "#A3B5B2",
-  steelDark: "#6B8480",
+  steel: "#A9B8C6",
+  steelDark: "#6B7F93",
 };
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Schibsted+Grotesk:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
 
-.gi-app { min-height: 100vh; background: ${C.page}; color: ${C.ink}; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
+.gi-app { min-height: 100vh; background: ${C.page}; color: ${C.ink}; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
 .gi-app * { box-sizing: border-box; }
 .gi-app button { font-family: inherit; cursor: pointer; }
-.gi-app :focus-visible { outline: 2px solid ${C.violet}; outline-offset: 2px; }
-.gi-display { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.015em; }
+.gi-app :focus-visible { outline: 2px solid #1E7FD8; outline-offset: 2px; }
+.gi-display { font-family: 'Manrope', sans-serif; letter-spacing: -0.015em; }
 
-.gi-header { position: sticky; top: 0; z-index: 20; background: rgba(248,250,247,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid ${C.line}; }
+.gi-header { box-shadow: 0 1px 0 rgba(0,49,92,.04); position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid ${C.line}; }
 .gi-header-in { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .gi-brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: ${C.ink}; }
-.gi-brand-name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+.gi-brand-name { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
 .gi-nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
 .gi-nav::-webkit-scrollbar { display: none; }
-.gi-nav button { background: none; border: 0; padding: 8px 14px; border-radius: 10px; font-size: 0.93rem; font-weight: 500; color: ${C.inkSoft}; white-space: nowrap; }
+.gi-nav button { background: none; border: 0; padding: 8px 14px; border-radius: 999px; font-size: 0.93rem; font-weight: 500; color: ${C.inkSoft}; white-space: nowrap; }
 .gi-nav button:hover { background: ${C.drape}; color: ${C.ink}; }
 .gi-nav button[aria-current="page"] { background: ${C.green}; color: #fff; font-weight: 600; }
 @media (max-width: 640px) { .gi-nav { margin-left: 0; width: 100%; justify-content: space-between; } .gi-nav button { padding: 8px 9px; font-size: 0.86rem; } .gi-header-in { gap: 6px; } }
 
 .gi-main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
 
-.gi-hero { display: grid; gap: 28px; align-items: center; grid-template-columns: 1fr; padding: 8px 0 12px; }
-@media (min-width: 920px) { .gi-hero { grid-template-columns: 0.92fr 1.08fr; gap: 44px; padding: 28px 0 20px; } }
-.gi-h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(2.3rem, 5.2vw, 3.7rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0; }
+.gi-hero { display: grid; gap: 28px; align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 920px) { .gi-hero { grid-template-columns: 0.92fr 1.08fr; gap: 44px; } }
+.gi-h1 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: clamp(2.3rem, 5.2vw, 3.7rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0; }
 .gi-lead { color: ${C.inkSoft}; font-size: 1.1rem; max-width: 46ch; margin: 18px 0 0; }
 .gi-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
-.gi-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 12px 18px; font-weight: 600; font-size: 0.97rem; border: 1.5px solid ${C.green}; }
+.gi-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 18px; font-weight: 600; font-size: 0.97rem; border: 1.5px solid ${C.green}; }
 .gi-btn-primary { background: ${C.green}; color: #fff; }
 .gi-btn-primary:hover { background: ${C.greenDeep}; }
 .gi-btn-ghost { background: transparent; color: ${C.green}; }
@@ -61,8 +61,21 @@ const CSS = `
 @keyframes gi-in { from { transform: translate(-34px,-22px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gi-graft { animation: none; } }
 
-.gi-section { margin-top: 52px; }
-.gi-h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin: 0; }
+
+.gi-hero { background: linear-gradient(135deg, #004884 0%, #00315C 100%); color: #fff; border-radius: 26px; padding: 30px 24px; }
+@media (min-width: 920px) { .gi-hero { padding: 52px 52px; } }
+.gi-hero .gi-h1 { color: #fff; }
+.gi-hero .gi-lead { color: rgba(255,255,255,.84); }
+.gi-hero .gi-btn { border-color: #fff; }
+.gi-hero .gi-btn-primary { background: #fff; color: #004884; }
+.gi-hero .gi-btn-primary:hover { background: #E3EEF9; }
+.gi-hero .gi-btn-ghost { color: #fff; }
+.gi-hero .gi-btn-ghost:hover { background: rgba(255,255,255,.12); }
+.gi-hero .gi-hero-plate { border: 0; box-shadow: 0 18px 40px rgba(0,20,45,.35); }
+.gi-card, .gi-card-btn, .gi-panel, .gi-impl, .gi-paper { box-shadow: 0 1px 2px rgba(0,49,92,.06), 0 6px 18px rgba(0,49,92,.04); }
+.gi-card-btn:hover { box-shadow: 0 2px 4px rgba(0,49,92,.08), 0 12px 28px rgba(0,49,92,.10); }
+.gi-section { margin-top: 56px; }
+.gi-h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin: 0; }
 .gi-sub { color: ${C.inkSoft}; margin: 6px 0 0; max-width: 60ch; }
 
 .gi-grid { display: grid; gap: 16px; margin-top: 22px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
@@ -71,7 +84,7 @@ const CSS = `
 .gi-card-btn:hover { border-color: ${C.green}; }
 .gi-plate, .gi-implant { display: block; width: 100%; height: auto; }
 .gi-card-body { padding: 16px 18px 18px; }
-.gi-card-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
+.gi-card-title { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
 .gi-card-text { color: ${C.inkSoft}; font-size: 0.93rem; margin: 6px 0 0; }
 
 .gi-chip { display: inline-block; border-radius: 999px; padding: 4px 11px; font-size: 0.8rem; font-weight: 600; background: ${C.violetSoft}; color: ${C.violet}; }
@@ -101,7 +114,7 @@ const CSS = `
 .gi-label { font-weight: 600; font-size: 0.95rem; display: flex; justify-content: space-between; }
 .gi-range { width: 100%; margin: 10px 0 22px; accent-color: ${C.green}; }
 .gi-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid ${C.line}; gap: 12px; }
-.gi-row b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.1rem; }
+.gi-row b { font-family: 'Manrope', sans-serif; font-size: 1.1rem; }
 .gi-row-main b { font-size: 1.9rem; color: ${C.violet}; }
 .gi-note { margin-top: 18px; font-size: 0.88rem; color: ${C.inkSoft}; }
 
@@ -115,9 +128,9 @@ const CSS = `
 .gi-papers { display: grid; gap: 14px; margin-top: 22px; }
 .gi-paper { background: ${C.paper}; border: 1px solid ${C.line}; border-left: 4px solid ${C.line}; border-radius: 14px; padding: 18px 20px; }
 .gi-paper-new { border-left-color: ${C.violet}; }
-.gi-paper h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 1.08rem; line-height: 1.3; margin: 0; letter-spacing: -0.01em; }
+.gi-paper h3 { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 1.08rem; line-height: 1.3; margin: 0; letter-spacing: -0.01em; }
 .gi-meta { color: ${C.green}; font-weight: 600; font-size: 0.86rem; margin-top: 6px; }
-.gi-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; color: ${C.violet}; text-decoration: none; margin-top: 12px; }
+.gi-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; color: ${C.green}; text-decoration: none; margin-top: 12px; }
 .gi-link:hover { text-decoration: underline; }
 .gi-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 
@@ -142,6 +155,14 @@ const CSS = `
 .gi-author { max-width: 1120px; margin: 0 auto; padding: 22px 20px 44px; border-top: 1px solid ${C.lineDeep}; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; color: ${C.inkSoft}; font-size: 0.88rem; }
 .gi-author img { height: 38px; width: auto; display: block; }
 .gi-author p { margin: 0; max-width: 52ch; }
+/* acentos azules (van al final para ganar a las reglas anteriores) */
+.gi-link { color: ${C.green}; }
+.gi-paper-new { border-left-color: ${C.green}; }
+.gi-con { border-left-color: #1E7FD8; }
+.gi-row-main b { color: ${C.green}; }
+.gi-steps li::before { color: ${C.green}; }
+.gi-chip:not(.gi-chip-plain) { color: ${C.green}; }
+
 
 .gi-foot { margin-top: 64px; padding-top: 22px; border-top: 1px solid ${C.lineDeep}; color: ${C.inkSoft}; font-size: 0.88rem; max-width: 70ch; }
 `;
@@ -1067,7 +1088,7 @@ function ImplantDefs() {
         <stop offset=".65" stopColor="#d2b77c" /><stop offset="1" stopColor="#98793f" />
       </linearGradient>
       <radialGradient id="gi-tile" cx=".5" cy=".38" r=".85">
-        <stop offset="0" stopColor="#FBFCFA" /><stop offset="1" stopColor="#D5E3DE" />
+        <stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#D8E4F1" />
       </radialGradient>
       <filter id="gi-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" /></filter>
       <clipPath id="gi-clip-body"><path d="M45 24 L75 24 L75 92 Q75 101 60 109 Q45 101 45 92 Z" /></clipPath>
@@ -1175,7 +1196,7 @@ function ImplantIcon({ nombre }) {
     <svg viewBox="0 0 120 120" className="gi-implant" role="img" aria-label={nombre}>
       <ImplantDefs />
       <rect width="120" height="120" rx="14" fill="url(#gi-tile)" />
-      <ellipse cx="62" cy="111" rx="30" ry="4.5" fill="#11312B" opacity=".2" filter="url(#gi-soft)" />
+      <ellipse cx="62" cy="111" rx="30" ry="4.5" fill="#0B2239" opacity=".2" filter="url(#gi-soft)" />
       {art}
     </svg>
   );
