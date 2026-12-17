@@ -193,6 +193,12 @@ const CSS = `
 .gi-footer nav { display: grid; gap: 6px; justify-items: start; }
 .gi-footer nav button { background: none; border: 0; padding: 2px 0; color: #C9D8E8; font-size: 0.92rem; text-align: left; }
 .gi-footer nav button:hover { color: #fff; text-decoration: underline; }
+
+/* medidor de la portada: los injertos entran en los orificios */
+@keyframes gi-slide { 0%, 8% { transform: translate(var(--dx), var(--dy)); animation-timing-function: cubic-bezier(.4,0,.2,1); } 42%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.4,0,.2,1); } 96%, 100% { transform: translate(var(--dx), var(--dy)); } }
+.gi-slide { animation: gi-slide 8s infinite both; }
+.gi-slide-b { animation-delay: .5s; }
+@media (prefers-reduced-motion: reduce) { .gi-slide { animation: none; } }
 `;
 
 const LIGAMENTOS = [
@@ -1356,83 +1362,242 @@ function ImplantIcon({ nombre }) {
   );
 }
 
-/* ───────── Calibrador de la portada ───────── */
+/* ───────── Calibrador de la portada (animado) ───────── */
 
 function HeroPlate() {
   const holes = [
-    { d: 7, x: 100 },
-    { d: 8, x: 190 },
-    { d: 9, x: 280 },
-    { d: 10, x: 370 },
-    { d: 11, x: 460 },
+    { d: 7, x: 100 }, { d: 8, x: 190 }, { d: 9, x: 280 }, { d: 10, x: 370 }, { d: 11, x: 460 },
   ];
-  const s = 6.5;
+  const s = 6;
+  const HY = 140; // centro de los orificios
   return (
-    <svg viewBox="0 0 560 430" className="gi-hero-plate" role="img" aria-label="Calibrador de injertos con un injerto de 9 milímetros pasando por el orificio de 9">
+    <svg viewBox="0 0 560 430" className="gi-hero-plate" role="img" aria-label="Calibrador de injertos de acero: un injerto de isquiotibiales de 9 milímetros entra por el orificio de 9 y uno de hueso-tendón-hueso de 10 milímetros entra por el orificio de 10, ambos con sutura Krackow">
       <defs>
-        <pattern id="gi-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke={C.line} strokeWidth="0.8" />
-        </pattern>
-        <pattern id="gi-grid-big" width="100" height="100" patternUnits="userSpaceOnUse">
-          <path d="M100 0H0V100" fill="none" stroke={C.lineDeep} strokeWidth="1.1" />
-        </pattern>
-        <linearGradient id="gi-steel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#B5C4C1" />
-          <stop offset="1" stopColor="#8DA19D" />
+        <linearGradient id="hp-drape" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#E9F0F8" /><stop offset="0.55" stopColor="#DCE7F3" /><stop offset="1" stopColor="#CBDAEB" />
         </linearGradient>
+        <pattern id="hp-weave" width="5" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 0.5H5M0.5 0V5" stroke="#8FA9C6" strokeWidth="0.5" opacity="0.22" />
+        </pattern>
+        <linearGradient id="hp-steel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#EEF2F5" /><stop offset="0.12" stopColor="#CBD4DC" /><stop offset="0.55" stopColor="#B3BEC9" /><stop offset="1" stopColor="#97A5B3" />
+        </linearGradient>
+        <linearGradient id="hp-steelH" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.3" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.7" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.14" />
+        </linearGradient>
+        <linearGradient id="hp-lip" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8795A4" /><stop offset="1" stopColor="#5E6D7D" />
+        </linearGradient>
+        <linearGradient id="hp-chamfer" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7C8A98" /><stop offset="0.5" stopColor="#C9D2DB" /><stop offset="1" stopColor="#F4F7F9" />
+        </linearGradient>
+        <radialGradient id="hp-bore" cx="0.42" cy="0.38" r="0.75">
+          <stop offset="0" stopColor="#0B1622" /><stop offset="1" stopColor="#223548" />
+        </radialGradient>
+        <linearGradient id="hp-boreRim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#000" stopOpacity="0.7" /><stop offset="0.5" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#fff" stopOpacity="0.6" />
+        </linearGradient>
+        <radialGradient id="hp-face" cx="0.4" cy="0.35" r="0.8">
+          <stop offset="0" stopColor="#FBF3E6" /><stop offset="0.7" stopColor="#EEDFCB" /><stop offset="1" stopColor="#CDB894" />
+        </radialGradient>
+        <linearGradient id="hp-ruler" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#F4F7FA" /><stop offset="1" stopColor="#C9D3DD" />
+        </linearGradient>
+        <filter id="hp-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter>
+        <filter id="hp-blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
+        <filter id="hp-brush" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.9" numOctaves="2" seed="4" />
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -0.62" />
+        </filter>
+        <radialGradient id="hp-shade" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#060E18" stopOpacity="0.95" /><stop offset="0.6" stopColor="#060E18" stopOpacity="0.55" /><stop offset="1" stopColor="#060E18" stopOpacity="0.12" />
+        </radialGradient>
+        <linearGradient id="hp-cylT" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8F6C22" /><stop offset="0.14" stopColor="#C6A152" /><stop offset="0.5" stopColor="#E3C783" /><stop offset="0.7" stopColor="#F3E3B3" /><stop offset="0.86" stopColor="#D9BC72" /><stop offset="1" stopColor="#A98234" />
+        </linearGradient>
+        <linearGradient id="hp-cylB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8F807A" /><stop offset="0.14" stopColor="#CFC2B8" /><stop offset="0.5" stopColor="#EBE1D8" /><stop offset="0.7" stopColor="#FAF6F1" /><stop offset="0.86" stopColor="#DDD2C8" /><stop offset="1" stopColor="#A59890" />
+        </linearGradient>
+        <clipPath id="hp-out9"><path clipRule="evenodd" d="M0 0H560V430H0Z M253 140a27 27 0 1 0 54 0a27 27 0 1 0 -54 0Z" /></clipPath>
+        <clipPath id="hp-in9"><circle cx="280" cy="140" r="27" /></clipPath>
+        <clipPath id="hp-out10"><path clipRule="evenodd" d="M0 0H560V430H0Z M340 140a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z" /></clipPath>
+        <clipPath id="hp-in10"><circle cx="370" cy="140" r="30" /></clipPath>
+        <clipPath id="hp-bg"><rect width="560" height="430" rx="22" /></clipPath>
+        <clipPath id="hp-clip"><rect x="36" y="56" width="488" height="176" rx="14" /></clipPath>
       </defs>
-      <rect width="560" height="430" rx="22" fill={C.drape} />
-      <rect width="560" height="430" rx="22" fill="url(#gi-grid)" />
-      <rect width="560" height="430" rx="22" fill="url(#gi-grid-big)" />
 
-      {/* calibrador */}
-      <rect x="40" y="150" width="480" height="150" rx="18" fill="url(#gi-steel)" stroke={C.steelDark} strokeWidth="2" />
-      <rect x="48" y="158" width="464" height="134" rx="12" fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1.2" />
-      {holes.map((h) => (
-        <g key={h.d}>
-          <circle cx={h.x} cy={215} r={(h.d * s) / 2 + 3} fill="none" stroke={C.steelDark} strokeWidth="1.2" opacity="0.55" />
-          <circle cx={h.x} cy={215} r={(h.d * s) / 2} fill={C.ink} />
-          <text x={h.x} y={284} textAnchor="middle" fontSize="22" fontWeight="800" fill={C.ink} fontFamily="'Bricolage Grotesque',sans-serif">{h.d}</text>
+      {/* campo quirúrgico */}
+      <rect width="560" height="430" rx="22" fill="url(#hp-drape)" />
+      <rect width="560" height="430" rx="22" fill="url(#hp-weave)" />
+      <path d="M0 300 C140 270 300 330 560 280 L560 430 L0 430Z" fill="#fff" opacity="0.18" clipPath="url(#hp-bg)" />
+
+      {/* sombra del calibrador */}
+      <rect x="44" y="76" width="488" height="190" rx="16" fill="#0B2A4A" opacity="0.32" filter="url(#hp-blur)" />
+
+      {/* calibrador de acero */}
+      <rect x="36" y="56" width="488" height="196" rx="14" fill="url(#hp-lip)" />
+      <rect x="36" y="56" width="488" height="176" rx="14" fill="url(#hp-steel)" />
+      <rect x="36" y="56" width="488" height="176" rx="14" fill="url(#hp-steelH)" />
+      <g clipPath="url(#hp-clip)"><rect x="36" y="56" width="488" height="176" filter="url(#hp-brush)" opacity="0.55" /></g>
+      <rect x="37" y="57" width="486" height="174" rx="13" fill="none" stroke="#fff" strokeOpacity="0.75" strokeWidth="1.4" />
+      <path d="M50 232 H510" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.2" />
+      <text x="54" y="84" fontSize="12" fontWeight="700" fill="#5A6877" fontFamily="'Manrope','Inter',sans-serif" letterSpacing="1">mm</text>
+
+      {/* orificios */}
+      {holes.map((h) => {
+        const r = (h.d * s) / 2;
+        return (
+          <g key={h.d}>
+            <text x={h.x} y={HY - r - 13} textAnchor="middle" fontSize="23" fontWeight="800" fill="#fff" opacity="0.85" fontFamily="'Manrope','Inter',sans-serif" transform="translate(0 1.2)">{h.d}</text>
+            <text x={h.x} y={HY - r - 13} textAnchor="middle" fontSize="23" fontWeight="800" fill="#4B5A69" fontFamily="'Manrope','Inter',sans-serif">{h.d}</text>
+            <circle cx={h.x} cy={HY} r={r + 4.5} fill="url(#hp-chamfer)" />
+            <circle cx={h.x} cy={HY} r={r + 0.5} fill="#2B3A49" />
+            {h.d !== 9 && (
+              <>
+                <circle cx={h.x} cy={HY} r={r} fill="url(#hp-bore)" />
+                <circle cx={h.x} cy={HY} r={r - 1.5} fill="none" stroke="url(#hp-boreRim)" strokeWidth="3" />
+              </>
+            )}
+          </g>
+        );
+      })}
+
+      {/* injertos entrando en los orificios (animados) */}
+      {[
+        { key: "a", kind: "ist", tip: [280, 140], th: 123.4, dx: -33, dy: 50, hole: 9 },
+        { key: "b", kind: "hth", tip: [370, 140], th: 56.6, dx: 33, dy: 50, hole: 10 },
+      ].map((g) => (
+        <g key={g.key}>
+          <g clipPath={`url(#hp-out${g.hole})`}>
+            <g className={`gi-slide gi-slide-${g.key}`} style={{ "--dx": g.dx + "px", "--dy": g.dy + "px" }}>
+              <GraftArt {...g} shadow />
+            </g>
+          </g>
+          <g clipPath={`url(#hp-in${g.hole})`}>
+            <g className={`gi-slide gi-slide-${g.key}`} style={{ "--dx": g.dx + "px", "--dy": g.dy + "px" }}>
+              <GraftArt {...g} />
+            </g>
+          </g>
+          <circle cx={g.tip[0]} cy={g.tip[1]} r={(g.hole * s) / 2} fill="url(#hp-shade)" />
+          <circle cx={g.tip[0]} cy={g.tip[1]} r={(g.hole * s) / 2 - 1} fill="none" stroke="url(#hp-boreRim)" strokeWidth="3" />
         </g>
       ))}
-      <text x="56" y="172" fontSize="12" fontWeight="600" fill={C.ink} fontFamily="'Schibsted Grotesk',sans-serif">mm</text>
 
-      {/* injerto saliendo del orificio 9 */}
-      <g className="gi-graft">
-        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendonShade} strokeWidth="44" strokeLinecap="round" />
-        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendon} strokeWidth="39" strokeLinecap="round" />
-        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendonLight} strokeWidth="8" strokeLinecap="round" opacity="0.8" transform="translate(-6 -6)" />
-        <path d="M280 215 C250 150 190 110 120 82" fill="none" stroke={C.tendonShade} strokeWidth="1" strokeDasharray="2 6" transform="translate(7 5)" />
-        <circle cx="280" cy="215" r={(9 * s) / 2 - 1} fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.6" />
-        {[[270, 205], [290, 205], [270, 225], [290, 225]].map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="8.4" fill={C.tendonLight} stroke={C.tendonShade} strokeWidth="1" />
-        ))}
-        {/* sutura de tracción */}
-        <path d="M120 82 L104 70 L90 62 M120 82 L102 92 L86 94" fill="none" stroke={C.suture} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line key={i} x1={128 + i * 14} y1={86 + i * 10} x2={140 + i * 14} y2={72 + i * 10} stroke={C.suture} strokeWidth="1.8" strokeLinecap="round" />
-        ))}
+      {/* rótulos con marcador */}
+      <g fill="#5B3E9C" fontFamily="'Manrope','Inter',sans-serif">
+        <text x="40" y="34" fontSize="26" fontWeight="800">Ø 9 mm</text>
+        <text x="40" y="50" fontSize="12.5" fontWeight="600">isquiotibiales (semitendinoso)</text>
+        <path d="M40 54 C 80 58 130 51 188 55" fill="none" stroke="#5B3E9C" strokeWidth="1.6" strokeLinecap="round" />
+        <text x="520" y="34" fontSize="26" fontWeight="800" textAnchor="end">Ø 10 mm</text>
+        <text x="520" y="50" fontSize="12.5" fontWeight="600" textAnchor="end">hueso-tendón-hueso (HTH)</text>
+        <path d="M520 54 C 480 58 430 51 372 55" fill="none" stroke="#5B3E9C" strokeWidth="1.6" strokeLinecap="round" />
       </g>
 
-      {/* anotación con marcador */}
-      <path d="M352 78 C334 88 318 110 308 150" fill="none" stroke={C.violet} strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M305 142 L308 154 L317 146" fill="none" stroke={C.violet} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="360" y="72" fontSize="46" fontWeight="800" fill={C.violet} fontFamily="'Bricolage Grotesque',sans-serif">Ø 9 mm</text>
-      <text x="362" y="96" fontSize="15" fontWeight="500" fill={C.violet} fontFamily="'Schibsted Grotesk',sans-serif">pasa en 9, no en 8</text>
-      <path d="M362 104 C400 110 440 100 482 106" fill="none" stroke={C.violet} strokeWidth="1.8" strokeLinecap="round" />
-
-      {/* regla */}
-      <rect x="40" y="352" width="480" height="40" rx="6" fill={C.paper} stroke={C.lineDeep} strokeWidth="1.2" />
+      {/* regla metálica */}
+      <rect x="40" y="388" width="480" height="30" rx="5" fill="#0B2A4A" opacity="0.25" filter="url(#hp-blur2)" transform="translate(0 4)" />
+      <rect x="40" y="388" width="480" height="30" rx="5" fill="url(#hp-ruler)" stroke="#9FB0C2" strokeWidth="1" />
       {Array.from({ length: 97 }).map((_, i) => {
         const x = 52 + i * 4.8;
         const big = i % 10 === 0;
         const mid = i % 5 === 0;
-        return <line key={i} x1={x} x2={x} y1={352} y2={352 + (big ? 20 : mid ? 14 : 8)} stroke={C.ink} strokeWidth={big ? 1.4 : 1} />;
+        return <line key={i} x1={x} x2={x} y1={388} y2={388 + (big ? 14 : mid ? 10 : 6)} stroke="#1B2B3C" strokeWidth={big ? 1.3 : 0.9} />;
       })}
       {Array.from({ length: 10 }).map((_, i) => (
-        <text key={i} x={52 + i * 48} y={384} textAnchor="middle" fontSize="11" fill={C.ink} fontFamily="'Schibsted Grotesk',sans-serif">{i * 10}</text>
+        <text key={i} x={52 + i * 48} y={412} textAnchor="middle" fontSize="10" fontWeight="600" fill="#1B2B3C" fontFamily="'Manrope','Inter',sans-serif">{i * 10}</text>
       ))}
     </svg>
+  );
+}
+
+/* Injerto dibujado en coordenadas locales: la punta en (0,0) y el extremo libre hacia +x */
+function GraftArt({ kind, tip, th, shadow }) {
+  const f = (n) => n.toFixed(1);
+  const hth = kind === "hth";
+  const L = hth ? 165 : 165;
+  const R = hth ? 28 : 26;
+  const Rt = hth ? 20 : 26;
+  const sut = (d, w = 3) => (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke="#0F2B52" strokeOpacity="0.38" strokeWidth={w + 1.6} transform="translate(1 2)" />
+      <path d={d} stroke="#2F6DB5" strokeWidth={w} />
+      <path d={d} stroke="#8DB6E6" strokeWidth="1" transform="translate(-0.5 -0.7)" />
+    </g>
+  );
+  // Krackow: zigzag entre dos rieles con lazadas de bloqueo en los bordes
+  const kr = (x0, x1, E, K) => {
+    const dd = (x1 - x0) / K;
+    const pts = [];
+    for (let j = 0; j < K; j++) {
+      const sg = j % 2 ? -1 : 1;
+      pts.push([x0 + j * dd, sg * E], [x0 + j * dd + dd * 0.72, -sg * E]);
+    }
+    const path = pts.map((p, i) => `${i ? "L" : "M"}${f(p[0])} ${f(p[1])}`).join(" ");
+    return (
+      <g>
+        {sut(path, 3.2)}
+        {pts.map((p, i) => (
+          <circle key={i} cx={p[0]} cy={p[1] + Math.sign(p[1]) * 4.2} r="3.6" fill="none" stroke="#2F6DB5" strokeWidth="2.1" />
+        ))}
+      </g>
+    );
+  };
+  const cylFibers = (x0, x1, ys, c1, c2) =>
+    ys.map((y, i) => (
+      <line key={y} x1={x0 + (i % 3) * 5} x2={x1 - 4} y1={y} y2={y} stroke={i % 2 ? c1 : c2} strokeWidth={i % 3 ? 0.9 : 1.3} opacity={0.35 + (i % 4) * 0.08} strokeDasharray={`${26 + i * 6} ${5 + (i % 3) * 3} ${12 + i * 2} ${7 + (i % 2) * 4}`} />
+    ));
+  const face = (x, ry, dots) => (
+    <g>
+      <ellipse cx={x} cy="0" rx="6" ry={ry} fill="url(#hp-face)" stroke={hth ? "#8F7F78" : "#A5832F"} strokeWidth="1.3" />
+      {Array.from({ length: dots }).map((_, i) => (
+        <circle key={i} cx={x + ((i * 3) % 5) - 2} cy={(((i * 37) % 100) / 100 - 0.5) * ry * 1.5} r="1.1" fill={hth ? "#D9B9A0" : "#C8A45A"} opacity="0.8" />
+      ))}
+    </g>
+  );
+  return (
+    <g>
+      {shadow && (
+        <g transform="translate(9 12)">
+          <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${th})`}>
+            <rect x="0" y={-R} width={L} height={R * 2} rx="6" fill="#0B2A4A" opacity="0.38" filter="url(#hp-blur)" />
+          </g>
+        </g>
+      )}
+      <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${th})`}>
+        {!hth && (
+          <g>
+            <rect x="0" y={-R} width={L} height={R * 2} rx="11" fill="url(#hp-cylT)" stroke="#8F6C22" strokeWidth="1.2" />
+            {cylFibers(6, L, [-20, -16, -12, -8, -4, 0, 4, 8, 12, 16, 20], "#8C6B22", "#B9954A")}
+            {face(0, R, 14)}
+            {kr(92, 150, 15, 6)}
+            {kr(18, 76, 15, 6)}
+            {sut(`M18 15 C8 24 -8 16 -24 22`)}
+            {sut(`M32 -15 C18 -28 -4 -24 -22 -32`)}
+            {sut(`M150 15 C166 22 176 12 196 22`)}
+            {sut(`M138 -15 C150 -30 172 -26 198 -34`)}
+          </g>
+        )}
+        {hth && (
+          <g>
+            <rect x="38" y={-Rt} width="90" height={Rt * 2} fill="url(#hp-cylT)" stroke="#8F6C22" strokeWidth="1.2" />
+            {cylFibers(40, 126, [-15, -11, -7, -3, 1, 5, 9, 13], "#8C6B22", "#B9954A")}
+            <rect x="0" y={-R} width="44" height={R * 2} rx="3" fill="url(#hp-cylB)" stroke="#8F7F78" strokeWidth="1.2" />
+            {cylFibers(6, 40, [-18, -11, -4, 4, 11, 18], "#8A7B6E", "#8A7B6E")}
+            {face(0, R, 22)}
+            {[14, 29].map((x) => <ellipse key={x} cx={x} cy="-4" rx="4.6" ry="5.2" fill="#2A2116" stroke="#FBF5E6" strokeWidth="1.1" />)}
+            {sut(`M14 -4 C8 -22 -8 -28 -26 -24`)}
+            {sut(`M29 -4 C24 -32 4 -40 -24 -36`)}
+            <rect x="121" y={-R} width="44" height={R * 2} rx="3" fill="url(#hp-cylB)" stroke="#8F7F78" strokeWidth="1.2" />
+            <path d={`M44 ${-R} V${R}`} stroke="#fff" strokeOpacity="0.5" strokeWidth="2" />
+            <path d={`M121 ${-R} V${R}`} stroke="#fff" strokeOpacity="0.5" strokeWidth="2" />
+            <ellipse cx="165" cy="0" rx="6" ry={R} fill="url(#hp-face)" stroke="#8F7F78" strokeWidth="1.3" />
+            {[138, 153].map((x) => <ellipse key={x} cx={x} cy="-4" rx="4.6" ry="5.2" fill="#2A2116" stroke="#FBF5E6" strokeWidth="1.1" />)}
+            {sut(`M138 -4 C140 -26 160 -36 188 -30`)}
+            {sut(`M153 -4 C156 -38 176 -52 200 -46`)}
+          </g>
+        )}
+      </g>
+    </g>
   );
 }
 
