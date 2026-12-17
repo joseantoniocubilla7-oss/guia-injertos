@@ -679,6 +679,15 @@ const PAPERS = [
     resumen: "La técnica de preservación de remanente del LCA mediante 'tensión suspensiva' demuestra ventajas significativas en la ligamentización precoz del injerto e inhibición del agrandamiento del túnel femoral a los 3 meses postoperatorios, con resultados funcionales clínicos equivalentes a los 6 meses. Esta aproximación optimiza el potencial biológico del remanente ligamentario, mejorando la cicatrización del injerto en fases tempranas.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42870671/",
   },
+    {
+    titulo: "Reconstrucción del ligamento cruzado anterior suprafisaria con técnica sobre el trocánter en pacientes esqueléticamente inmaduros utilizando autoinjerto de isquiotibiales anclado distalmente",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 6",
+    tags: ["ligamento cruzado anterior", "pacientes pediátricos", "isquiotibiales", "preservación fisaria"],
+    nuevo: true,
+    resumen: "Se describe una modificación de la técnica de Marcacci-Zaffagnini que preserva las fisis de crecimiento mediante túneles suprafisarios y tendodesis extra-articular lateral, manteniendo la irrigación e inervación nativa del autoinjerto de isquiotibiales. Esta alternativa biológicamente ventajosa reduce el riesgo de necrosis del injerto y ampliación de túneles en pacientes pediátricos con crecimiento remanente insuficiente para técnicas convencionales.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43151444/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
