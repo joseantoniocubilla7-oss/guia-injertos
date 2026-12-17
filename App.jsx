@@ -1092,53 +1092,123 @@ function PlateTenodesisLCP() {
   );
 }
 
-function PlateFootprint() {
+function PlateFootprint({ compact = false }) {
+  // pared lateral de la escotadura (rodilla derecha, flexión 90°, vista desde medial): anterior a la izquierda, posterior a la derecha
+  const g = (x, y) => [x * 0.74 + 8, y * 0.88 + 24];
+  const gp = (x, y) => g(x, y).map((n) => n.toFixed(1)).join(" ");
+  const outline = "M36 84 C60 52 130 36 200 36 C252 36 288 62 292 108 C296 156 262 188 214 190 C150 192 84 182 56 150 C40 130 30 104 36 84 Z";
+  const cart = "M196 36 C252 36 288 62 292 108 C296 156 262 188 214 190 L206 189 C232 176 248 156 250 124 C252 96 238 62 196 38 Z";
+  const ridge = "M178 44 C187 90 184 140 192 184";
+  const lab = { fontFamily: "'Inter',sans-serif", fontSize: 10.5, fontWeight: 600, fill: "#0B2239", stroke: "#fff", strokeWidth: 3, paintOrder: "stroke", strokeLinejoin: "round" };
+  const lead = { fill: "none", stroke: "#0B2239", strokeWidth: 0.9, strokeLinecap: "round" };
   return (
-    <PlateBase w={320} h={216} label="Esquema de la huella femoral del LCA en la pared lateral de la escotadura, con los haces anteromedial y posterolateral">
+    <svg viewBox={compact ? "0 0 320 206" : "0 0 320 398"} className="gi-plate" role="img" aria-label="Ilustración de la pared lateral de la escotadura intercondílea de una rodilla derecha a 90° de flexión, con la huella femoral del LCA dividida en haz anteromedial y posterolateral, la cresta residente, la cresta bifurcada y el cartílago del borde posterior">
       <defs>
-        <clipPath id="gi-fp-am"><rect x="40" y="40" width="80" height="62" /></clipPath>
-        <clipPath id="gi-fp-pl"><rect x="40" y="102" width="80" height="70" /></clipPath>
+        <linearGradient id="fp-drape" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#B9CEE4" /><stop offset="1" stopColor="#8FAACA" /></linearGradient>
+        <pattern id="fp-weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0.5H5M0.5 0V5" stroke="#5E7FA6" strokeWidth="0.5" opacity="0.28" /></pattern>
+        <radialGradient id="fp-bone" cx="0.42" cy="0.45" r="0.75"><stop offset="0" stopColor="#EEE0C6" /><stop offset="0.6" stopColor="#DCC7A2" /><stop offset="1" stopColor="#B99F77" /></radialGradient>
+        <radialGradient id="fp-pink" cx="0.5" cy="0.8" r="0.6"><stop offset="0" stopColor="#D98B7E" stopOpacity="0.38" /><stop offset="1" stopColor="#D98B7E" stopOpacity="0" /></radialGradient>
+        <linearGradient id="fp-cart" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E8F0F5" /><stop offset="0.5" stopColor="#F7FAFC" /><stop offset="1" stopColor="#CBDBE5" /></linearGradient>
+        <linearGradient id="fp-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8C7452" /><stop offset="1" stopColor="#B9A27A" stopOpacity="0" /></linearGradient>
+        <filter id="fp-bump" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="7" result="n" />
+          <feDiffuseLighting in="n" surfaceScale="2.6" diffuseConstant="1.05" lightingColor="#ffffff"><feDistantLight azimuth="235" elevation="52" /></feDiffuseLighting>
+        </filter>
+        <filter id="fp-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
+        <filter id="fp-blur1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2" /></filter>
+        <clipPath id="fp-clip"><path d={outline} /></clipPath>
+        <clipPath id="fp-oval"><ellipse cx="220" cy="114" rx="17" ry="46" transform="rotate(-8 220 114)" /></clipPath>
+        <clipPath id="fp-am"><rect x="190" y="60" width="70" height="55" transform="rotate(-8 220 114)" /></clipPath>
+        <clipPath id="fp-pl"><rect x="190" y="115" width="70" height="60" transform="rotate(-8 220 114)" /></clipPath>
       </defs>
-      {/* pared lateral de la escotadura */}
-      <path d="M24 60 C24 34 60 24 100 24 L214 24 L214 150 C190 152 176 160 166 168 C140 190 70 192 44 164 C26 144 24 100 24 60 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.4" />
-      {[[120, 54], [150, 70], [178, 52], [196, 96], [150, 112], [126, 138], [184, 128], [110, 44]].map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r="1.5" fill={C.boneShade} />
-      ))}
-      {/* cartílago del borde posterior */}
-      <path d="M24 60 C24 100 26 144 44 164 C70 192 140 190 166 168 C176 160 190 152 214 150" fill="none" stroke="#E3EEEA" strokeWidth="13" strokeLinecap="round" />
-      <path d="M24 60 C24 100 26 144 44 164 C70 192 140 190 166 168 C176 160 190 152 214 150" fill="none" stroke={C.steelDark} strokeWidth="1" strokeLinecap="round" transform="translate(-6 0)" opacity="0.55" />
-      {/* interfaz hueso-cartílago */}
-      <path d="M34 64 C34 100 37 138 53 156 C75 180 134 180 158 162 C172 152 190 145 214 143" fill="none" stroke={C.ink} strokeWidth="1.6" strokeDasharray="6 5" strokeLinecap="round" />
-      {/* línea intercondílea */}
-      <path d="M28 58 C30 38 62 28 100 26 L214 26" fill="none" stroke={C.violet} strokeWidth="2.2" strokeDasharray="2 5" strokeLinecap="round" />
-      {/* huella: haz anteromedial (arriba) y posterolateral (abajo) */}
-      <g transform="rotate(-10 80 102)">
-        <ellipse cx="80" cy="102" rx="19" ry="40" fill={C.green} clipPath="url(#gi-fp-am)" />
-        <ellipse cx="80" cy="102" rx="19" ry="40" fill={C.greenDeep} clipPath="url(#gi-fp-pl)" />
-        <ellipse cx="80" cy="102" rx="19" ry="40" fill="none" stroke={C.paper} strokeWidth="1.6" />
-        <line x1="60" y1="102" x2="100" y2="102" stroke={C.paper} strokeWidth="1.6" />
-        <text x="80" y="88" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="800" fontFamily="'Bricolage Grotesque',sans-serif">AM</text>
-        <text x="80" y="122" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="800" fontFamily="'Bricolage Grotesque',sans-serif">PL</text>
+
+      <rect width="320" height="398" fill="url(#fp-drape)" />
+      <rect width="320" height="398" fill="url(#fp-weave)" />
+
+      <g transform="translate(8 24) scale(0.74 0.88)">
+        {/* sombra de la pieza */}
+        <path d={outline} fill="#0B2A4A" opacity="0.4" filter="url(#fp-blur)" transform="translate(8 14)" />
+        {/* hueso */}
+        <path d={outline} fill="url(#fp-bone)" />
+        <g clipPath="url(#fp-clip)">
+          <rect x="20" y="20" width="290" height="190" fill="url(#fp-pink)" />
+          <rect x="20" y="20" width="290" height="190" filter="url(#fp-bump)" opacity="0.5" style={{ mixBlendMode: "multiply" }} />
+          <path d={outline} fill="none" stroke="#5C4A30" strokeWidth="26" opacity="0.32" filter="url(#fp-blur)" />
+          {/* techo de la escotadura (cortical) */}
+          <path d="M34 90 C60 54 130 38 204 38" fill="none" stroke="url(#fp-roof)" strokeWidth="26" strokeLinecap="round" />
+          <path d="M34 90 C60 54 130 38 204 38" fill="none" stroke="#7A6446" strokeWidth="2.2" opacity="0.7" />
+          {/* cresta residente (relieve suave) */}
+          <path d="M178 44 C189 90 183 140 193 184" fill="none" stroke="#5C4A30" strokeWidth="11" strokeLinecap="round" opacity="0.28" filter="url(#fp-blur1)" transform="translate(4 1)" />
+          <path d="M178 44 C189 90 183 140 193 184" fill="none" stroke="#FBF3E2" strokeWidth="5" strokeLinecap="round" opacity="0.6" filter="url(#fp-blur1)" transform="translate(-2 -1)" />
+          {/* huella: remanente y haces */}
+          <g clipPath="url(#fp-oval)">
+            <ellipse cx="220" cy="114" rx="17" ry="46" transform="rotate(-8 220 114)" fill="#D9BC8C" opacity="0.8" />
+            {Array.from({ length: 16 }).map((_, i) => (
+              <path key={i} d={`M${203 + i * 2.2} 62 C${200 + i * 2.4} 90 ${206 + i * 2.1} 130 ${202 + i * 2.2} 168`} fill="none" stroke={i % 2 ? "#B38E55" : "#E6CFA3"} strokeWidth="1.3" opacity="0.7" />
+            ))}
+            <ellipse cx="220" cy="114" rx="17" ry="46" transform="rotate(-8 220 114)" fill="#1E7FD8" opacity="0.42" clipPath="url(#fp-am)" />
+            <ellipse cx="220" cy="114" rx="17" ry="46" transform="rotate(-8 220 114)" fill="#00315C" opacity="0.5" clipPath="url(#fp-pl)" />
+          </g>
+          <ellipse cx="220" cy="114" rx="17" ry="46" transform="rotate(-8 220 114)" fill="none" stroke="#fff" strokeWidth="1.8" />
+          {/* cresta bifurcada */}
+          <path d="M200 112 C214 108 230 112 242 118" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+          {/* cartílago del borde posterior */}
+          <path d={cart} fill="url(#fp-cart)" />
+          <path d="M206 189 C232 176 248 156 250 124 C252 96 238 62 196 38" fill="none" stroke="#9BB4C4" strokeWidth="1.6" />
+          <path d="M270 70 C282 90 284 120 276 150" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity="0.55" filter="url(#fp-blur1)" />
+        </g>
+        <path d={outline} fill="none" stroke="#7F6B4B" strokeWidth="1.6" />
+        <text x="220" y="100" textAnchor="middle" fill="#fff" fontFamily="'Manrope','Inter',sans-serif" fontSize="15" fontWeight="800" stroke="#00315C" strokeWidth="2.6" paintOrder="stroke">AM</text>
+        <text x="220" y="140" textAnchor="middle" fill="#fff" fontFamily="'Manrope','Inter',sans-serif" fontSize="15" fontWeight="800" stroke="#00315C" strokeWidth="2.6" paintOrder="stroke">PL</text>
       </g>
+
       {/* rótulos */}
-      <g stroke={C.inkSoft} strokeWidth="0.9" fill="none" strokeDasharray="2 3">
-        <line x1="150" y1="26" x2="226" y2="30" />
-        <line x1="100" y1="96" x2="226" y2="96" />
-        <line x1="150" y1="176" x2="226" y2="166" />
+      <path d={`M60 30 L${gp(90, 62)}`} {...lead} />
+      <text x="14" y="16" {...lab}>Techo de la escotadura</text>
+      <text x="14" y="28" {...lab} fontWeight={500}>(línea de Blumensaat)</text>
+      <path d={`M214 24 L${gp(180, 52)}`} {...lead} />
+      <text x="196" y="16" {...lab}>Cresta residente</text>
+      <path d={`M232 118 L${gp(237, 116)}`} {...lead} />
+      <text x="236" y="104" {...lab}>Huella</text>
+      <text x="236" y="116" {...lab}>del LCA</text>
+      <text x="236" y="128" {...lab} fontWeight={500}>AM + PL</text>
+      <path d={`M232 178 L${gp(249, 150)}`} {...lead} />
+      <text x="236" y="176" {...lab}>Interfaz</text>
+      <text x="236" y="188" {...lab}>hueso–cartílago</text>
+      <path d={`M70 184 L${gp(205, 113)}`} {...lead} />
+      <text x="14" y="196" {...lab}>Cresta bifurcada</text>
+      <g stroke="#5B3E9C" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="30" y1="219" x2="226" y2="219" />
+        <path d="M38 214 L30 219 L38 224" /><path d="M218 214 L226 219 L218 224" />
       </g>
-      <g fill={C.ink} fontSize="11" fontWeight="600" fontFamily="'Schibsted Grotesk',sans-serif">
-        <text x="230" y="30">Línea</text><text x="230" y="43">intercondílea</text>
-        <text x="230" y="95">Huella del LCA</text><text x="230" y="108" fill={C.inkSoft} fontWeight="500">AM + PL</text>
-        <text x="230" y="165">Interfaz</text><text x="230" y="178">hueso–cartílago</text>
-      </g>
-      {/* orientación */}
-      <g stroke={C.violet} strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="24" y1="204" x2="214" y2="204" />
-        <path d="M32 199 L24 204 L32 209" /><path d="M206 199 L214 204 L206 209" />
-      </g>
-      <text x="40" y="200" fill={C.violet} fontSize="11" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">posterior</text>
-      <text x="206" y="200" textAnchor="end" fill={C.violet} fontSize="11" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">anterior</text>
-    </PlateBase>
+      <text x="44" y="216" fill="#5B3E9C" fontFamily="'Manrope','Inter',sans-serif" fontSize="10.5" fontWeight="800" stroke="#fff" strokeWidth="3" paintOrder="stroke">anterior</text>
+      <text x="212" y="216" textAnchor="end" fill="#5B3E9C" fontFamily="'Manrope','Inter',sans-serif" fontSize="10.5" fontWeight="800" stroke="#fff" strokeWidth="3" paintOrder="stroke">posterior</text>
+      <text x="236" y="232" fontFamily="'Inter',sans-serif" fontSize="8.5" fill="#0B2239" stroke="#fff" strokeWidth="2.5" paintOrder="stroke" textAnchor="start">rodilla derecha, 90°</text>
+
+      {/* variantes de la línea de Blumensaat (clasificación de Iriuchishima) */}
+      <text x="14" y="252" {...lab} fontSize={11.5}>Variantes de la línea de Blumensaat</text>
+      {(() => {
+        const A = [8, 54], B = [88, 16];
+        const paneles = [
+          { x: 12, nombre: "Recta", sub: "", d: `M${A[0]} ${A[1]} L${B[0]} ${B[1]}` },
+          { x: 112, nombre: "Colina pequeña", sub: "menos de ½ de la línea", d: `M${A[0]} ${A[1]} L54 32 C60 22 64 11 72 11 C80 11 84 14 ${B[0]} ${B[1]}` },
+          { x: 212, nombre: "Colina grande", sub: "más de ½ de la línea", d: `M${A[0]} ${A[1]} L26 45.4 C38 40 44 14 62 9 C74 6 82 12 ${B[0]} ${B[1]}` },
+        ];
+        return paneles.map((p) => (
+          <g key={p.nombre} transform={`translate(${p.x} 262)`}>
+            <rect width="96" height="62" rx="9" fill="#F4F8FC" stroke="#BCCDE0" strokeWidth="1" />
+            <path d={`${p.d} L88 4 L8 4 Z`} fill="#E7D8BA" />
+            <path d={`M${A[0]} ${A[1]} L${B[0]} ${B[1]}`} fill="none" stroke="#5B3E9C" strokeWidth="1.2" strokeDasharray="3 3" />
+            <path d={p.d} fill="none" stroke="#7A6446" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="48" y="76" textAnchor="middle" {...lab} fontSize={10}>{p.nombre}</text>
+            {p.sub && <text x="48" y="87" textAnchor="middle" {...lab} fontSize={8.5} fontWeight={500}>{p.sub}</text>}
+          </g>
+        ));
+      })()}
+      <text x="14" y="368" {...lab} fontSize={9.5}>Con colina, el túnel quedó más superficial y más bajo.</text>
+      <text x="14" y="380" {...lab} fontSize={9.5}>Confirmar la variante con Rx o TC antes de operar.</text>
+      <text x="14" y="392" {...lab} fontSize={8} fontWeight={500}>Iriuchishima et al., KSSTA 2019. Línea punteada: base de la cuadrícula.</text>
+    </svg>
   );
 }
 
@@ -1760,7 +1830,7 @@ function PaperCard({ p }) {
 function Inicio({ setView, goTec }) {
   const latest = useMemo(() => [...PAPERS].reverse().slice(0, 5), []);
   const cats = [
-    { id: "lca", label: "LCA", thumb: <PlateFootprint /> },
+    { id: "lca", label: "LCA", thumb: <PlateFootprint compact /> },
     { id: "lcp", label: "LCP", thumb: <PlateTenodesisLCP /> },
     { id: "lci", label: "Colateral interno", thumb: <PlateKneeMedial /> },
     { id: "lce", label: "Colateral externo", thumb: <PlateKneeLateral /> },
