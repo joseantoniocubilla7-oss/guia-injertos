@@ -90,6 +90,9 @@ const CSS = `
 .gi-steps { list-style: none; counter-reset: s; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
 .gi-steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 12px; font-size: 0.97rem; }
 .gi-steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: ${C.violetSoft}; color: ${C.violet}; font-weight: 700; display: grid; place-items: center; font-size: 0.85rem; }
+.gi-video { margin-top: 12px; font-size: 0.93rem; display: flex; flex-direction: column; gap: 2px; }
+.gi-video a { color: ${C.green}; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.gi-video span { color: ${C.ink}; opacity: .7; font-size: 0.85rem; }
 .gi-tip { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: ${C.tendonLight}; border: 1px solid ${C.tendon}; font-size: 0.93rem; }
 
 .gi-calc { display: grid; gap: 22px; margin-top: 22px; grid-template-columns: 1fr; }
@@ -327,6 +330,7 @@ const GRAFTS = [
       "Fijar el LCP en la tibia con tornillo de interferencia a 90° de flexión, cajón anterior máximo y rotación neutra del pie. Por último, fijar la tenodesis en la cortical lateral del fémur con una grapa con espículas, con la rodilla en extensión completa y rotación neutra del pie.",
       "Opcional según los autores: doble fijación tibial con ancla sin nudos (SwiveLock SP 4,75 mm) o grapa, usando los cabos libres. Al terminar, tomar controles radiográficos y fluoroscópicos.",
     ],
+    video: {"url": "https://www.sciencedirect.com/science/article/pii/S2212628724003001", "label": "Ver el artículo y su video de la técnica (acceso abierto)", "nota": "Arthroscopy Techniques 2025;14(1):103167. El Video 1 está en la página del artículo, en la sección Technique Video."},
     tip: "Trampas que señala el artículo: injertos que se enganchan en los portales (la cánula PassPort ayuda) y tensado inadecuado. Para la mesa: portales anteromedial y anterolateral amplios, y respetar el orden de fijación (LCP femoral, LCP tibial, tenodesis). Instrumental mencionado: cánula PassPort, pinza doble, grapa con espículas, tornillo de interferencia o botón, fluoroscopio. Rehabilitación descrita: órtesis dinámica de LCP 8 semanas, carga según tolerancia desde el día 1, movilidad desde las 2 semanas, completa a las 6 semanas como máximo y deporte a los 10 meses. Desventajas: requiere una incisión lateral extra, con aloinjerto implica costo y con autoinjerto morbilidad del sitio dador.",
   },
 ];
@@ -870,6 +874,43 @@ function PlateKneeMedial() {
   );
 }
 
+function PlateTenodesisLCP() {
+  const f = "'Bricolage Grotesque',sans-serif";
+  return (
+    <PlateBase label="Esquema lateral de rodilla: injerto de LCP y tenodesis posterolateral que pasa por detrás del cóndilo femoral lateral y se fija en la cortical lateral del fémur">
+      {/* fémur */}
+      <path d="M118 6 L170 6 L176 40 C198 52 200 94 172 106 C150 114 118 110 108 90 C98 68 108 50 122 42 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" strokeLinejoin="round" />
+      {/* tibia */}
+      <path d="M104 124 L192 124 L184 152 L178 194 L128 194 L122 152 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" strokeLinejoin="round" />
+      <line x1="106" y1="115" x2="190" y2="115" stroke={C.drape} strokeWidth="5" />
+      {/* túnel tibial común (oblicuo, de anterior a posterior) */}
+      <line x1="128" y1="166" x2="178" y2="130" stroke={C.drape} strokeWidth="9" strokeLinecap="round" />
+      <line x1="128" y1="166" x2="178" y2="130" stroke={C.boneShade} strokeWidth="1.2" strokeDasharray="3 4" />
+      {/* injerto de LCP: del túnel tibial al túnel femoral (cara medial de la escotadura) */}
+      <path d="M176 130 C176 116 160 104 142 90" fill="none" stroke={C.tendonShade} strokeWidth="7" strokeLinecap="round" />
+      <path d="M176 130 C176 116 160 104 142 90" fill="none" stroke={C.tendon} strokeWidth="4.4" strokeLinecap="round" />
+      {/* tenodesis: sale del túnel tibial, pasa por detrás del cóndilo lateral (over-the-top) y baja a la cortical lateral */}
+      <path d="M180 130 C204 120 212 96 206 74 C202 58 178 54 156 66" fill="none" stroke={C.violet} strokeWidth="4.4" strokeLinecap="round" />
+      {/* grapa en cortical lateral */}
+      <path d="M150 60 L150 72 L158 72 L158 60" fill="none" stroke={C.steelDark} strokeWidth="2.4" strokeLinejoin="round" />
+      {/* epicóndilo lateral */}
+      <circle cx="166" cy="82" r="2.6" fill={C.ink} />
+      <line x1="166" y1="82" x2="166" y2="104" stroke={C.ink} strokeWidth="0.9" />
+      <text x="214" y="22" fontSize="11" fill={C.ink} fontFamily="'Schibsted Grotesk',sans-serif">● epicóndilo lateral</text>
+      <text x="216" y="58" fontSize="12" fontWeight="700" fill={C.violet} fontFamily={f}>tenodesis</text>
+      <text x="216" y="72" fontSize="11" fontWeight="600" fill={C.violet} fontFamily={f}>over-the-top</text>
+      <text x="214" y="40" fontSize="11" fontWeight="600" fill={C.steelDark} fontFamily={f}>grapa lateral</text>
+      <line x1="212" y1="40" x2="160" y2="62" stroke={C.steelDark} strokeWidth="0.9" />
+      <text x="14" y="84" fontSize="12" fontWeight="700" fill="#8A6D2F" fontFamily={f}>injerto de LCP</text>
+      <line x1="62" y1="88" x2="140" y2="92" stroke="#8A6D2F" strokeWidth="0.9" />
+      <text x="14" y="176" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">túnel tibial</text>
+      <text x="14" y="189" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">común</text>
+      <text x="14" y="30" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">fémur</text>
+      <text x="232" y="190" fontSize="10" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">vista lateral</text>
+    </PlateBase>
+  );
+}
+
 function PlateFootprint() {
   return (
     <PlateBase w={320} h={216} label="Esquema de la huella femoral del LCA en la pared lateral de la escotadura, con los haces anteromedial y posterolateral">
@@ -931,6 +972,7 @@ const PLATES = {
   lateral: PlateKneeLateral,
   lemaire: PlateKneeLemaire,
   medial: PlateKneeMedial,
+  tenodesis: PlateTenodesisLCP,
 };
 
 const PLATE_FOR = {
@@ -945,7 +987,7 @@ const PLATE_FOR = {
   "aug-cinta": "tape",
   "larson-mod": "lateral",
   "lemaire-mod": "lemaire",
-  "lcp-no-anat": "lateral",
+  "lcp-no-anat": "tenodesis",
 };
 
 function GraftPlate({ id }) {
@@ -1130,6 +1172,18 @@ const FOTOS = {
     { src: "/img/public/img/lca-segmentos.webp", cap: "Protección del tendón frente al tornillo de interferencia en el túnel femoral. Los extremos en rojo (3 cm y 2 cm) van dentro de los túneles y el segmento azul (3 cm) queda en posición intraarticular. El mismo criterio se aplica al hueso-tendón-hueso cuando hay más de 4 cm de tendón entre taco y taco." },
     { src: "/img/public/img/fluoro-ap.webp", cap: "Fluoroscopía de frente: LCA all-inside con fijación bicortical con botones, que respeta la fisis (paciente pediátrico)." },
     { src: "/img/public/img/fluoro-lateral.webp", cap: "Fluoroscopía de perfil de la misma técnica: botones femoral y tibial por fuera de la fisis." },
+  ],
+  "lcp-no-anat": [
+    { src: "/img/public/img/pcl-aloinjertos-tibial.webp", cap: "Técnica 1 con aloinjertos de tendón tibial anterior: injerto corto para el LCP (arriba) y largo para la tenodesis (abajo). Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-autoinjertos-isquios.webp", cap: "Técnica 1 con autoinjertos de isquiotibiales: injerto corto para el LCP (arriba) y largo para la tenodesis (abajo), con los extremos preparados. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-aquiles-1.webp", cap: "Técnica 2: aloinjerto de tendón de Aquiles tal como lo entrega el banco de tejidos, con su taco óseo. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-aquiles-2.webp", cap: "Se retira el taco óseo y se divide el injerto para obtener la forma de Y: la rama común va en la tibia. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-aquiles-3.webp", cap: "Extremos de las dos ramas del injerto en Y preparados con suturas de alta resistencia. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-fluoro-tibial.webp", cap: "Fluoroscopía sagital de rodilla izquierda a 90° de flexión: guía de LCP y clavija antes de hacer el túnel tibial. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-artro-tunel-tibial.webp", cap: "Vista desde el portal posteromedial (rodilla derecha): ambos injertos salen del túnel tibial. El de tenodesis (PLT) sube por detrás del cóndilo femoral lateral y el del LCP (PCL) va hacia la pared lateral del cóndilo medial. Las etiquetas de la imagen están en inglés. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-artro-over-the-top.webp", cap: "Vista desde el portal anterolateral (rodilla derecha, lesión combinada de LCA y LCP): el LCP ya está en su túnel femoral y el injerto de tenodesis (PLT) sale por detrás del cóndilo femoral lateral (LFC). Etiquetas en inglés. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-rx-ap.webp", cap: "Radiografía postoperatoria inmediata de un LCP aislado (rodilla izquierda), de frente: tornillos de interferencia y tenodesis fijada con grapa en el fémur. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+    { src: "/img/public/img/pcl-rx-lateral.webp", cap: "Misma rodilla, de perfil: grapa en la cortical lateral del fémur y tornillo de interferencia en la tibia. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
   ],
   hth: [
     { src: "/img/public/img/hth.webp", cap: "Injerto hueso-tendón-hueso con ambos tacos óseos perforados y suturas pasadas." },
@@ -1386,6 +1440,7 @@ function Tecnicas() {
                   )}
                   {FOTOS[g.id] && (vista[g.id] || "fotos") === "fotos" ? <Fotos id={g.id} /> : <GraftPlate id={g.id} />}
                   <div className="gi-tip"><b>Tip: </b>{g.tip}</div>
+                  {g.video && (<p className="gi-video"><a href={g.video.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden="true" /> {g.video.label}</a><span>{g.video.nota}</span></p>)}
                   {g.ligamentos.includes("lca") && (
                     <details className="gi-more">
                       <summary>Dónde va el injerto: huella femoral del LCA</summary>
