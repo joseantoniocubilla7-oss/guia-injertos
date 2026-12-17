@@ -697,6 +697,15 @@ const PAPERS = [
     resumen: "Se presenta una técnica de reconstrucción del ligamento anterolateral utilizando un andamio bioinductivo, eliminando la necesidad de cosecha de autoinjerto o uso de aloinjerto. Esta alternativa minimamente invasiva permite incorporar la reconstrucción del ligamento anterolateral como procedimiento complementario a la reconstrucción del ligamento cruzado anterior de forma segura y reproducible.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43178123/",
   },
+    {
+    titulo: "Enfoque traslacional en el tratamiento de lesiones del ligamento cruzado posterior: desde estudios anatómicos y biomecánicos fundamentales hasta resultados quirúrgicos validados",
+    revista: "The Journal of the American Academy of Orthopaedic Surgeons",
+    fecha: "2026 Dec 15",
+    tags: ["ligamento cruzado posterior", "reconstrucción doble fascículo", "biomecánica", "estabilidad ligamentaria"],
+    nuevo: true,
+    resumen: "Un programa de investigación de dos décadas estableció bases anatómicas precisas para la reconstrucción doble fascículo del ligamento cruzado posterior, complementada con estrategias de evitación de convergencia de túneles y protocolos de tensionamiento basados en evidencia, logrando restauración de estabilidad comparable a las reconstrucciones de ligamento cruzado anterior. Este enfoque integrado transformó el manejo de esta lesión desafiante mediante conocimiento biomecánico riguroso y validación clínica prospectiva.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42931031/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
