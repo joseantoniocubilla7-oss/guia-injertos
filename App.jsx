@@ -688,6 +688,15 @@ const PAPERS = [
     resumen: "Se describe una modificación de la técnica de Marcacci-Zaffagnini que preserva las fisis de crecimiento mediante túneles suprafisarios y tendodesis extra-articular lateral, manteniendo la irrigación e inervación nativa del autoinjerto de isquiotibiales. Esta alternativa biológicamente ventajosa reduce el riesgo de necrosis del injerto y ampliación de túneles en pacientes pediátricos con crecimiento remanente insuficiente para técnicas convencionales.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43151444/",
   },
+    {
+    titulo: "Reconstrucción del ligamento anterolateral con andamio de tejido bioinductivo",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 10",
+    tags: ["ligamento anterolateral", "andamio bioinductivo", "reconstrucción ligamentaria", "LCA"],
+    nuevo: true,
+    resumen: "Se presenta una técnica de reconstrucción del ligamento anterolateral utilizando un andamio bioinductivo, eliminando la necesidad de cosecha de autoinjerto o uso de aloinjerto. Esta alternativa minimamente invasiva permite incorporar la reconstrucción del ligamento anterolateral como procedimiento complementario a la reconstrucción del ligamento cruzado anterior de forma segura y reproducible.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43178123/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
