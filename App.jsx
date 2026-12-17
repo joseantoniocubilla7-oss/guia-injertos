@@ -706,6 +706,15 @@ const PAPERS = [
     resumen: "Un programa de investigación de dos décadas estableció bases anatómicas precisas para la reconstrucción doble fascículo del ligamento cruzado posterior, complementada con estrategias de evitación de convergencia de túneles y protocolos de tensionamiento basados en evidencia, logrando restauración de estabilidad comparable a las reconstrucciones de ligamento cruzado anterior. Este enfoque integrado transformó el manejo de esta lesión desafiante mediante conocimiento biomecánico riguroso y validación clínica prospectiva.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42931031/",
   },
+    {
+    titulo: "Reparación artroscópica total de desgarro de raíz anterior de menisco lateral mediante ancla de sutura sin nudo",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 13",
+    tags: ["menisco", "raíz anterior", "ancla de sutura", "artroscopia"],
+    nuevo: true,
+    resumen: "Se presenta una técnica artroscópica reproducible con ancla de sutura sin nudo para la reparación de desgarros de raíz anterior de menisco lateral, evitando la convergencia de túneles tibiales durante reconstrucciones ligamentarias concurrentes y proporcionando fijación anatómica precisa con estabilidad biomecánica inicial robusta.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43182409/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
