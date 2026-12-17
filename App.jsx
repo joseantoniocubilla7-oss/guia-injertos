@@ -105,7 +105,7 @@ const CSS = `
 .gi-row-main b { font-size: 1.9rem; color: ${C.violet}; }
 .gi-note { margin-top: 18px; font-size: 0.88rem; color: ${C.inkSoft}; }
 
-.gi-impl { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; background: ${C.paper}; border: 1px solid ${C.line}; border-radius: 16px; }
+.gi-impl { display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 16px; background: ${C.paper}; border: 1px solid ${C.line}; border-radius: 16px; }
 .gi-impl-cols { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: 1fr; }
 @media (min-width: 1000px) { .gi-impl-cols { grid-template-columns: 1fr 1fr; } }
 .gi-pro { border-left: 3px solid ${C.green}; padding-left: 10px; font-size: 0.92rem; }
@@ -1052,12 +1052,131 @@ function ImplantBody({ nombre }) {
   return body;
 }
 
+function ImplantDefs() {
+  return (
+    <defs>
+      <linearGradient id="gi-metalH" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#56646a" /><stop offset=".18" stopColor="#aebcc0" /><stop offset=".38" stopColor="#f2f6f6" />
+        <stop offset=".6" stopColor="#9fb0b4" /><stop offset=".85" stopColor="#5b6a70" /><stop offset="1" stopColor="#3f4b50" />
+      </linearGradient>
+      <linearGradient id="gi-metalV" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#f6fafa" /><stop offset=".5" stopColor="#c3d0d3" /><stop offset="1" stopColor="#8a9ca1" />
+      </linearGradient>
+      <linearGradient id="gi-bioH" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#a9894a" /><stop offset=".2" stopColor="#dcc38a" /><stop offset=".4" stopColor="#f6ead0" />
+        <stop offset=".65" stopColor="#d2b77c" /><stop offset="1" stopColor="#98793f" />
+      </linearGradient>
+      <radialGradient id="gi-tile" cx=".5" cy=".38" r=".85">
+        <stop offset="0" stopColor="#FBFCFA" /><stop offset="1" stopColor="#D5E3DE" />
+      </radialGradient>
+      <filter id="gi-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" /></filter>
+      <clipPath id="gi-clip-body"><path d="M45 24 L75 24 L75 92 Q75 101 60 109 Q45 101 45 92 Z" /></clipPath>
+    </defs>
+  );
+}
+
+function ScrewArt({ bio }) {
+  const ys = [28, 36, 44, 52, 60, 68, 76, 84, 92, 100];
+  return (
+    <g transform="rotate(30 60 62)">
+      <path d="M45 24 L75 24 L75 92 Q75 101 60 109 Q45 101 45 92 Z" fill={bio ? "url(#gi-bioH)" : "url(#gi-metalH)"} />
+      <g clipPath="url(#gi-clip-body)">
+        {ys.map((y) => (
+          <g key={y}>
+            <path d={`M44 ${y + 5} L76 ${y - 2} L76 ${y + 1.5} L44 ${y + 8.5} Z`} fill={bio ? "rgba(110,80,30,.5)" : "rgba(25,40,46,.55)"} />
+            <path d={`M44 ${y + 3.6} L76 ${y - 3.4}`} stroke="#fff" strokeOpacity=".55" strokeWidth=".9" />
+          </g>
+        ))}
+      </g>
+      <ellipse cx="60" cy="24" rx="15.5" ry="5.4" fill={bio ? "#ecd9a8" : "#dfe7e8"} stroke={bio ? "#8d6f35" : "#6f8187"} strokeWidth="1" />
+      <ellipse cx="60" cy="24" rx="7.4" ry="2.7" fill={bio ? "#6e5324" : "#26343a"} />
+      <ellipse cx="57" cy="22.6" rx="9" ry="1.2" fill="#fff" opacity=".45" />
+    </g>
+  );
+}
+
+function ButtonArt() {
+  return (
+    <g transform="rotate(-10 60 40)">
+      <rect x="16" y="33" width="88" height="20" rx="10" fill="#6f8187" />
+      <rect x="16" y="29" width="88" height="20" rx="10" fill="url(#gi-metalV)" stroke="#6b7d82" strokeWidth=".8" />
+      <ellipse cx="44" cy="39" rx="6.4" ry="4.6" fill="#26343a" stroke="#eef4f4" strokeWidth="1.2" />
+      <ellipse cx="76" cy="39" rx="6.4" ry="4.6" fill="#26343a" stroke="#eef4f4" strokeWidth="1.2" />
+      <path d="M44 40 C38 70 48 94 60 104 C72 94 82 70 76 40" fill="none" stroke="#1f4f8c" strokeWidth="4.4" strokeLinecap="round" />
+      <path d="M44 40 C38 70 48 94 60 104 C72 94 82 70 76 40" fill="none" stroke="#2F6DB5" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M43 42 C38 70 47 92 59 102" fill="none" stroke="#9cc4f2" strokeWidth="1" strokeLinecap="round" opacity=".8" />
+      <path d="M76 40 C70 62 64 82 60 104" fill="none" stroke="#f7f6f0" strokeWidth="2" strokeLinecap="round" />
+      <path d="M76 40 C70 62 64 82 60 104" fill="none" stroke="#2F6DB5" strokeWidth="1.1" strokeDasharray="2.4 3" />
+      <ellipse cx="32" cy="35" rx="9" ry="1.4" fill="#fff" opacity=".6" />
+    </g>
+  );
+}
+
+function AnchorArt() {
+  return (
+    <g>
+      <path d="M60 54 C60 36 34 36 34 14" fill="none" stroke="#b9c4c7" strokeWidth="12" strokeLinecap="round" />
+      <path d="M60 54 C60 36 34 36 34 14" fill="none" stroke="#f7f6f1" strokeWidth="10" strokeLinecap="round" />
+      <path d="M60 54 C60 36 34 36 34 14" fill="none" stroke="#2F6DB5" strokeWidth="1.2" strokeDasharray="2.4 2.4" />
+      <path d="M60 54 C60 36 86 36 86 14" fill="none" stroke="#b9c4c7" strokeWidth="12" strokeLinecap="round" />
+      <path d="M60 54 C60 36 86 36 86 14" fill="none" stroke="#f7f6f1" strokeWidth="10" strokeLinecap="round" />
+      <path d="M60 54 C60 36 86 36 86 14" fill="none" stroke="#2F6DB5" strokeWidth="1.2" strokeDasharray="2.4 2.4" />
+      <clipPath id="gi-clip-anchor"><path d="M47 58 L73 58 L73 100 Q73 108 60 114 Q47 108 47 100 Z" /></clipPath>
+      <path d="M47 58 L73 58 L73 100 Q73 108 60 114 Q47 108 47 100 Z" fill="url(#gi-metalH)" />
+      <g clipPath="url(#gi-clip-anchor)">
+        {[64, 71, 78, 85, 92, 99, 106].map((y) => (
+          <g key={y}>
+            <path d={`M46 ${y + 3} L74 ${y - 2} L74 ${y + 1} L46 ${y + 6} Z`} fill="rgba(25,40,46,.55)" />
+            <path d={`M46 ${y + 2} L74 ${y - 3}`} stroke="#fff" strokeOpacity=".5" strokeWidth=".8" />
+          </g>
+        ))}
+      </g>
+      <rect x="44" y="52" width="32" height="9" rx="4" fill="url(#gi-metalV)" stroke="#6b7d82" strokeWidth=".8" />
+      <ellipse cx="60" cy="56" rx="7" ry="2.2" fill="#26343a" />
+    </g>
+  );
+}
+
+function StapleArt() {
+  const barbs = [62, 74, 86];
+  return (
+    <g>
+      <rect x="26" y="30" width="68" height="11" rx="5.5" fill="url(#gi-metalV)" stroke="#6b7d82" strokeWidth=".8" />
+      <rect x="26" y="36" width="11" height="58" rx="2" fill="url(#gi-metalH)" />
+      <rect x="83" y="36" width="11" height="58" rx="2" fill="url(#gi-metalH)" />
+      <polygon points="26,94 37,94 31.5,110" fill="url(#gi-metalH)" />
+      <polygon points="83,94 94,94 88.5,110" fill="url(#gi-metalH)" />
+      {barbs.map((y) => (
+        <g key={y}>
+          <polygon points={`26,${y} 19,${y + 7} 26,${y + 9}`} fill="#7f9196" />
+          <polygon points={`94,${y} 101,${y + 7} 94,${y + 9}`} fill="#7f9196" />
+        </g>
+      ))}
+      <rect x="30" y="31.4" width="60" height="2" rx="1" fill="#fff" opacity=".7" />
+    </g>
+  );
+}
+
 function ImplantIcon({ nombre }) {
+  const n = nombre.toLowerCase();
+  let art;
+  if (n.includes("híbrido")) {
+    art = (
+      <>
+        <g transform="translate(-4 -6) scale(.74)"><ButtonArt /></g>
+        <g transform="translate(34 24) scale(.7)"><ScrewArt /></g>
+      </>
+    );
+  } else if (n.includes("botón")) art = <ButtonArt />;
+  else if (n.includes("ancla")) art = <AnchorArt />;
+  else if (n.includes("grapa")) art = <StapleArt />;
+  else art = <ScrewArt bio={n.includes("bioabsorbible")} />;
   return (
     <svg viewBox="0 0 120 120" className="gi-implant" role="img" aria-label={nombre}>
-      <rect width="120" height="120" rx="14" fill={C.drape} />
-      <rect width="120" height="120" rx="14" fill="url(#gi-grid)" />
-      <ImplantBody nombre={nombre} />
+      <ImplantDefs />
+      <rect width="120" height="120" rx="14" fill="url(#gi-tile)" />
+      <ellipse cx="62" cy="111" rx="30" ry="4.5" fill="#11312B" opacity=".2" filter="url(#gi-soft)" />
+      {art}
     </svg>
   );
 }
