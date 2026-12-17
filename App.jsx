@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { ExternalLink, ArrowRight, Plus, Minus, Camera } from "lucide-react";
+import { ExternalLink, ArrowRight, Plus, Minus, Camera, FileText } from "lucide-react";
 
 /* Paleta: azul institucional (#004884), blanco frío, tendón y violeta de marcador para las medidas */
 const C = {
@@ -165,6 +165,34 @@ const CSS = `
 
 
 .gi-foot { margin-top: 64px; padding-top: 22px; border-top: 1px solid ${C.lineDeep}; color: ${C.inkSoft}; font-size: 0.88rem; max-width: 70ch; }
+
+/* barra superior, categorías, novedades y pie (estilo corporativo) */
+.gi-util { background: #E9EFF6; border-bottom: 1px solid ${C.line}; font-size: 0.8rem; color: ${C.inkSoft}; }
+.gi-util-in { max-width: 1120px; margin: 0 auto; padding: 7px 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.gi-cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 34px; }
+.gi-cat { background: none; border: 0; padding: 0; text-align: center; color: ${C.ink}; font-weight: 600; font-size: 0.95rem; }
+.gi-cat-img { aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; border: 1px solid ${C.line}; background: ${C.drape}; transition: transform .2s, box-shadow .2s; }
+.gi-cat-img svg { width: 100%; height: 100%; display: block; }
+.gi-cat:hover .gi-cat-img { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,49,92,.16); border-color: ${C.green}; }
+.gi-cat span { display: block; margin-top: 10px; }
+@media (max-width: 420px) { .gi-nav button { padding: 8px 6px; font-size: 0.8rem; } }
+@media (max-width: 820px) { .gi-cats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; } .gi-cat { flex: 0 0 62%; scroll-snap-align: start; } }
+@media (prefers-reduced-motion: reduce) { .gi-cat-img { transition: none; } .gi-cat:hover .gi-cat-img { transform: none; } }
+.gi-news { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid ${C.line}; }
+.gi-news li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid ${C.line}; align-items: start; }
+.gi-news-ico { width: 44px; height: 44px; border-radius: 50%; background: ${C.green}; color: #fff; display: grid; place-items: center; }
+.gi-news-title { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.3; color: ${C.ink}; text-decoration: none; }
+.gi-news-title:hover { color: ${C.green}; text-decoration: underline; }
+.gi-footer { background: #0B2239; color: #C9D8E8; margin-top: 56px; }
+.gi-footer-in { max-width: 1120px; margin: 0 auto; padding: 40px 20px 34px; display: grid; gap: 32px; grid-template-columns: 1.3fr 0.8fr 1.2fr; }
+@media (max-width: 820px) { .gi-footer-in { grid-template-columns: 1fr; } }
+.gi-footer h4 { margin: 0 0 10px; font-family: 'Manrope', sans-serif; font-size: 0.95rem; color: #fff; }
+.gi-footer p { margin: 0; font-size: 0.88rem; max-width: 46ch; }
+.gi-footer-logo { background: #fff; border-radius: 12px; padding: 10px 14px; display: inline-block; margin-bottom: 14px; }
+.gi-footer-logo img { height: 34px; width: auto; display: block; }
+.gi-footer nav { display: grid; gap: 6px; justify-items: start; }
+.gi-footer nav button { background: none; border: 0; padding: 2px 0; color: #C9D8E8; font-size: 0.92rem; text-align: left; }
+.gi-footer nav button:hover { color: #fff; text-decoration: underline; }
 `;
 
 const LIGAMENTOS = [
@@ -617,6 +645,132 @@ const PAPERS = [
     nuevo: true,
     resumen: "Se presenta una técnica quirúrgica reproducible para reconstrucción del LCA utilizando autoinjerto de recto femoral cuádruple, que permite obtener diámetros de injerto comparables o superiores a los constructos de isquiotibiales tradicionales, preservando estructuras profundas del cuádriceps. Esta alternativa ofrece una opción con potencial biomecánico e integración biológica favorable, reduciendo la morbilidad del sitio donante.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43075503/",
+  },
+    {
+    titulo: "Efectos clínicos de técnicas de preservación de remanente versus técnicas estándar sin preservación en reconstrucción de ligamento cruzado anterior: revisión sistemática y metaanálisis",
+    revista: "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+    fecha: "2026 Dec",
+    tags: ["LCA", "preservación de remanente", "reconstrucción ligamentosa", "estabilidad articular"],
+    nuevo: true,
+    resumen: "La reconstrucción de LCA con preservación de remanente muestra mejora en estabilidad y cobertura sinovial comparada con técnicas sin preservación, siendo la técnica de sparing superior en estabilidad y la de augmentation en reducción de fallos. La longitud aumentada del remanente preservado correlaciona con mejor estabilidad funcional y reducción de complicaciones, con un ratio óptimo de preservación del 75%.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41190954/",
+  },
+    {
+    titulo: "El tejido remanente del ligamento cruzado anterior preservado se asocia con menor laxitud rotacional cuantitativa y mejor puntuación artroscópica del injerto en la reconstrucción doble haz: estudio pareado por propensity score",
+    revista: "Journal of experimental orthopaedics",
+    fecha: "2026 Oct",
+    tags: ["LCA", "reconstrucción doble haz", "laxitud rotacional", "remanente"],
+    nuevo: true,
+    resumen: "La preservación de la continuidad femorotibial del tejido remanente del LCA durante la reconstrucción doble haz se asocia con menor velocidad angular rotatoria externa postoperatoria y mejor apariencia artroscópica del injerto. Estos hallazgos sugieren que la técnica de preservación del remanente puede mejorar los resultados mecánicos y biológicos, aunque se requieren estudios prospectivos mayores para establecer su relevancia clínica.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43116232/",
+  },
+    {
+    titulo: "Excelentes resultados a 2 años de la reconstrucción de LCA all-inside con refuerzo interno (MUIB): Análisis de registro de 63 pacientes sin fallas de injerto",
+    revista: "Orthopaedic surgery",
+    fecha: "2026 Dec",
+    tags: ["lca", "all-inside", "refuerzo interno", "resultados funcionales"],
+    nuevo: true,
+    resumen: "La técnica MUIB combinó reconstrucción all-inside de LCA con refuerzo de sutura interna, logrando cero fallas de injerto, resolución completa del dolor a los 6 meses y 95.2% de los pacientes con recuperación funcional superior al 90% a los 12 meses, sin diferencias significativas entre aloinjerto y autoinjerto. Esta técnica presenta un perfil de complicaciones excepcional sin infecciones, artrofibrosis ni complicaciones relacionadas con hardware que requieran reintervención.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42878690/",
+  },
+    {
+    titulo: "Técnica artroscópica para reparación de ligamento cruzado anterior aumentada con refuerzo interno: técnica actual",
+    revista: "Journal of ISAKOS : joint disorders & orthopaedic sports medicine",
+    fecha: "2026 Dec",
+    tags: ["ligamento cruzado anterior", "reparación primaria", "refuerzo interno", "artroscopia"],
+    nuevo: true,
+    resumen: "La reparación primaria del ligamento cruzado anterior mediante fijación del muñón proximal con suturas de alta resistencia y refuerzo interno (internal brace) constituye una opción preservadora articular para desgarros proximales agudos seleccionados, permitiendo mantener mecanorreceptores propioceptivos nativos y evitar morbilidad de sitio donante. El refuerzo interno actúa como estabilizador mecánico secundario durante la fase inicial de cicatrización, compartiendo cargas para prevenir separación del sitio de reparación durante el movimiento temprano.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43063765/",
+  },
+    {
+    titulo: "Reconstrucción anatómica combinada de la esquina posterolateral y la articulación tibioperonea proximal: estrategia quirúrgica para la inestabilidad posterolateral compleja de rodilla",
+    revista: "Orthopaedic surgery",
+    fecha: "2026 Dec",
+    tags: ["esquina posterolateral", "tibioperonea proximal", "inestabilidad de rodilla", "reconstrucción ligamentaria"],
+    nuevo: true,
+    resumen: "Se describe una técnica de reconstrucción ligamentaria anatómica simultánea de la esquina posterolateral y la articulación tibioperonea proximal usando autoinjertos tendinosos, con fijación secuencial independiente que permite tensionamiento controlado. Esta estrategia proporciona una base estructural estable a nivel de la cabeza del peroné, mejorando la confiabilidad de la reconstrucción posterolateral en lesiones combinadas complejas sin tratamiento estandarizado previo.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42586932/",
+  },
+    {
+    titulo: "Enfoque traslacional en el tratamiento de lesiones del ligamento cruzado posterior: desde estudios anatómicos y biomecánicos fundamentales hasta resultados quirúrgicos validados",
+    revista: "The Journal of the American Academy of Orthopaedic Surgeons",
+    fecha: "2026 Dec 15",
+    tags: ["ligamento cruzado posterior", "reconstrucción doble fascículo", "biomecánica", "landmarks óseos"],
+    nuevo: true,
+    resumen: "Un programa de investigación de dos décadas estableció landmarks óseos reproducibles para la reconstrucción doble fascículo del ligamento cruzado posterior, integrando estudios biomecánicos robóticos y métodos diagnósticos objetivos, logrando estabilidad comparable a la reconstrucción del ligamento cruzado anterior. Este abordaje anatómicamente fundamentado con protocolos de tensionamiento y rehabilitación validados representa una transformación en el manejo de esta lesión compleja.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42931031/",
+  },
+    {
+    titulo: "Puntuación de indicación de tenodesis extraarticular lateral podría minimizar cirugías innecesarias en reconstrucción primaria del ligamento cruzado anterior",
+    revista: "Journal of ISAKOS : joint disorders & orthopaedic sports medicine",
+    fecha: "2026 Dec 1",
+    tags: ["ligamento cruzado anterior", "tenodesis extraarticular lateral", "fallo de injerto", "escala de indicación quirúrgica"],
+    nuevo: true,
+    resumen: "Se desarrolló una escala de indicación para tenodesis extraarticular lateral (LET) en reconstrucciones primarias del LCA que identifica candidatos con alto riesgo de fallo del injerto, proyectando prevenir fallas de injerto con un número necesario a tratar de 10, mientras minimiza procedimientos innecesarios. La escala mostró desempeño comparable a criterios establecidos y requiere validación externa antes de su adopción clínica.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43118829/",
+  },
+    {
+    titulo: "Reconstrucción del ligamento cruzado posterior all-inside sin portal posterior mediante sonda de radiofrecuencia personalizada",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 3",
+    tags: ["ligamento cruzado posterior", "all-inside", "portal anterior", "neurovascular"],
+    nuevo: true,
+    resumen: "Técnica modificada de reconstrucción all-inside del ligamento cruzado posterior utilizando únicamente portales anteriores, eliminando la necesidad de portal posterior y reduciendo el riesgo neurovascular. Se utiliza una sonda de radiofrecuencia conformada intraoperatoriamente a 70-80° para la preparación anatómica controlada de la entesis tibial.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43134943/",
+  },
+    {
+    titulo: "Estabilidad rotacional de la rodilla después de reconstrucción del ligamento cruzado anterior con o sin augmentación extraarticular lateral - Estudio prospectivo observacional",
+    revista: "Journal of orthopaedic case reports",
+    fecha: "2026 Dec",
+    tags: ["lca", "estabilidad rotatoria", "augmentación extraarticular", "pivot shift"],
+    nuevo: true,
+    resumen: "La augmentación extraarticular lateral se asoció con menor laxitud rotatoria residual (pivot shift positivo en 12% versus 48%) después de reconstrucción del LCA con injerto de isquiotibiales en pacientes con laxitud preoperatoria grado 3. Los resultados sugieren que la augmentación mejora el control rotacional sin comprometer la estabilidad anterior ni la función temprana.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43144151/",
+  },
+    {
+    titulo: "Reconstrucción del LCA con preservación de remanente mediante 'tensión suspensiva' promueve la maduración precoz del injerto ligamentario",
+    revista: "Orthopaedic surgery",
+    fecha: "2026 Dec",
+    tags: ["LCA", "preservación de remanente", "ligamentización", "túnel femoral"],
+    nuevo: true,
+    resumen: "La técnica de preservación de remanente del LCA mediante 'tensión suspensiva' demuestra ventajas significativas en la ligamentización precoz del injerto e inhibición del agrandamiento del túnel femoral a los 3 meses postoperatorios, con resultados funcionales clínicos equivalentes a los 6 meses. Esta aproximación optimiza el potencial biológico del remanente ligamentario, mejorando la cicatrización del injerto en fases tempranas.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42870671/",
+  },
+    {
+    titulo: "Reconstrucción del ligamento cruzado anterior suprafisaria con técnica sobre el trocánter en pacientes esqueléticamente inmaduros utilizando autoinjerto de isquiotibiales anclado distalmente",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 6",
+    tags: ["ligamento cruzado anterior", "pacientes pediátricos", "isquiotibiales", "preservación fisaria"],
+    nuevo: true,
+    resumen: "Se describe una modificación de la técnica de Marcacci-Zaffagnini que preserva las fisis de crecimiento mediante túneles suprafisarios y tendodesis extra-articular lateral, manteniendo la irrigación e inervación nativa del autoinjerto de isquiotibiales. Esta alternativa biológicamente ventajosa reduce el riesgo de necrosis del injerto y ampliación de túneles en pacientes pediátricos con crecimiento remanente insuficiente para técnicas convencionales.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43151444/",
+  },
+    {
+    titulo: "Reconstrucción del ligamento anterolateral con andamio de tejido bioinductivo",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 10",
+    tags: ["ligamento anterolateral", "andamio bioinductivo", "reconstrucción ligamentaria", "LCA"],
+    nuevo: true,
+    resumen: "Se presenta una técnica de reconstrucción del ligamento anterolateral utilizando un andamio bioinductivo, eliminando la necesidad de cosecha de autoinjerto o uso de aloinjerto. Esta alternativa minimamente invasiva permite incorporar la reconstrucción del ligamento anterolateral como procedimiento complementario a la reconstrucción del ligamento cruzado anterior de forma segura y reproducible.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43178123/",
+  },
+    {
+    titulo: "Reparación artroscópica total de desgarro de raíz anterior de menisco lateral mediante ancla de sutura sin nudo",
+    revista: "Arthroscopy techniques",
+    fecha: "2026 Dec 13",
+    tags: ["menisco", "raíz anterior", "ancla de sutura", "artroscopia"],
+    nuevo: true,
+    resumen: "Se presenta una técnica artroscópica reproducible con ancla de sutura sin nudo para la reparación de desgarros de raíz anterior de menisco lateral, evitando la convergencia de túneles tibiales durante reconstrucciones ligamentarias concurrentes y proporcionando fijación anatómica precisa con estabilidad biomecánica inicial robusta.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43182409/",
+  },
+    {
+    titulo: "Reconstrucción del ligamento cruzado anterior revisional: marco de decisión basado en evidencia para cirugía escalonada, manejo de túneles, aumentos laterales y osteotomía",
+    revista: "Knee surgery & related research",
+    fecha: "2026 Dec 8",
+    tags: ["LCA revisional", "manejo de túneles", "aumentación lateral", "osteotomía"],
+    nuevo: true,
+    resumen: "Se presenta un marco de decisión integrado para la reconstrucción revisional del LCA que considera el estado del túnel, la inestabilidad rotacional y la morfología ósea, donde la aumentación lateral extraarticular se asoció con reducción del 54% en fallo general y 68% en pivot shift postoperatorio, aunque el beneficio universal no está demostrado en poblaciones no seleccionadas.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43155857/",
   },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
@@ -1438,8 +1592,15 @@ function PaperCard({ p }) {
   );
 }
 
-function Inicio({ setView }) {
-  const latest = useMemo(() => [...PAPERS].reverse().slice(0, 3), []);
+function Inicio({ setView, goTec }) {
+  const latest = useMemo(() => [...PAPERS].reverse().slice(0, 5), []);
+  const cats = [
+    { id: "lca", label: "LCA", thumb: <PlateFootprint /> },
+    { id: "lcp", label: "LCP", thumb: <PlateTenodesisLCP /> },
+    { id: "lci", label: "Colateral interno", thumb: <PlateKneeMedial /> },
+    { id: "lce", label: "Colateral externo", thumb: <PlateKneeLateral /> },
+    { id: "otras", label: "Otras aumentaciones", thumb: <PlateTape /> },
+  ];
   const areas = [
     { id: "tecnicas", title: "Técnicas de injerto", text: "Cómo se arma cada injerto en la mesa, paso a paso, para LCA, LCP, colaterales y aumentaciones.", thumb: <GraftPlate id="isq" /> },
     { id: "calculadora", title: "Calculadora de diámetro", text: "Estimá el diámetro combinado según la cantidad de hebras y su grosor.", thumb: <MiniGauge /> },
@@ -1462,6 +1623,15 @@ function Inicio({ setView }) {
         <HeroPlate />
       </section>
 
+      <section className="gi-cats" aria-label="Técnicas por ligamento">
+        {cats.map((c) => (
+          <button key={c.id} className="gi-cat" onClick={() => goTec(c.id)}>
+            <div className="gi-cat-img">{c.thumb}</div>
+            <span>{c.label}</span>
+          </button>
+        ))}
+      </section>
+
       <section className="gi-section">
         <h2 className="gi-h2">Qué vas a encontrar</h2>
         <div className="gi-grid gi-grid-4">
@@ -1478,27 +1648,22 @@ function Inicio({ setView }) {
       </section>
 
       <section className="gi-section">
-        <h2 className="gi-h2">Últimos papers</h2>
-        <p className="gi-sub">Los más recientes que se incorporaron a la guía.</p>
-        <div className="gi-latest">
+        <h2 className="gi-h2">Novedades</h2>
+        <p className="gi-sub">Los últimos papers que se incorporaron a la guía.</p>
+        <ul className="gi-news">
           {latest.map((p, i) => (
-            <div key={i} className="gi-card" style={{ padding: "16px 18px" }}>
-              <h3 className="gi-card-title" style={{ fontSize: "1rem" }}>{p.titulo}</h3>
-              <div className="gi-meta">{p.revista} · {p.fecha}</div>
-              {p.url && (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="gi-link">
-                  Ver original <ExternalLink size={14} />
-                </a>
-              )}
-            </div>
+            <li key={i}>
+              <div className="gi-news-ico" aria-hidden="true"><FileText size={20} /></div>
+              <div>
+                {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="gi-news-title">{p.titulo}</a> : <span className="gi-news-title">{p.titulo}</span>}
+                <div className="gi-meta">{p.revista} · {p.fecha}</div>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
         <button className="gi-btn gi-btn-ghost" style={{ marginTop: 18 }} onClick={() => setView("papers")}>Ver todos los papers</button>
       </section>
 
-      <p className="gi-foot">
-        Contenido de referencia para profesionales de la salud. No reemplaza el protocolo de tu institución ni el criterio del cirujano: verificá siempre antes de aplicar una técnica.
-      </p>
     </div>
   );
 }
@@ -1536,10 +1701,10 @@ function LigamentoFilter({ selected, setSelected }) {
   );
 }
 
-function Tecnicas() {
+function Tecnicas({ ligInicial = "todos" }) {
   const [open, setOpen] = useState("hth");
   const [vista, setVista] = useState({});
-  const [ligamento, setLigamento] = useState("todos");
+  const [ligamento, setLigamento] = useState(ligInicial);
   const filtered = useMemo(() => (ligamento === "todos" ? GRAFTS : GRAFTS.filter((g) => g.ligamentos.includes(ligamento))), [ligamento]);
 
   return (
@@ -1723,26 +1888,42 @@ function Papers() {
 
 export default function App() {
   const [view, setView] = useState("inicio");
+  const [lig, setLig] = useState("todos");
+  const nav = (v) => { if (v === "tecnicas") setLig("todos"); setView(v); };
+  const goTec = (id) => { setLig(id); setView("tecnicas"); };
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
 
   const renderView = () => {
     switch (view) {
-      case "tecnicas": return <Tecnicas />;
+      case "tecnicas": return <Tecnicas key={lig} ligInicial={lig} />;
       case "calculadora": return <Calculadora />;
       case "implantes": return <Implantes />;
       case "papers": return <Papers />;
-      default: return <Inicio setView={setView} />;
+      default: return <Inicio setView={nav} goTec={goTec} />;
     }
   };
 
   return (
     <div className="gi-app">
       <style>{CSS}</style>
-      <Header view={view} setView={setView} />
+      <div className="gi-util"><div className="gi-util-in"><span>Referencia técnica en español para instrumentación quirúrgica</span><span>Cada paper se revisa antes de publicarse</span></div></div>
+      <Header view={view} setView={nav} />
       <main className="gi-main">{renderView()}</main>
-      <footer className="gi-author">
-        <img src="/01%20jose%20cubilla%20IQ%20-%20elegido_Mesa%20de%20trabajo%202.png" alt="José Cubilla, instrumentador quirúrgico" width="147" height="38" />
-        <p>Guía de Injertos es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
+      <footer className="gi-footer">
+        <div className="gi-footer-in">
+          <div>
+            <div className="gi-footer-logo"><img src="/01%20jose%20cubilla%20IQ%20-%20elegido_Mesa%20de%20trabajo%202.png" alt="José Cubilla, instrumentador quirúrgico" width="129" height="34" /></div>
+            <p>Guía de Injertos es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
+          </div>
+          <nav aria-label="Secciones del sitio">
+            <h4>Secciones</h4>
+            {VIEWS.map((v) => <button key={v.id} onClick={() => nav(v.id)}>{v.label}</button>)}
+          </nav>
+          <div>
+            <h4>Aviso</h4>
+            <p>Contenido de referencia para profesionales de la salud. No reemplaza el protocolo de tu institución ni el criterio del cirujano: verificá siempre antes de aplicar una técnica.</p>
+          </div>
+        </div>
       </footer>
     </div>
   );
