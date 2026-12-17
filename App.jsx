@@ -715,6 +715,15 @@ const PAPERS = [
     resumen: "Se presenta una técnica artroscópica reproducible con ancla de sutura sin nudo para la reparación de desgarros de raíz anterior de menisco lateral, evitando la convergencia de túneles tibiales durante reconstrucciones ligamentarias concurrentes y proporcionando fijación anatómica precisa con estabilidad biomecánica inicial robusta.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43182409/",
   },
+    {
+    titulo: "Reconstrucción del ligamento cruzado anterior revisional: marco de decisión basado en evidencia para cirugía escalonada, manejo de túneles, aumentos laterales y osteotomía",
+    revista: "Knee surgery & related research",
+    fecha: "2026 Dec 8",
+    tags: ["LCA revisional", "manejo de túneles", "aumentación lateral", "osteotomía"],
+    nuevo: true,
+    resumen: "Se presenta un marco de decisión integrado para la reconstrucción revisional del LCA que considera el estado del túnel, la inestabilidad rotacional y la morfología ósea, donde la aumentación lateral extraarticular se asoció con reducción del 54% en fallo general y 68% en pivot shift postoperatorio, aunque el beneficio universal no está demostrado en poblaciones no seleccionadas.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43155857/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
