@@ -263,7 +263,7 @@ const CSS = `
    PAGO_URL: link de pago (Mercado Pago, etc.). Vacío = se muestra "pedí tu código".
    CODIGOS: solo guarda la huella (SHA-256) de cada código y su fecha de vencimiento. */
 const PAYWALL_ACTIVO = false;
-const PAGO_URL = "";
+const PAGO_URL = "https://mpago.la/1LLyQ4f";
 const GRATIS = ["hth", "isq"];
 const LLAVE_ACCESO = "gi_acceso";
 const CODIGOS = [
@@ -361,7 +361,8 @@ function PanelAcceso({ titulo = "Esta ficha es parte del acceso completo", detal
       {err && <p role="alert" className="gi-lock-err">{err}</p>}
       {!err && vencido && <p className="gi-lock-err">Tu código anterior venció. Ingresá uno nuevo.</p>}
       {PAGO_URL
-        ? <a className="gi-btn gi-btn-ghost" style={{ marginTop: 10 }} href={PAGO_URL} target="_blank" rel="noopener noreferrer">Conseguir acceso <ExternalLink size={15} aria-hidden="true" /></a>
+        ? <><a className="gi-btn gi-btn-ghost" style={{ marginTop: 10 }} href={PAGO_URL} target="_blank" rel="noopener noreferrer">Conseguir acceso <ExternalLink size={15} aria-hidden="true" /></a>
+            <p className="gi-lock-note">Después de suscribirte, te enviamos tu código al email con el que pagaste.</p></>
         : <p className="gi-lock-note">¿Todavía no tenés código? Pedilo por mensaje directo.</p>}
     </div>
   );
