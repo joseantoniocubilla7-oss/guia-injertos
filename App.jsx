@@ -210,6 +210,32 @@ const CSS = `
 .gi-cmp-row b { font-weight: 600; color: ${C.ink}; }
 .gi-cmp-head { font-family: 'Manrope', sans-serif; font-weight: 800; color: ${C.green}; border-bottom: 2px solid ${C.green}; }
 @media (max-width: 700px) { .gi-cmp-row { grid-template-columns: 1fr 1fr; } .gi-cmp-row > b { grid-column: 1 / -1; } .gi-cmp-head > :first-child { display: none; } }
+/* capítulo de tenodesis posterolateral */
+.gi-plt { margin-top: 36px; padding: 24px 22px; scroll-margin-top: 90px; }
+.gi-plt p { margin: 8px 0 0; max-width: 72ch; }
+.gi-plt-h3 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.08rem; margin: 22px 0 0; }
+.gi-plt-list { list-style: disc; margin: 10px 0 0; padding-left: 20px; max-width: 74ch; display: grid; gap: 6px; }
+.gi-plt-charts { display: grid; gap: 24px; margin-top: 14px; grid-template-columns: 1fr; }
+@media (min-width: 980px) { .gi-plt-charts { grid-template-columns: 1fr 1fr; } }
+.gi-plt-fig { margin: 0; }
+.gi-plt-cap { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; }
+.gi-plt-row { display: grid; grid-template-columns: minmax(130px, 38%) 1fr; gap: 10px; align-items: center; padding: 4px 0; }
+.gi-plt-name { font-size: 0.85rem; line-height: 1.25; color: ${C.ink}; }
+.gi-plt-track { position: relative; height: 22px; display: block; }
+.gi-plt-bar { position: absolute; left: 0; top: 3px; height: 16px; border-radius: 0 4px 4px 0; display: block; }
+.gi-plt-ctl { background: #8A97A6; }
+.gi-plt-les { background: #B3562F; }
+.gi-plt-rec { background: #5B93D0; }
+.gi-plt-plt { background: ${C.green}; }
+.gi-plt-ref { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed ${C.ink}; opacity: .55; }
+.gi-plt-val { position: absolute; top: 2px; font-size: 0.8rem; font-weight: 700; color: ${C.ink}; white-space: nowrap; }
+.gi-plt-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 0.85rem; color: ${C.inkSoft}; }
+.gi-plt-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.gi-plt-tablewrap { overflow-x: auto; padding: 0 14px; }
+.gi-plt-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.86rem; margin-bottom: 4px; }
+.gi-plt-table th, .gi-plt-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid ${C.line}; vertical-align: top; }
+.gi-plt-table thead th { color: ${C.green}; font-size: 0.8rem; border-bottom: 2px solid ${C.green}; }
+.gi-plt-table tbody th { font-weight: 600; }
 `;
 
 const LIGAMENTOS = [
@@ -489,13 +515,13 @@ const GRAFTS = [
     ligamentos: ["lcp"],
     nombre: "Tenodesis posterolateral no anatómica para aumentación de LCP",
     diametro: "LCP 8–9 mm · tenodesis 7–8 mm (túnel tibial común 11–14 mm)",
-    resumen: "Aumentación de la reconstrucción de LCP de banda simple con una tenodesis posterolateral: un segundo injerto sale por detrás del cóndilo femoral lateral (over-the-top) y se fija en la cortical lateral. Sus autores la proponen en la reconstrucción primaria de rupturas grado III de LCP, aisladas o con lesión baja de esquina posterolateral, para controlar la traslación tibial posterior y la rotación externa residuales. Es una nota técnica (Arthroscopy Techniques, 2025) con 4 casos por variante de injerto, sin resultados clínicos ni grupo comparativo: describe una técnica, no demuestra su eficacia.",
+    resumen: "Aumentación de la reconstrucción de LCP de banda simple con una tenodesis posterolateral: un segundo injerto sale por detrás del cóndilo femoral lateral (over-the-top) y se fija en la cortical lateral. Sus autores la proponen en la reconstrucción primaria de rupturas grado III de LCP, aisladas o con lesión baja de esquina posterolateral, para controlar la traslación tibial posterior y la rotación externa residuales. Es una nota técnica (Arthroscopy Techniques, 2025) con 4 casos por variante de injerto, sin resultados clínicos ni grupo comparativo: describe una técnica, no demuestra su eficacia. Un estudio biomecánico posterior en cadáver (2026) mostró que agregarla controla la rotación externa; sigue sin haber resultados clínicos (ver el capítulo más abajo).",
     pasos: [
       "Confirmar la indicación descrita: reconstrucción primaria de LCP en ruptura grado III, aislada o con lesión baja de esquina posterolateral. El artículo no describe contraindicaciones.",
       "Elegir el injerto, sin taco óseo: dos injertos independientes (autoinjerto o aloinjerto) — LCP de 8–9 mm y al menos 12 cm, tenodesis de 7–8 mm y más de 16 cm — o un aloinjerto de Aquiles en Y, con la rama común en la tibia y las otras dos para LCP y tenodesis.",
       "Preparar los extremos con sutura no reabsorbible tipo Bunnell y suturas de alta resistencia de distintos colores para identificar cada injerto, y envolverlos en gasa embebida en vancomicina hasta usarlos.",
       "Medir juntos ambos injertos: el túnel tibial único (técnica transtibial clásica de LCP, confirmado con fluoroscopía) debe alojar los dos extremos, entre 11 y 14 mm. Hacer el túnel femoral del LCP con la técnica clásica.",
-      "Por una incisión lateral de 4–5 cm a la altura del epicóndilo, abrir la cintilla iliotibial hasta el hueso y preparar el túnel femoral de la tenodesis: 3 mm proximal y 5 mm anterior al epicóndilo lateral, incompleto, del diámetro del injerto y de 20–25 mm de profundidad.",
+      "Por una incisión lateral de 4–5 cm a la altura del epicóndilo, abrir la cintilla iliotibial hasta el hueso y preparar el túnel femoral de la tenodesis: 3 mm distal y 3 mm anterior al epicóndilo lateral (a la altura del surco poplíteo, según el estudio biomecánico de 2026), incompleto, del diámetro del injerto y de 20–25 mm de profundidad.",
       "Pasar los injertos en retrógrado por el túnel tibial con la cánula PassPort (12 mm × 5 cm) y un lazo de alambre. Fijar primero el extremo proximal del LCP en su túnel femoral (tornillo de interferencia o suspensión cortical).",
       "Pasar una pinza doble desde la incisión lateral, por detrás del cóndilo lateral, hasta el portal anteromedial. Con ella traer el hilo y llevar el extremo proximal del injerto de tenodesis desde el interior de la articulación hacia afuera (over-the-top), con control artroscópico.",
       "Fijar el LCP en la tibia con tornillo de interferencia a 90° de flexión, cajón anterior máximo y rotación neutra del pie. Por último, fijar la tenodesis en la cortical lateral del fémur con una grapa con espículas, con la rodilla en extensión completa y rotación neutra del pie.",
@@ -634,7 +660,7 @@ const PAPERS = [
   {
     titulo: "Tenodesis posterolateral no anatómica para aumentación de reconstrucción de LCP",
     revista: "Arthroscopy Techniques",
-    fecha: "Ago 2024",
+    fecha: "Ene 2025",
     tags: ["LCP", "no anatómica", "técnica quirúrgica"],
     nuevo: true,
     resumen: "Los autores describen esta técnica de aumentación ante la laxitud residual reportada en alrededor de 26% de las reconstrucciones de LCP con cajón posterior grado I-II.",
@@ -900,6 +926,15 @@ const PAPERS = [
     nuevo: true,
     resumen: "Se presenta un marco de decisión integrado para la reconstrucción revisional del LCA que considera el estado del túnel, la inestabilidad rotacional y la morfología ósea, donde la aumentación lateral extraarticular se asoció con reducción del 54% en fallo general y 68% en pivot shift postoperatorio, aunque el beneficio universal no está demostrado en poblaciones no seleccionadas.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43155857/",
+  },
+    {
+    titulo: "La adición de tenodesis posterolateral en lesiones aisladas de LCP y asociadas a lesión Fanelli tipo A de la esquina posterolateral disminuye la inestabilidad rotatoria: estudio biomecánico en rodillas humanas de cadáver",
+    revista: "Orthopaedic Journal of Sports Medicine",
+    fecha: "2026",
+    tags: ["LCP", "tenodesis posterolateral", "biomecánica", "esquina posterolateral"],
+    nuevo: true,
+    resumen: "En 24 rodillas de cadáver, seccionar el LCP aumentó la traslación posterior y la rotación externa, y más aún con lesión asociada de la esquina posterolateral. La reconstrucción monobanda o doble banda sola dejó rotación residual en la lesión combinada. Al sumar la tenodesis posterolateral, la rotación externa y la traslación posterior quedaron sin diferencia con la rodilla intacta. Es un modelo de cadáver con injertos porcinos y faltan estudios clínicos.",
+    url: "https://doi.org/10.1177/23259671261442599",
   },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
@@ -1515,6 +1550,7 @@ function ComparativaLCP() {
         <div key={r[0]} className="gi-cmp-row"><b>{r[0]}</b><span>{r[1]}</span><span>{r[2]}</span></div>
       ))}
       <p className="gi-note" style={{ marginTop: 14 }}>Datos de cadáver: Orthop J Sports Med 2026 (injertos porcinos, rodillas embalsamadas). Técnica anatómica de doble banda: J Bone Joint Surg Essent Surg Tech 2017 y 2012. Ángulos de fijación: Arthrosc Tech 2016. Un estudio biomecánico en cadáver recomienda fijar la AL a 90°.</p>
+      <a href="#capitulo-plt" className="gi-link">Capítulo extra: tenodesis posterolateral <ArrowRight size={14} /></a>
     </section>
   );
 }
@@ -2264,6 +2300,129 @@ function LigamentoFilter({ selected, setSelected }) {
   );
 }
 
+/* ───────── Capítulo extra: tenodesis posterolateral (PLT) ───────── */
+
+const PLT_BARS = [
+  { k: "A", nombre: "Rodilla intacta (control)", cls: "ctl", er: [13.2, 1.6], ttp: [3.5, 0.6] },
+  { k: "C", nombre: "LCP lesionado (aislado)", cls: "les", er: [19.1, 1.2], ttp: [10.1, 1.2] },
+  { k: "D", nombre: "LCP + esquina posterolateral lesionados", cls: "les", er: [30.4, 0.8], ttp: [10.3, 0.8] },
+  { k: "D2", nombre: "… + monobanda", cls: "rec", er: [26.4, 0.6], ttp: [4.3, 0.6] },
+  { k: "D3", nombre: "… + doble banda", cls: "rec", er: [22.8, 0.4], ttp: [3.6, 0.3] },
+  { k: "D4", nombre: "… + monobanda + tenodesis", cls: "plt", er: [12.8, 0.7], ttp: [3.3, 0.7] },
+  { k: "D5", nombre: "… + doble banda + tenodesis", cls: "plt", er: [12.5, 0.3], ttp: [3.2, 0.3] },
+];
+
+const PLT_TABLA = [
+  ["Rodilla intacta (control)", "12,2 ± 1,5", "13,2 ± 1,6", "2,1 ± 0,5", "3,5 ± 0,6", "—"],
+  ["Esquina posterolateral lesionada (aislada)", "25,4 ± 0,4", "27,0 ± 0,8", "2,7 ± 0,4", "3,7 ± 0,8", "Traslación"],
+  ["LCP lesionado (aislado)", "17,3 ± 0,8", "19,1 ± 1,2", "6,8 ± 0,8", "10,1 ± 1,2", "Ninguna"],
+  ["LCP aislado + monobanda", "16,4 ± 0,5", "17,2 ± 0,7", "3,2 ± 0,6", "4,2 ± 0,7", "Ninguna"],
+  ["LCP aislado + doble banda", "14,9 ± 0,3", "16,1 ± 0,5", "2,6 ± 0,3", "3,7 ± 0,5", "Rotación y traslación"],
+  ["LCP aislado + monobanda + tenodesis", "12,1 ± 0,3", "12,9 ± 0,5", "2,1 ± 0,3", "3,4 ± 0,5", "Rotación y traslación"],
+  ["LCP aislado + doble banda + tenodesis", "11,3 ± 0,4", "12,3 ± 0,5", "2,0 ± 0,4", "3,1 ± 0,6", "Rotación y traslación"],
+  ["LCP + esquina posterolateral lesionados", "27,3 ± 0,7", "30,4 ± 0,8", "6,9 ± 0,7", "10,3 ± 0,8", "Ninguna"],
+  ["… + monobanda", "24,2 ± 0,6", "26,4 ± 0,6", "3,4 ± 0,5", "4,3 ± 0,6", "Ninguna"],
+  ["… + doble banda", "20,4 ± 0,3", "22,8 ± 0,4", "2,7 ± 0,6", "3,6 ± 0,3", "Traslación"],
+  ["… + monobanda + tenodesis", "12,4 ± 0,6", "12,8 ± 0,7", "2,2 ± 0,6", "3,3 ± 0,7", "Rotación y traslación"],
+  ["… + doble banda + tenodesis", "11,8 ± 0,6", "12,5 ± 0,3", "1,9 ± 0,6", "3,2 ± 0,3", "Rotación y traslación"],
+];
+
+function PltBars({ titulo, unidad, campo, max }) {
+  const ctl = PLT_BARS[0][campo][0];
+  const fmt = (n) => n.toFixed(1).replace(".", ",");
+  return (
+    <figure className="gi-plt-fig">
+      <figcaption className="gi-plt-cap">{titulo}</figcaption>
+      <div className="gi-plt-rows" role="list">
+        {PLT_BARS.map((r) => {
+          const [v, sd] = r[campo];
+          return (
+            <div className="gi-plt-row" role="listitem" key={r.k} title={`${r.nombre}: ${fmt(v)} ± ${fmt(sd)} ${unidad}`}>
+              <span className="gi-plt-name">{r.nombre}</span>
+              <span className="gi-plt-track">
+                <span className={`gi-plt-bar gi-plt-${r.cls}`} style={{ width: `${(v / max) * 100}%` }} />
+                <span className="gi-plt-ref" style={{ left: `${(ctl / max) * 100}%` }} aria-hidden="true" />
+                <span className="gi-plt-val" style={{ left: `calc(${(v / max) * 100}% + 8px)` }}>{fmt(v)} {unidad}</span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </figure>
+  );
+}
+
+function CapituloPLT({ onVerTecnica }) {
+  return (
+    <section id="capitulo-plt" className="gi-panel gi-plt" aria-labelledby="plt-h">
+      <span className="gi-chip">Capítulo extra</span>
+      <h2 id="plt-h" className="gi-h2" style={{ marginTop: 10 }}>Tenodesis posterolateral (PLT) en la reconstrucción de LCP</h2>
+      <p className="gi-sub">Qué es, por qué se propone y qué mostró el primer estudio biomecánico en rodillas de cadáver (2026).</p>
+
+      <h3 className="gi-plt-h3">Qué es</h3>
+      <p>Es un injerto no anatómico que comparte el túnel tibial del LCP, rodea por detrás el cóndilo femoral lateral (pasa de intraarticular a extraarticular, “over-the-top”) y se fija en el epicóndilo lateral. Su objetivo es sumar control de la rotación externa de la tibia. Aplica a la reconstrucción de LCP la misma idea que la tenodesis lateral extraarticular en LCA.</p>
+
+      <h3 className="gi-plt-h3">Por qué se propone</h3>
+      <p>El LCP controla la traslación posterior y también la rotación externa, junto con la esquina posterolateral. La inestabilidad posterior o posterolateral residual es la complicación más reportada después de reconstruir el LCP. La tenodesis se plantea para reconstrucciones primarias de LCP en rupturas grado III, aisladas o con lesión baja de la esquina posterolateral (Fanelli tipo A: lesión del tendón poplíteo y del ligamento poplitoperoneo).</p>
+
+      <h3 className="gi-plt-h3">Qué mostró el estudio biomecánico</h3>
+      <p className="gi-note" style={{ marginTop: 0 }}>24 rodillas humanas de cadáver (embalsamadas por el método de Thiel). Se midió a 90° de flexión la rotación externa y la traslación tibial posterior en cada etapa. Los injertos fueron tendones flexores porcinos. La línea punteada marca el valor de la rodilla intacta.</p>
+      <div className="gi-plt-charts">
+        <PltBars titulo="Rotación externa de la tibia a 90°" unidad="°" campo="er" max={38} />
+        <PltBars titulo="Traslación tibial posterior a 90°" unidad="mm" campo="ttp" max={15.5} />
+      </div>
+      <div className="gi-plt-leg" aria-hidden="true">
+        <span><i className="gi-plt-sw gi-plt-ctl" /> Intacta</span>
+        <span><i className="gi-plt-sw gi-plt-les" /> Lesionada</span>
+        <span><i className="gi-plt-sw gi-plt-rec" /> Reconstruida sin tenodesis</span>
+        <span><i className="gi-plt-sw gi-plt-plt" /> Reconstruida con tenodesis</span>
+      </div>
+      <ul className="gi-plt-list">
+        <li>Con la lesión combinada del LCP y la esquina posterolateral, la rotación externa fue la mayor: 30,4° contra 13,2° de la rodilla intacta.</li>
+        <li>La monobanda o la doble banda solas mejoraron la rotación, pero con la lesión combinada quedó rotación residual (26,4° y 22,8°).</li>
+        <li>Al sumar la tenodesis, con monobanda o con doble banda, la rotación externa y la traslación posterior quedaron sin diferencia estadística con la rodilla intacta (12,8° y 12,5° a 90°).</li>
+        <li>El aporte de la tenodesis fue sobre todo rotacional. La traslación posterior ya estaba bien controlada por la reconstrucción.</li>
+      </ul>
+      <details className="gi-more" style={{ marginTop: 14 }}>
+        <summary>Ver todos los valores (30° y 90° de flexión)</summary>
+        <div className="gi-plt-tablewrap">
+          <table className="gi-plt-table">
+            <thead>
+              <tr><th>Grupo</th><th>Rotación externa 30° (°)</th><th>Rotación externa 90° (°)</th><th>Traslación posterior 30° (mm)</th><th>Traslación posterior 90° (mm)</th><th>Sin diferencia con la intacta</th></tr>
+            </thead>
+            <tbody>
+              {PLT_TABLA.map((r) => (
+                <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="gi-note" style={{ margin: "10px 14px 14px" }}>Media ± desvío estándar. Los valores de rotación son magnitudes de rotación externa (el artículo los informa con signo negativo). Última columna: variables sin diferencia significativa con la rodilla intacta (p &gt; 0,05).</p>
+      </details>
+
+      <h3 className="gi-plt-h3">Cómo se armó en el estudio</h3>
+      <ul className="gi-plt-list">
+        <li>Injerto en Y: tendón común de 12 mm en la tibia, 9 mm para el LCP y al menos 6 mm para la tenodesis, con 16 cm de largo total. En el grupo con tenodesis el túnel tibial se llevó a 12 mm para alojar los dos extremos.</li>
+        <li>Fijación con tornillos de interferencia del mismo diámetro que el túnel (20 mm de largo). Orden: LCP en el fémur, injerto común en la tibia y, al final, la tenodesis con la rodilla en extensión.</li>
+        <li>Punto femoral de la tenodesis: 3 mm distal y 3 mm anterior al epicóndilo lateral (a la altura del surco poplíteo), con grapa de bajo perfil o tornillo de interferencia.</li>
+      </ul>
+
+      <h3 className="gi-plt-h3">Límites de la evidencia</h3>
+      <ul className="gi-plt-list">
+        <li>Es un estudio de cadáver: no evalúa cicatrización del injerto ni su remodelación en el tiempo.</li>
+        <li>Se usaron rodillas embalsamadas e injertos porcinos, y no se calculó el tamaño de la muestra (unas 6 rodillas por subgrupo).</li>
+        <li>Todavía no hay series clínicas publicadas de esta técnica. Los propios autores piden estudios clínicos con seguimiento para descartar efectos adversos.</li>
+      </ul>
+
+      <div className="gi-cta" style={{ marginTop: 18 }}>
+        <button className="gi-btn gi-btn-primary" onClick={onVerTecnica}>Ver la técnica paso a paso <ArrowRight size={16} /></button>
+        <a className="gi-btn gi-btn-ghost" href="https://doi.org/10.1177/23259671261442599" target="_blank" rel="noopener noreferrer">Ver el estudio <ExternalLink size={14} /></a>
+      </div>
+      <p className="gi-note">Fuente: Orthop J Sports Med 2026;14(6):23259671261442599 (acceso abierto). El gráfico es propio, hecho con los valores del artículo.</p>
+    </section>
+  );
+}
+
 function Tecnicas({ ligInicial = "todos" }) {
   const [open, setOpen] = useState(ligInicial === "lcp" ? "lcp-sb" : "hth");
   const [vista, setVista] = useState({});
@@ -2284,7 +2443,7 @@ function Tecnicas({ ligInicial = "todos" }) {
           const isOpen = open === g.id;
           if (!isOpen) {
             return (
-              <button key={g.id} className="gi-card-btn" onClick={() => setOpen(g.id)} aria-expanded="false">
+              <button key={g.id} id={"tec-" + g.id} className="gi-card-btn" onClick={() => setOpen(g.id)} aria-expanded="false">
                 <GraftPlate id={g.id} />
                 <div className="gi-card-body">
                   <h3 className="gi-card-title">{g.nombre}</h3>
@@ -2301,7 +2460,7 @@ function Tecnicas({ ligInicial = "todos" }) {
             );
           }
           return (
-            <div key={g.id} className="gi-card gi-open">
+            <div key={g.id} id={"tec-" + g.id} className="gi-card gi-open">
               <div className="gi-open-in">
                 <div className="gi-open-left">
                   {FOTOS[g.id] && (
@@ -2337,6 +2496,7 @@ function Tecnicas({ ligInicial = "todos" }) {
           );
         })}
       </div>
+      {ligamento === "lcp" && <CapituloPLT onVerTecnica={() => { setOpen("lcp-no-anat"); setTimeout(() => { const el = document.getElementById("tec-lcp-no-anat"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }} />}
     </div>
   );
 }
