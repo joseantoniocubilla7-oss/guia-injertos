@@ -1071,17 +1071,26 @@ function PlateQuad() {
 }
 
 function PlateAllo() {
+  const f = "'Bricolage Grotesque',sans-serif";
+  const fan = Array.from({ length: 11 }).map((_, i) => {
+    const t = (i - 5) / 5;
+    return `M104 ${100 + t * 5} C150 ${100 + t * 12} 220 ${100 + t * 40} ${288 + (i % 3)} ${100 + t * 56}`;
+  });
   return (
-    <PlateBase label="Esquema de aloinjerto de tendón de Aquiles con taco óseo de calcáneo">
-      <path d="M30 100 C30 76 46 66 66 66 L96 70 L96 130 L66 134 C46 134 30 124 30 100 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.4" strokeLinejoin="round" />
-      {[[48, 88], [64, 100], [52, 114], [78, 84], [80, 116], [70, 76]].map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r="1.6" fill={C.boneShade} />
+    <PlateBase label="Esquema de aloinjerto de tendón de Aquiles: taco óseo de calcáneo pequeño y tendón que se abre en abanico, mucho más ancho que el hueso">
+      {/* tendón abierto: cuello angosto que se ensancha */}
+      <path d="M62 91 L100 93 C150 90 214 62 290 40 C294 70 292 130 290 160 C214 138 150 110 100 107 L62 109 Z" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" strokeLinejoin="round" />
+      {fan.map((d, i) => <path key={i} d={d} fill="none" stroke={C.tendonShade} strokeWidth="0.9" opacity="0.7" />)}
+      {/* taco óseo de calcáneo, pequeño */}
+      <path d="M20 94 C20 86 28 84 40 84 L64 86 L64 114 L40 116 C28 116 20 114 20 106 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.4" strokeLinejoin="round" />
+      {[[30, 96], [42, 104], [34, 108], [52, 94], [54, 108], [46, 90]].map(([cx, cy], i) => (
+        <circle key={i} cx={cx} cy={cy} r="1.5" fill={C.boneShade} />
       ))}
-      <path d="M96 76 L196 86 L288 96 L288 104 L196 114 L96 124 Z" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" strokeLinejoin="round" />
-      {fibers(96, 78, 190, 44, 4)}
-      <Whip x={246} y={95} w={38} h={10} />
-      <text x="63" y="160" textAnchor="middle" fill={C.violet} fontSize="11" fontWeight="700" fontFamily="'Bricolage Grotesque',sans-serif">calcáneo</text>
-      <text x="190" y="150" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">tendón de Aquiles</text>
+      <text x="42" y="138" textAnchor="middle" fill={C.violet} fontSize="11" fontWeight="700" fontFamily={f}>calcáneo</text>
+      <text x="42" y="151" textAnchor="middle" fill={C.violet} fontSize="11" fontFamily="'Schibsted Grotesk',sans-serif">(pequeño)</text>
+      <text x="196" y="40" textAnchor="middle" fill={C.violet} fontSize="12" fontWeight="700" fontFamily={f}>tendón de Aquiles abierto</text>
+      <text x="200" y="176" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">se ensancha en abanico:</text>
+      <text x="200" y="189" textAnchor="middle" fontSize="11" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">mucho más ancho que el hueso</text>
     </PlateBase>
   );
 }
@@ -2077,6 +2086,11 @@ const FOTOS = {
     { src: "/img/public/img/pcl-artro-over-the-top.webp", cap: "Vista desde el portal anterolateral (rodilla derecha, lesión combinada de LCA y LCP): el LCP ya está en su túnel femoral y el injerto de tenodesis (PLT) sale por detrás del cóndilo femoral lateral (LFC). Etiquetas en inglés. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
     { src: "/img/public/img/pcl-rx-ap.webp", cap: "Radiografía postoperatoria inmediata de un LCP aislado (rodilla izquierda), de frente: tornillos de interferencia y tenodesis fijada con grapa en el fémur. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
     { src: "/img/public/img/pcl-rx-lateral.webp", cap: "Misma rodilla, de perfil: grapa en la cortical lateral del fémur y tornillo de interferencia en la tibia. Fuente: Arthroscopy Techniques 2025;14(1):103167. Reproducida con autorización de los autores." },
+  ],
+  alo: [
+    { src: "/img/public/img/aquiles-banco.webp", cap: "Aloinjerto de tendón de Aquiles tal como llega del banco: el taco de calcáneo es pequeño y el tendón se abre en abanico, mucho más ancho que el hueso. Regla de referencia." },
+    { src: "/img/public/img/aquiles-abierto.webp", cap: "Aquiles abierto, con el taco óseo arriba, junto a una tira angosta de tendón. A la derecha, el instrumental de la mesa." },
+    { src: "/img/public/img/aquiles-tabla.webp", cap: "Tira de aloinjerto sobre la tabla de armado, con la regla milimetrada, el calibrador de diámetros, la pinza, el marcador y el bisturí." },
   ],
   hth: [
     { src: "/img/public/img/hth.webp", cap: "Injerto hueso-tendón-hueso con ambos tacos óseos perforados y suturas pasadas." },
