@@ -262,7 +262,7 @@ const CSS = `
    PAYWALL_ACTIVO = true   ->  las fichas que no están en GRATIS piden un código.
    PAGO_URL: link de pago (Mercado Pago, etc.). Vacío = se muestra "pedí tu código".
    CODIGOS: solo guarda la huella (SHA-256) de cada código y su fecha de vencimiento. */
-const PAYWALL_ACTIVO = false;
+const PAYWALL_ACTIVO = true;
 const PAGO_URL = "https://mpago.la/1LLyQ4f";
 const GRATIS = ["hth", "isq"];
 const LLAVE_ACCESO = "gi_acceso";
