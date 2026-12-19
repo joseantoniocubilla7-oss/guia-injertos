@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from "react";
-import { ExternalLink, ArrowRight, Plus, Minus, Camera, FileText } from "lucide-react";
+import React, { useState, useMemo, useEffect, useId, createContext, useContext } from "react";
+import { ExternalLink, ArrowRight, Plus, Minus, Camera, FileText, Lock } from "lucide-react";
 
 /* Paleta: azul institucional (#004884), blanco frío, tendón y violeta de marcador para las medidas */
 const C = {
@@ -238,7 +238,134 @@ const CSS = `
 .gi-plt-table th, .gi-plt-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid ${C.line}; vertical-align: top; }
 .gi-plt-table thead th { color: ${C.green}; font-size: 0.8rem; border-bottom: 2px solid ${C.green}; }
 .gi-plt-table tbody th { font-weight: 600; }
+
+.gi-lock { margin-top: 16px; padding: 18px; border-radius: 14px; background: ${C.paper}; border: 1.5px dashed ${C.green}; }
+.gi-lock-head { display: flex; gap: 12px; align-items: flex-start; }
+.gi-lock-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; background: ${C.green}; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.gi-lock-title { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0; }
+.gi-lock-text { margin: 4px 0 0; color: ${C.inkSoft}; font-size: 0.93rem; }
+.gi-lock-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.gi-lock-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gi-lock-input { flex: 1 1 180px; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1.5px solid ${C.line}; background: #fff; font: inherit; letter-spacing: .06em; text-transform: uppercase; }
+.gi-lock-input:focus { outline: 2px solid ${C.green}; outline-offset: 1px; }
+.gi-lock-err { margin: 10px 0 0; color: #A4262C; font-size: 0.9rem; font-weight: 600; }
+.gi-lock-note { margin: 10px 0 0; color: ${C.inkSoft}; font-size: 0.88rem; }
+.gi-lock-slim { margin: 0 0 16px; padding: 12px 14px; }
+.gi-lock-slim .gi-lock-form { margin-top: 10px; }
+.gi-chip-lock { background: ${C.green}; color: #fff !important; display: inline-flex; align-items: center; gap: 5px; }
+.gi-footer-acc { margin-top: 8px; font-size: 0.85rem; }
+.gi-footer-acc button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
 `;
+
+/* ===== Acceso completo por código =====
+   PAYWALL_ACTIVO = false  ->  todo abierto (estado actual).
+   PAYWALL_ACTIVO = true   ->  las fichas que no están en GRATIS piden un código.
+   PAGO_URL: link de pago (Mercado Pago, etc.). Vacío = se muestra "pedí tu código".
+   CODIGOS: solo guarda la huella (SHA-256) de cada código y su fecha de vencimiento. */
+const PAYWALL_ACTIVO = false;
+const PAGO_URL = "";
+const GRATIS = ["hth", "isq"];
+const LLAVE_ACCESO = "gi_acceso";
+const CODIGOS = [
+  { h: "ef90bedac439cc1a90d5dc4f18c8e69bd69364e281336997b824f11b974f73ce", hasta: "2027-12-31" },
+  { h: "b0b38fb32e22c8c48d950a9c290ffbf5d5488993271f6a954bcf42f28509d8ea", hasta: "2027-12-31" },
+  { h: "35eb14df35bd5d01166fcf2fa59f150eaa24274384fc8852de153a354a42f9a5", hasta: "2027-12-31" },
+  { h: "4bf97d4e5e7f228119bb855855d67d8b1a6fdf64cf29fc929a7678b41c851ef3", hasta: "2027-12-31" },
+  { h: "29620751c198add746aa50da3ac4780b9c4c82cdd182b012a0889c822b9f2405", hasta: "2027-12-31" },
+  { h: "60240d45ee0a19854301d79a095ad011e8dbcd64d837a734b6811a6dccd510c1", hasta: "2027-12-31" },
+  { h: "b8f39da3d7e93cc5bfe774b3ee70c044f1d43a8c86ddc7d106f222b4d69357ed", hasta: "2027-12-31" },
+  { h: "c4d47f06676c16970d6996703b383407761fd0c259d4888df7ebfd4a9ec0ec30", hasta: "2027-12-31" },
+  { h: "69c216604c54a9c89881eb348bddbb43ff31483bf7c087c05c5688e0e4116728", hasta: "2027-12-31" },
+  { h: "5f44d410750d3d56359a4ac59c8b5c0f0092d3bbb80f3d33e82fd57a6c8010f6", hasta: "2027-12-31" },
+  { h: "c5f6d97b1cf7c99d08db2c2fa06f75fec84137f41fed6dc791a0a151499b0763", hasta: "2027-12-31" },
+  { h: "549dca8181269052bb8cfe77061202d81f9ce5b85fc545e2f0af2dbf580d5a7f", hasta: "2027-12-31" },
+  { h: "033ee4385d3b9fbf1271bec84a6324e6670c0fc1f6589a8f1131cda9705a7f74", hasta: "2027-12-31" },
+  { h: "c6f7f9356883f1cb3986cbd86e1b6ea46219e4e94fb6cb56d3e49f28571a1704", hasta: "2027-12-31" },
+  { h: "f36824eec399e1839a283478cfb7b81763fcbab1fcd2e2fbd2b3162ee8c27b4b", hasta: "2027-12-31" },
+  { h: "eaec4df596df7c8f6087de5d07740da75f9ec98d472b32edc6b6b822000f8199", hasta: "2027-12-31" },
+  { h: "caf04273ff193a8f98f1da5d3f555a9f4f0987330a38bbd4027a3275942bca76", hasta: "2027-12-31" },
+  { h: "574d233a864be1c5a38281c4138eaeafa4b6d74161e1c598d121f8d25b5c46b1", hasta: "2027-12-31" },
+  { h: "7024e8890f12075e020c60a0f0711c714e578974d74b562471a28544075a889d", hasta: "2027-12-31" },
+  { h: "85930edb181b1e3dfdfc15a345db1b095e90b9b122a9dbb32c8a22a5ad520bd3", hasta: "2027-12-31" },
+  { h: "9054914c3a287f0679ec37965a198f07056541121585264d7dbc2d77a082e796", hasta: "2027-12-31" },
+  { h: "f2e9d7fce62d91ba47279186e77307ab2b3969545348320de4334b75fec1e0a3", hasta: "2027-12-31" },
+  { h: "ef84a80dcba01eb9f5628660da841b62f9ec4cdad7bdcf44aab20ad403b86d95", hasta: "2027-12-31" },
+  { h: "6a053bab4ca2a878af13a4fd991d431688a470be46b21d49caf87a57c89459cc", hasta: "2027-12-31" },
+  { h: "4a6d67681bb6288d119556ee32c787858671af7507139a5d5300ebbea8b5689e", hasta: "2027-12-31" },
+  { h: "e81f38bf168b7a27657f0dc3ba06cf5441cf666e7e17ed8946d25be94bc79e02", hasta: "2027-12-31" },
+  { h: "3afea7fee575fae4cd737caac9474d356c6bd3715d088190a51d8f6f0fc810c2", hasta: "2027-12-31" },
+  { h: "9368c7036dc54da3b2654dc7de3cb00bddd15b8ff2e95383bed3b7ecaddde9dd", hasta: "2027-12-31" },
+  { h: "0de7567287bce96dea122110bd4e3ece71499246758c0d8aab911350136e4c1d", hasta: "2027-12-31" },
+  { h: "e0818ee375e122be2fea86e925cea9b45d0ac33f4c7346ee470f147c0e238447", hasta: "2027-12-31" },
+];
+
+async function huella(txt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const normalizarCodigo = (c) => c.toUpperCase().replace(/[^A-Z0-9]/g, "");
+function codigoVigente(h) {
+  const c = CODIGOS.find((x) => x.h === h);
+  return !!c && new Date(c.hasta + "T23:59:59") >= new Date();
+}
+
+const AccesoCtx = createContext({ premium: true, vencido: false, desbloquear: async () => true, salir: () => {} });
+const useAcceso = () => useContext(AccesoCtx);
+
+function ProveedorAcceso({ children }) {
+  const [h, setH] = useState(() => { try { return localStorage.getItem(LLAVE_ACCESO) || ""; } catch (e) { return ""; } });
+  const vigente = !!h && codigoVigente(h);
+  const premium = !PAYWALL_ACTIVO || vigente;
+  const vencido = PAYWALL_ACTIVO && !!h && !vigente;
+  const desbloquear = async (txt) => {
+    try {
+      const nh = await huella("graftia|" + normalizarCodigo(txt));
+      if (!codigoVigente(nh)) return false;
+      try { localStorage.setItem(LLAVE_ACCESO, nh); } catch (e) {}
+      setH(nh);
+      return true;
+    } catch (e) { return false; }
+  };
+  const salir = () => { try { localStorage.removeItem(LLAVE_ACCESO); } catch (e) {} setH(""); };
+  return <AccesoCtx.Provider value={{ premium, vencido, desbloquear, salir }}>{children}</AccesoCtx.Provider>;
+}
+
+function PanelAcceso({ titulo = "Esta ficha es parte del acceso completo", detalle, compacto = false }) {
+  const { desbloquear, vencido } = useAcceso();
+  const id = useId();
+  const [txt, setTxt] = useState("");
+  const [err, setErr] = useState("");
+  const [ocupado, setOcupado] = useState(false);
+  const enviar = async (e) => {
+    e.preventDefault();
+    if (!txt.trim()) { setErr("Escribí tu código de acceso."); return; }
+    setErr(""); setOcupado(true);
+    const ok = await desbloquear(txt);
+    setOcupado(false);
+    if (!ok) setErr("Ese código no es válido o ya venció. Revisalo y probá de nuevo.");
+  };
+  return (
+    <div className={"gi-lock" + (compacto ? " gi-lock-slim" : "")} role="region" aria-label="Acceso completo">
+      <div className="gi-lock-head">
+        <span className="gi-lock-ico"><Lock size={compacto ? 16 : 20} aria-hidden="true" /></span>
+        <div>
+          <h3 className="gi-lock-title">{titulo}</h3>
+          {!compacto && <p className="gi-lock-text">{detalle || "Pasos de armado, fotos, variantes de fijación, comparativas y capítulos. La calculadora, el comparador, los papers y las técnicas de hueso-tendón-hueso e isquiotibiales están abiertos."}</p>}
+        </div>
+      </div>
+      <form className="gi-lock-form" onSubmit={enviar}>
+        <label htmlFor={id} className="gi-lock-label">Código de acceso</label>
+        <input id={id} className="gi-lock-input" value={txt} onChange={(e) => setTxt(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck="false" placeholder="GRAF-XXXX-XXXX" />
+        <button className="gi-btn gi-btn-primary" type="submit" disabled={ocupado}>{ocupado ? "Verificando…" : "Desbloquear"}</button>
+      </form>
+      {err && <p role="alert" className="gi-lock-err">{err}</p>}
+      {!err && vencido && <p className="gi-lock-err">Tu código anterior venció. Ingresá uno nuevo.</p>}
+      {PAGO_URL
+        ? <a className="gi-btn gi-btn-ghost" style={{ marginTop: 10 }} href={PAGO_URL} target="_blank" rel="noopener noreferrer">Conseguir acceso <ExternalLink size={15} aria-hidden="true" /></a>
+        : <p className="gi-lock-note">¿Todavía no tenés código? Pedilo por mensaje directo.</p>}
+    </div>
+  );
+}
 
 const LIGAMENTOS = [
   { id: "todos", label: "Todos" },
@@ -2435,6 +2562,8 @@ function Tecnicas({ ligInicial = "todos" }) {
   const [open, setOpen] = useState(ligInicial === "lcp" ? "lcp-sb" : "hth");
   const [vista, setVista] = useState({});
   const [ligamento, setLigamento] = useState(ligInicial);
+  const { premium } = useAcceso();
+  const bloqueada = (g) => !premium && !GRATIS.includes(g.id);
   const filtered = useMemo(() => {
     const l = ligamento === "todos" ? GRAFTS : GRAFTS.filter((g) => g.ligamentos.includes(ligamento));
     return ligamento === "lcp" ? [...l].sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0)) : l;
@@ -2445,7 +2574,7 @@ function Tecnicas({ ligInicial = "todos" }) {
       <h1 className="gi-h2" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)" }}>Técnicas de armado de injerto</h1>
       <p className="gi-sub">Pasos de preparación en mesa y diámetro objetivo, por tipo de injerto y ligamento. Tocá una técnica para ver el detalle.</p>
       <LigamentoFilter selected={ligamento} setSelected={setLigamento} />
-      {ligamento === "lcp" && <ComparativaLCP />}
+      {ligamento === "lcp" && (premium ? <ComparativaLCP /> : <PanelAcceso compacto titulo="La comparativa monobanda y doble banda es parte del acceso completo" />)}
       <div className="gi-grid">
         {filtered.map((g) => {
           const isOpen = open === g.id;
@@ -2458,6 +2587,7 @@ function Tecnicas({ ligInicial = "todos" }) {
                   <p className="gi-card-text">{g.resumen}</p>
                   <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     <span className="gi-chip">Ø {g.diametro}</span>
+                    {bloqueada(g) && <span className="gi-chip gi-chip-lock"><Lock size={12} aria-hidden="true" /> Acceso completo</span>}
                     {FOTOS[g.id] && <span className="gi-photo-badge"><Camera size={14} /> {FOTOS[g.id].length} {FOTOS[g.id].length === 1 ? "foto" : "fotos"}</span>}
                     <span style={{ marginLeft: "auto", color: C.green, fontWeight: 600, fontSize: "0.88rem", display: "inline-flex", alignItems: "center", gap: 4 }}>
                       Ver pasos <Plus size={15} />
@@ -2467,20 +2597,21 @@ function Tecnicas({ ligInicial = "todos" }) {
               </button>
             );
           }
+          const lock = bloqueada(g);
           return (
             <div key={g.id} id={"tec-" + g.id} className="gi-card gi-open">
               <div className="gi-open-in">
                 <div className="gi-open-left">
-                  {FOTOS[g.id] && (
+                  {!lock && FOTOS[g.id] && (
                     <div className="gi-tabs" role="group" aria-label="Tipo de imagen">
                       <button className="gi-tab" aria-pressed={(vista[g.id] || "fotos") === "fotos"} onClick={() => setVista({ ...vista, [g.id]: "fotos" })}>Fotos ({FOTOS[g.id].length})</button>
                       <button className="gi-tab" aria-pressed={(vista[g.id] || "fotos") === "esquema"} onClick={() => setVista({ ...vista, [g.id]: "esquema" })}>Esquema</button>
                     </div>
                   )}
-                  {FOTOS[g.id] && (vista[g.id] || "fotos") === "fotos" ? <Fotos id={g.id} /> : <GraftPlate id={g.id} />}
-                  <div className="gi-tip"><b>Tip: </b>{g.tip}</div>
-                  {g.video && (<p className="gi-video"><a href={g.video.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden="true" /> {g.video.label}</a><span>{g.video.nota}</span></p>)}
-                  {g.ligamentos.includes("lca") && (
+                  {!lock && FOTOS[g.id] && (vista[g.id] || "fotos") === "fotos" ? <Fotos id={g.id} /> : <GraftPlate id={g.id} />}
+                  {!lock && <div className="gi-tip"><b>Tip: </b>{g.tip}</div>}
+                  {!lock && g.video && (<p className="gi-video"><a href={g.video.url} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden="true" /> {g.video.label}</a><span>{g.video.nota}</span></p>)}
+                  {!lock && g.ligamentos.includes("lca") && (
                     <details className="gi-more">
                       <summary>Dónde va el injerto: huella femoral del LCA</summary>
                       <PlateFootprint />
@@ -2491,10 +2622,12 @@ function Tecnicas({ ligInicial = "todos" }) {
                   <h3 className="gi-card-title" style={{ fontSize: "1.3rem" }}>{g.nombre}</h3>
                   <p className="gi-card-text">{g.resumen}</p>
                   <div style={{ marginTop: 10 }}><span className="gi-chip">Ø {g.diametro}</span></div>
+                  {lock ? <PanelAcceso /> : (<>
                   <ol className="gi-steps">
                     {g.pasos.map((p, i) => <li key={i}><span>{p}</span></li>)}
                   </ol>
                   {g.variantes && <Variantes g={g} />}
+                  </>)}
                   <button className="gi-btn gi-btn-ghost" style={{ marginTop: 16, padding: "8px 14px" }} onClick={() => setOpen(null)}>
                     <Minus size={16} /> Cerrar
                   </button>
@@ -2504,7 +2637,8 @@ function Tecnicas({ ligInicial = "todos" }) {
           );
         })}
       </div>
-      {ligamento === "lcp" && <CapituloPLT onVerTecnica={() => { setOpen("lcp-no-anat"); setTimeout(() => { const el = document.getElementById("tec-lcp-no-anat"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }} />}
+      {ligamento === "lcp" && !premium && <PanelAcceso titulo="El capítulo de tenodesis posterolateral es parte del acceso completo" detalle="Qué es la PLT, por qué se propone y qué mostró el estudio biomecánico en cadáver (2026), con gráficos y tabla." />}
+      {ligamento === "lcp" && premium && <CapituloPLT onVerTecnica={() => { setOpen("lcp-no-anat"); setTimeout(() => { const el = document.getElementById("tec-lcp-no-anat"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }} />}
     </div>
   );
 }
@@ -2622,6 +2756,12 @@ function Papers() {
   );
 }
 
+function PieAcceso() {
+  const { premium, salir } = useAcceso();
+  if (!PAYWALL_ACTIVO || !premium) return null;
+  return <p className="gi-footer-acc">Acceso completo activo en este dispositivo. <button onClick={salir}>Cerrar acceso</button></p>;
+}
+
 export default function App() {
   const [view, setView] = useState("inicio");
   const [lig, setLig] = useState("todos");
@@ -2640,6 +2780,7 @@ export default function App() {
   };
 
   return (
+    <ProveedorAcceso>
     <div className="gi-app">
       <style>{CSS}</style>
       <div className="gi-util"><div className="gi-util-in"><span>Referencia técnica en español para instrumentación quirúrgica</span><span>Cada paper se revisa antes de publicarse</span></div></div>
@@ -2650,6 +2791,7 @@ export default function App() {
           <div>
             <div className="gi-footer-logo"><img src="/01%20jose%20cubilla%20IQ%20-%20elegido_Mesa%20de%20trabajo%202.png" alt="José Cubilla, instrumentador quirúrgico" width="129" height="34" /></div>
             <p>Graftia Ortho es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
+            <PieAcceso />
           </div>
           <nav aria-label="Secciones del sitio">
             <h4>Secciones</h4>
@@ -2662,5 +2804,6 @@ export default function App() {
         </div>
       </footer>
     </div>
+    </ProveedorAcceso>
   );
 }
