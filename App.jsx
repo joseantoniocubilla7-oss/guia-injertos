@@ -199,6 +199,17 @@ const CSS = `
 .gi-slide { animation: gi-slide 8s infinite both; }
 .gi-slide-b { animation-delay: .5s; }
 @media (prefers-reduced-motion: reduce) { .gi-slide { animation: none; } }
+/* LCP: variantes de fijación y comparación */
+.gi-var { margin-top: 22px; padding-top: 18px; border-top: 1px solid ${C.line}; }
+.gi-var-title { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 10px; }
+.gi-var .gi-plate { border-radius: 12px; margin-top: 12px; }
+.gi-var .gi-card-text { margin-top: 12px; }
+.gi-var .gi-impl-cols { grid-template-columns: 1fr; }
+.gi-cmp { margin-top: 22px; }
+.gi-cmp-row { display: grid; grid-template-columns: 1.1fr 1.4fr 1.4fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid ${C.line}; font-size: 0.93rem; align-items: start; }
+.gi-cmp-row b { font-weight: 600; color: ${C.ink}; }
+.gi-cmp-head { font-family: 'Manrope', sans-serif; font-weight: 800; color: ${C.green}; border-bottom: 2px solid ${C.green}; }
+@media (max-width: 700px) { .gi-cmp-row { grid-template-columns: 1fr 1fr; } .gi-cmp-row > b { grid-column: 1 / -1; } .gi-cmp-head > :first-child { display: none; } }
 `;
 
 const LIGAMENTOS = [
@@ -312,6 +323,111 @@ const GRAFTS = [
     tip: "El posicionamiento del túnel femoral es el punto más sensible a errores — la referencia anatómica del epicóndilo lateral y el surco poplíteo debe confirmarse antes de perforar. Criterio del equipo quirúrgico: en cirugías multiligamentarias se prefiere la Larson modificada con isquiotibiales y se reserva el aloinjerto, cuando se tiene acceso, para LCA y LCP. Es un criterio según experiencia, que se revisa a medida que cambia la evidencia.",
   },
   {
+    id: "lcp-sb",
+    ligamentos: ["lcp"],
+    destacado: true,
+    haz: 1,
+    nombre: "LCP monobanda (banda simple)",
+    diametro: "8–9 mm · largo según la fijación",
+    resumen: "Reconstruye solo la banda anterolateral (la más grande) con un injerto, un túnel femoral y uno tibial. Es la reconstrucción de LCP que más se realiza. Se puede fijar con botón en el fémur y tornillo en la tibia, o con doble botón all-inside: la fijación define el largo de injerto que necesitás y el tipo de túnel.",
+    pasos: [
+      "Elegir el injerto según la fijación: tendón puro (isquiotibiales, recto anterior, cuádriceps sin taco óseo, aloinjerto de tibial anterior o de Aquiles) o con taco óseo. El largo total se calcula para cada fijación (ver las variantes, más abajo).",
+      "Armar el injerto y calibrarlo: 8 mm como mínimo y mejor 9 mm. Marcar con lápiz dermográfico la profundidad de entrada en el fémur y en la tibia.",
+      "Medir el largo: el LCP mide unos 32–38 mm dentro de la articulación y sus túneles son más largos que los de LCA. Largo total = tramo intraarticular + injerto dentro del túnel femoral + injerto dentro del túnel tibial + margen para tensar.",
+      "Túnel tibial: guía de LCP desde la cara anteromedial de la tibia hasta la huella tibial del ligamento, con control artroscópico por el portal posteromedial y fluoroscopía de perfil a 90° de flexión. En la técnica anatómica de doble banda se describe a 7 mm por delante del reborde posterior \"copa de champagne\".",
+      "Túnel femoral de afuera hacia adentro, en la pared lateral del cóndilo femoral medial, centrado en la huella de la banda anterolateral y cerca del borde del cartílago (una técnica all-inside lo ubica a 8 mm de ese borde).",
+      "Pasar el injerto en retrógrado por la tibia y llevarlo al fémur con el hilo guía por el portal anteromedial. Fijar primero el fémur.",
+      "Fijar la tibia con la rodilla a 90° de flexión, cajón anterior aplicado y rotación neutra del pie, después de ciclar el injerto.",
+      "Controlar con la prueba de cajón posterior y con fluoroscopía de frente y de perfil.",
+    ],
+    variantes: [
+      {
+        fix: "boton-tornillo",
+        nombre: "Botón + tornillo",
+        intro: "Botón cortical autoajustable en el fémur y tornillo de interferencia en la tibia. Túnel completo en los dos huesos y tendón puro plegado sobre el lazo del botón.",
+        pasos: [
+          "Preparar el extremo femoral plegando el injerto sobre el lazo ajustable del botón. El extremo tibial lleva suturas de tracción tipo whipstitch (Krackow o similar). Marcar la profundidad de entrada femoral.",
+          "Medir el túnel femoral con el medidor de profundidad y regular el lazo para que el injerto entre hasta su marca y el botón pueda voltearse sobre la cortical.",
+          "Pasar el injerto en retrógrado por la tibia hasta el fémur, sacar el botón por el túnel y voltearlo sobre la cortical medial. Tirar de las suturas del lazo hasta que el injerto llegue a su marca y confirmar el volteo con tracción y fluoroscopía.",
+          "En la tibia: rodilla a 90°, cajón anterior y rotación neutra. Ciclar el injerto, tensarlo con las suturas y colocar el tornillo de interferencia, del mismo diámetro que el túnel, por la entrada anterior del túnel.",
+          "Cortar los cabos de sutura y cerrar por planos.",
+        ],
+        pro: "El botón fija en hueso cortical sin ocupar el túnel y se puede ajustar después de colocado. El tornillo rellena el túnel tibial, que es largo, y se coloca con la tensión elegida.",
+        con: "Túneles completos en fémur y tibia: más hueso perforado. Efecto bungee por elongación del lazo. Un tornillo mal elegido puede lesionar un tendón puro: usar guía y diámetro adecuado.",
+        mesa: "Injerto armado y calibrado, botón de lazo ajustable, tornillo de interferencia (diámetro del túnel), guía de LCP con clavija, medidor de túnel y de profundidad, pasahilos, suturas de tracción y tensor de injerto.",
+      },
+      {
+        fix: "doble-boton",
+        nombre: "Doble botón (all-inside)",
+        intro: "Zócalos ciegos hechos con broca retrógrada, en vez de túneles completos. Cada extremo del injerto se fija con un botón de lazo ajustable. Permite tendones más cortos, triplicados o cuadruplicados.",
+        pasos: [
+          "Armar el injerto sobre un dispositivo de lazo ajustable con botón en cada extremo (principio GraftLink). Ejemplo descrito: aloinjerto de tibial anterior doblado de 8,5 mm y 290 mm, triplicado, que queda en 10 mm × 90 mm y se pretensa a 15 lb durante 20 minutos.",
+          "Marcar en el injerto la profundidad dentro de cada zócalo (en el ejemplo, 20 mm en el fémur y 40 mm en la tibia). Otra descripción calcula el largo mínimo como tramo intraarticular + 15 mm (fémur) + 20 mm (tibia).",
+          "Zócalo tibial retrógrado con broca de 10,5 mm y 45 mm de largo, dejando 7 mm de puente óseo. La guía de LCP apoyada en la huella tibial, con control fluoroscópico, protege las estructuras poplíteas.",
+          "Zócalo femoral de afuera hacia adentro desde el cóndilo medial: 22 mm de largo y a 8 mm del borde cartilaginoso. Biselar el borde posterior del zócalo.",
+          "Pasar los hilos guía por el portal anteromedial. Llevar primero el extremo tibial y voltear su botón sobre la cortical anterior de la tibia. Después llevar el extremo femoral hasta el fondo del zócalo y voltear su botón.",
+          "Tensar primero el lado femoral. Luego flexionar a 90°, aplicar cajón anterior y tensar el lado tibial. Controlar con fluoroscopía de frente y de perfil.",
+        ],
+        pro: "Dos incisiones de 1 cm, menos hueso perforado, injertos más cortos y tensado desde ambos lados. La guía protege los vasos poplíteos.",
+        con: "Hay que calcular los largos con precisión: un injerto demasiado largo toca fondo en el zócalo. Requiere broca retrógrada y lazos ajustables (más implantes) y tiene curva de aprendizaje.",
+        mesa: "Broca retrógrada con vainas de clavija, guía de LCP, pasahilos e hilos guía, dispositivo de lazo ajustable con botón en cada extremo, tabla de armado con postes, tensor de injerto, cánula posteromedial (8,25 × 7 cm en la descripción) y fluoroscopio.",
+      },
+    ],
+    tip: "En rodillas de cadáver, la monobanda mejora pero no normaliza la traslación tibial posterior (3,2 mm a 30° y 4,2 mm a 90°, contra 2,1 y 3,5 mm de la rodilla intacta). Es un modelo con injertos porcinos y rodillas embalsamadas (Orthop J Sports Med 2026). En la clínica, varias revisiones no encontraron superioridad funcional de la doble banda a medio y largo plazo. Criterio del equipo quirúrgico: cuando se elige botón cortical autoajustable, se combina con tornillo de interferencia en LCP; el recto anterior, por su largo y su buen diámetro cosechado con stripper de 9 mm, se adapta bien a esa combinación. Es un criterio según experiencia que se revisa a medida que cambia la evidencia.",
+  },
+  {
+    id: "lcp-db",
+    ligamentos: ["lcp"],
+    destacado: true,
+    haz: 2,
+    nombre: "LCP doble banda (AL + PM)",
+    diametro: "AL ≥ 9 mm · PM ≥ 7 mm",
+    resumen: "Reconstruye las dos bandas con dos injertos: la anterolateral (AL), más grande, que tensa en flexión, y la posteromedial (PM), más chica, que tensa en extensión. Reproduce mejor la fisiología y, en cadáver, restituye la traslación posterior. En la clínica la evidencia es discutida. Requiere dos túneles femorales, más injerto y más tiempo.",
+    pasos: [
+      "Elegir dos injertos independientes: uno más grueso para la AL (por ejemplo aloinjerto de Aquiles o isquiotibiales cuádruple) y uno más fino para la PM (semitendinoso o aloinjerto de tibial anterior). También se describe recto anterior para una banda y semitendinoso para la otra.",
+      "Calibrar cada injerto por separado: AL de 9 mm o más y PM de 7 mm o más. Después medirlos juntos en el calibrador, porque pasan por el mismo túnel tibial.",
+      "Identificar cada injerto con suturas de colores distintos, o marcar solo los de la AL, para no confundirlos en el campo.",
+      "Túnel tibial único (12 mm en la técnica anatómica descrita), en la huella tibial y a 7 mm por delante del reborde \"copa de champagne\".",
+      "Dos túneles femorales en la pared lateral del cóndilo medial: la AL (11 mm en la técnica descrita) junto al cartílago y la PM (7 mm) más abajo y más atrás, dejando un puente óseo de unos 2 mm.",
+      "Pasar los dos injertos por la tibia y fijar cada banda en su túnel femoral. Fijar la tibia con cajón anterior aplicado: primero la AL a 90° de flexión y después la PM a 0° (extensión).",
+      "Revisar la estabilidad y el rango de movimiento. Un ángulo de fijación equivocado sobreconstriñe el injerto y puede dejar laxitud más adelante.",
+    ],
+    variantes: [
+      {
+        fix: "boton-tornillo",
+        nombre: "Botón + tornillo",
+        intro: "Un botón de lazo ajustable por banda en cada túnel femoral y tornillos de interferencia en el túnel tibial común.",
+        pasos: [
+          "Armar cada banda sobre su botón de lazo ajustable, con el tendón puro plegado. Los extremos tibiales llevan suturas de tracción, de color distinto para la AL y la PM.",
+          "Pasar la AL y la PM por el túnel tibial común hacia sus túneles femorales. Voltear cada botón sobre la cortical medial y ajustar el lazo hasta la marca de profundidad.",
+          "Tibia: fijar primero la AL con la rodilla a 90° y cajón anterior, con un tornillo de interferencia. Después fijar la PM con la rodilla a 0°.",
+          "Planificar antes de perforar el diámetro del túnel tibial y de los tornillos: tienen que caber los dos injertos y los dos tornillos.",
+        ],
+        pro: "Cada banda se tensa de forma independiente en su ángulo. Los botones fijan en cortical sin ocupar los túneles femorales, que quedan cerca entre sí.",
+        con: "Más implantes y más pasos. Dos tornillos en un mismo túnel tibial exigen planificar bien los diámetros. Efecto bungee del lazo en cada banda.",
+        mesa: "Dos injertos calibrados, dos botones de lazo ajustable, tornillos de interferencia (dos diámetros), guía de LCP, pasahilos, suturas de colores, medidor de túnel y de profundidad.",
+      },
+      {
+        fix: "doble-boton",
+        nombre: "Doble botón (all-inside)",
+        intro: "Dos injertos independientes (por ejemplo semitendinoso y gracilis del mismo lado, o semitendinoso de ambos lados), cada uno triplicado o cuadruplicado. Se fijan en dos zócalos femorales y se tensan por separado en un único zócalo tibial.",
+        pasos: [
+          "Armar cada injerto con el principio GraftLink y un dispositivo de lazo ajustable. Marcar los lazos de la AL y dejar sin marca los de la PM.",
+          "Calcular los largos: mínimo de cada injerto = tramo intraarticular estimado + 15 mm (zócalo femoral) + 20 mm (zócalo tibial). Medir cada diámetro femoral por separado y los dos injertos juntos para el zócalo tibial. Perforar los zócalos 1 mm más chicos que el diámetro medido.",
+          "Zócalo tibial con broca retrógrada y visión directa de la huella por el portal posteromedial, dejando al menos 10 mm de puente óseo. Pasar dos hilos guía, uno por el portal anteromedial y otro por el posteromedial.",
+          "Dos zócalos femorales de 15 mm, uno por banda, cada uno con su hilo guía.",
+          "Llevar la AL al zócalo tibial y fijarla en el fémur hasta que toque fondo. Repetir con la PM, que en la tibia pasa por dentro (medial) y por detrás de la AL.",
+          "Pasar los dos lazos tibiales por un único botón precontorneado y asentarlo sin ajustar. Tensar cada banda en su ángulo, con cajón anterior: la AL a 90–105° de flexión y la PM a 0°. Confirmar con el gancho palpador.",
+          "Para avanzar el injerto, tirar del lazo ajustable y no de los cabos de acortamiento.",
+        ],
+        pro: "Sin túneles completos, con injertos autólogos más cortos y tensado independiente de cada banda. Sus autores lo proponen como una vía con menor riesgo vascular.",
+        con: "Es la variante más exigente: cálculo de largos, varios hilos guía rotulados y tres puntos de fijación. Un error de largo o una confusión de lazos no se corrige fácil. Mayor costo en implantes.",
+        mesa: "Por cada injerto, un lazo ajustable con botón femoral y otro lazo ajustable para la tibia; botón tibial precontorneado para los dos lazos, broca retrógrada, guía de LCP, hilos guía rotulados, calibrador con bloque de medida y gancho palpador.",
+      },
+    ],
+    tip: "Los ángulos de fijación varían entre descripciones: AL a 90° (hasta 105° en all-inside) y PM a 0°, o PM a 30° en otras técnicas. Un estudio en cadáver recomienda fijar la AL a 90° porque fijarla en extensión o a 30° sobreconstriñe el injerto. Seguí el protocolo del cirujano. En cadáver, la doble banda llevó la traslación posterior a valores sin diferencia con la rodilla intacta (2,6 mm a 30° y 3,7 mm a 90°; Orthop J Sports Med 2026). Con lesión asociada de la esquina posterolateral, ni la monobanda ni la doble banda normalizaron por sí solas la rotación externa.",
+  },
+  {
     id: "recto-ant-lcp",
     ligamentos: ["lcp"],
     nombre: "Recto anterior (Rectus Femoris) para LCP",
@@ -417,7 +533,14 @@ const IMPLANTES = [
     fijacion: "Cortical + aperture combinada",
     ventajas: "Combina fijación primaria firme con relleno del túnel",
     consideraciones: "Mayor tiempo quirúrgico, más pasos técnicos",
-    uso: "Revisiones o túneles de diámetro irregular",
+    uso: "LCP monobanda y doble banda (botón femoral + tornillo tibial), revisiones o túneles de diámetro irregular",
+  },
+  {
+    nombre: "Doble botón de lazo ajustable (all-inside)",
+    fijacion: "Cortical en ambos extremos (zócalos ciegos)",
+    ventajas: "Injertos más cortos, menos hueso perforado y tensado desde el fémur y la tibia",
+    consideraciones: "Exige calcular el largo con precisión; más implantes y curva de aprendizaje",
+    uso: "LCP monobanda y doble banda all-inside; también LCA all-inside",
   },
   {
     nombre: "Ancla de sutura con cinta (InternalBrace)",
@@ -1212,6 +1335,190 @@ function PlateFootprint({ compact = false }) {
   );
 }
 
+function PlateLCPFix({ haz = 1, fix = "boton-tornillo" }) {
+  const f = "'Manrope','Inter',sans-serif";
+  const AL = { out: "#8A6D2F", inn: C.tendon };
+  const PM = { out: "#B3562F", inn: "#F6D9C6" };
+  const T0 = [124, 160], T1 = [178, 129];
+  const bands = haz === 2
+    ? [{ k: "AL", c: AL, F0: [106, 56], F1: [142, 84] }, { k: "PM", c: PM, F0: [110, 78], F1: [152, 99] }]
+    : [{ k: "AL", c: AL, F0: [106, 62], F1: [141, 90] }];
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [dx / l, dy / l]; };
+  const ang = (a, b) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+  const P = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  const allIn = fix === "doble-boton";
+  const tw = haz === 2 ? 11 : 9;
+  const gw = haz === 2 ? 5.6 : 7;
+
+  const Button = ({ at, a, w = 17 }) => (
+    <g transform={`translate(${at[0]} ${at[1]}) rotate(${a + 90})`}>
+      <rect x={-w / 2} y="-2.8" width={w} height="5.6" rx="2.8" fill={C.steel} stroke={C.steelDark} strokeWidth="1.2" />
+      <circle cx={-w / 4} cy="0" r="1" fill={C.drape} />
+      <circle cx={w / 4} cy="0" r="1" fill={C.drape} />
+    </g>
+  );
+  const tUnit = unit(T0, T1);
+  const tAng = ang(T0, T1);
+  const T2 = lerp(T1, T0, 0.74);
+
+  return (
+    <PlateBase label={`Esquema sagital de rodilla: LCP ${haz === 2 ? "doble banda" : "monobanda"} con ${allIn ? "fijación all-inside con doble botón" : "botón en el fémur y tornillo en la tibia"}`}>
+      {/* fémur y tibia */}
+      <path d="M118 6 L170 6 L176 40 C198 52 200 94 172 106 C150 114 118 110 108 90 C98 68 108 50 122 42 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M104 124 L192 124 L184 152 L178 194 L128 194 L122 152 Z" fill={C.bone} stroke={C.boneShade} strokeWidth="1.6" strokeLinejoin="round" />
+      <line x1="106" y1="115" x2="190" y2="115" stroke={C.drape} strokeWidth="5" />
+
+      {/* túneles / zócalos */}
+      {bands.map((b) => {
+        const S = allIn ? lerp(b.F1, b.F0, 0.6) : b.F0;
+        return (
+          <g key={b.k}>
+            <line x1={b.F1[0]} y1={b.F1[1]} x2={S[0]} y2={S[1]} stroke={C.boneShade} strokeWidth={(haz === 2 ? 8 : 10) + 1.6} strokeLinecap="round" />
+            {allIn && <line x1={S[0]} y1={S[1]} x2={b.F0[0]} y2={b.F0[1]} stroke={C.boneShade} strokeWidth="3.4" />}
+            <line x1={b.F1[0]} y1={b.F1[1]} x2={S[0]} y2={S[1]} stroke="#FBF8F0" strokeWidth={haz === 2 ? 8 : 10} strokeLinecap="round" />
+            {allIn && <line x1={S[0]} y1={S[1]} x2={b.F0[0]} y2={b.F0[1]} stroke="#FBF8F0" strokeWidth="1.8" />}
+          </g>
+        );
+      })}
+      <line x1={T1[0]} y1={T1[1]} x2={allIn ? T2[0] : T0[0]} y2={allIn ? T2[1] : T0[1]} stroke={C.boneShade} strokeWidth={tw + 3} strokeLinecap="round" />
+      {allIn && <line x1={T2[0]} y1={T2[1]} x2={T0[0]} y2={T0[1]} stroke={C.boneShade} strokeWidth="3.4" />}
+      <line x1={T1[0]} y1={T1[1]} x2={allIn ? T2[0] : T0[0]} y2={allIn ? T2[1] : T0[1]} stroke="#FBF8F0" strokeWidth={tw + 1.4} strokeLinecap="round" />
+      {allIn && <line x1={T2[0]} y1={T2[1]} x2={T0[0]} y2={T0[1]} stroke="#FBF8F0" strokeWidth="1.8" />}
+
+      {/* injertos: tramo intraarticular y dentro del hueso */}
+      {bands.map((b, i) => {
+        const S = allIn ? lerp(b.F1, b.F0, 0.6) : lerp(b.F1, b.F0, 0.8);
+        const off = haz === 2 ? (i === 0 ? -2.4 : 2.4) : 0;
+        const tStart = [T1[0] + off * 0.4, T1[1] + off];
+        const tEnd = allIn ? lerp(T1, T0, 0.72) : T0;
+        const tEndO = [tEnd[0] + off * 0.4, tEnd[1] + off];
+        const path = `M${P(tStart)} C${(tStart[0] + 2).toFixed(1)} ${(tStart[1] - 16 - i * 4).toFixed(1)} ${(b.F1[0] + 20).toFixed(1)} ${(b.F1[1] + 16).toFixed(1)} ${P(b.F1)}`;
+        return (
+          <g key={b.k} fill="none" strokeLinecap="round">
+            <path d={path} stroke={b.c.out} strokeWidth={gw} />
+            <path d={path} stroke={b.c.inn} strokeWidth={gw - 2.6} />
+            <line x1={b.F1[0]} y1={b.F1[1]} x2={S[0]} y2={S[1]} stroke={b.c.out} strokeWidth={gw} />
+            <line x1={b.F1[0]} y1={b.F1[1]} x2={S[0]} y2={S[1]} stroke={b.c.inn} strokeWidth={gw - 2.6} />
+            <line x1={tStart[0]} y1={tStart[1]} x2={tEndO[0]} y2={tEndO[1]} stroke={b.c.out} strokeWidth={gw} />
+            <line x1={tStart[0]} y1={tStart[1]} x2={tEndO[0]} y2={tEndO[1]} stroke={b.c.inn} strokeWidth={gw - 2.6} />
+          </g>
+        );
+      })}
+
+      {/* lado femoral: lazo y botón */}
+      {bands.map((b, i) => {
+        const S = allIn ? lerp(b.F1, b.F0, 0.6) : lerp(b.F1, b.F0, 0.8);
+        const u = unit(b.F1, b.F0);
+        const btn = [b.F0[0] + u[0] * 3.5, b.F0[1] + u[1] * 3.5];
+        return (
+          <g key={b.k}>
+            <line x1={S[0]} y1={S[1]} x2={btn[0]} y2={btn[1]} stroke={C.suture} strokeWidth="1.8" strokeLinecap="round" />
+            <Button at={btn} a={ang(b.F1, b.F0)} />
+          </g>
+        );
+      })}
+
+      {/* lado tibial */}
+      {!allIn && (() => {
+        const n = [-tUnit[1], tUnit[0]];
+        const offs = haz === 2 ? [-3.2, 3.2] : [0];
+        return offs.map((o, i) => {
+          const c = lerp(T0, T1, 0.2);
+          const cx = c[0] + n[0] * o, cy = c[1] + n[1] * o;
+          const w = haz === 2 ? 5 : 8;
+          return (
+            <g key={i} transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${tAng})`}>
+              <rect x="-13" y={-w / 2} width="26" height={w} rx="2" fill={C.steel} stroke={C.steelDark} strokeWidth="1.2" />
+              {[-9, -4.5, 0, 4.5, 9].map((x) => <line key={x} x1={x} y1={-w / 2} x2={x + 2} y2={w / 2} stroke={C.steelDark} strokeWidth="1" />)}
+            </g>
+          );
+        });
+      })()}
+      {allIn && (() => {
+        const u = unit(T1, T0);
+        const btn = [T0[0] + u[0] * 3.5, T0[1] + u[1] * 3.5];
+        const ends = haz === 2 ? [-2.4, 2.4] : [0];
+        const T2b = lerp(T1, T0, 0.72);
+        return (
+          <g>
+            {ends.map((o, i) => (
+              <line key={i} x1={T2b[0] + o * 0.4} y1={T2b[1] + o} x2={btn[0]} y2={btn[1] + o * 0.5} stroke={C.suture} strokeWidth="1.8" strokeLinecap="round" />
+            ))}
+            <Button at={btn} a={ang(T1, T0)} w={haz === 2 ? 24 : 17} />
+          </g>
+        );
+      })()}
+
+      {/* rótulos */}
+      <g fontFamily={f} fontSize="11" fontWeight="700">
+        <text x="8" y="22" fill={C.inkSoft}>{haz === 2 ? "botones" : "botón"}</text>
+        <text x="8" y="35" fill={C.inkSoft}>{haz === 2 ? "femorales" : "femoral"}</text>
+        <line x1="68" y1="32" x2="101" y2="52" stroke={C.inkSoft} strokeWidth="0.9" />
+        {!allIn && <text x="100" y="190" textAnchor="end" fill={C.inkSoft}>{haz === 2 ? "tornillos tibiales" : "tornillo tibial"}</text>}
+        {!allIn && <line x1="103" y1="186" x2="130" y2="154" stroke={C.inkSoft} strokeWidth="0.9" />}
+        {allIn && <text x="100" y="190" textAnchor="end" fill={C.inkSoft}>botón tibial</text>}
+        {allIn && <line x1="103" y1="186" x2="120" y2="164" stroke={C.inkSoft} strokeWidth="0.9" />}
+        <text x="204" y="74" fill={AL.out}>{haz === 2 ? "banda AL" : "injerto de LCP"}</text>
+        {haz === 2 && <text x="204" y="98" fill={PM.out}>banda PM</text>}
+        {allIn && <text x="206" y="154" fill={C.inkSoft} fontSize="10" fontWeight="600">zócalos ciegos</text>}
+      </g>
+      <text x="232" y="190" fontSize="10" fill={C.inkSoft} fontFamily="'Schibsted Grotesk',sans-serif">vista sagital</text>
+    </PlateBase>
+  );
+}
+
+function PlateLCPSB() { return <PlateLCPFix haz={1} fix="boton-tornillo" />; }
+function PlateLCPDB() { return <PlateLCPFix haz={2} fix="doble-boton" />; }
+
+function Variantes({ g }) {
+  const [k, setK] = useState(0);
+  const v = g.variantes[k];
+  return (
+    <div className="gi-var">
+      <h4 className="gi-var-title">Variantes de fijación</h4>
+      <div className="gi-tabs" role="group" aria-label="Sistema de fijación">
+        {g.variantes.map((x, i) => (
+          <button key={x.fix} className="gi-tab" aria-pressed={k === i} onClick={() => setK(i)}>{x.nombre}</button>
+        ))}
+      </div>
+      <PlateLCPFix haz={g.haz} fix={v.fix} />
+      <p className="gi-card-text" style={{ color: C.ink }}>{v.intro}</p>
+      <ol className="gi-steps">
+        {v.pasos.map((p, i) => <li key={i}><span>{p}</span></li>)}
+      </ol>
+      <div className="gi-impl-cols">
+        <div className="gi-pro"><span className="gi-mini">Ventajas</span>{v.pro}</div>
+        <div className="gi-con"><span className="gi-mini">Consideraciones</span>{v.con}</div>
+      </div>
+      <div className="gi-tip"><b>Para la mesa: </b>{v.mesa}</div>
+    </div>
+  );
+}
+
+const CMP_LCP = [
+  ["Bandas reconstruidas", "Solo la anterolateral (AL)", "AL y posteromedial (PM)"],
+  ["Injertos", "Uno, de 8–9 mm", "Dos: AL ≥ 9 mm y PM ≥ 7 mm"],
+  ["Túneles", "1 femoral y 1 tibial", "2 femorales y 1 tibial (en all-inside, 2 zócalos femorales y 1 tibial)"],
+  ["Tensado", "A 90° de flexión, con cajón anterior", "AL a 90° y PM a 0° (30° en otras técnicas)"],
+  ["En cadáver: traslación posterior", "Mejora, pero queda por encima de la rodilla intacta", "Sin diferencia con la rodilla intacta"],
+  ["Resultados clínicos", "Es la más usada. Varias revisiones no hallan diferencia funcional a medio y largo plazo", "Algunas series muestran mejor IKDC. La evidencia es discutida"],
+  ["Complejidad", "Menos tiempo y menos material", "Más tiempo, más implantes y más puntos de falla"],
+];
+
+function ComparativaLCP() {
+  return (
+    <section className="gi-panel gi-cmp" aria-label="Comparación entre LCP monobanda y doble banda">
+      <h2 className="gi-card-title" style={{ fontSize: "1.2rem" }}>Monobanda y doble banda, de un vistazo</h2>
+      <div className="gi-cmp-row gi-cmp-head"><span></span><span>Monobanda</span><span>Doble banda</span></div>
+      {CMP_LCP.map((r) => (
+        <div key={r[0]} className="gi-cmp-row"><b>{r[0]}</b><span>{r[1]}</span><span>{r[2]}</span></div>
+      ))}
+      <p className="gi-note" style={{ marginTop: 14 }}>Datos de cadáver: Orthop J Sports Med 2026 (injertos porcinos, rodillas embalsamadas). Técnica anatómica de doble banda: J Bone Joint Surg Essent Surg Tech 2017 y 2012. Ángulos de fijación: Arthrosc Tech 2016. Un estudio biomecánico en cadáver recomienda fijar la AL a 90°.</p>
+    </section>
+  );
+}
+
 const PLATES = {
   btb: PlateBTB,
   hamstring: PlateHamstring,
@@ -1224,6 +1531,8 @@ const PLATES = {
   lemaire: PlateKneeLemaire,
   medial: PlateKneeMedial,
   tenodesis: PlateTenodesisLCP,
+  lcpsb: PlateLCPSB,
+  lcpdb: PlateLCPDB,
 };
 
 const PLATE_FOR = {
@@ -1239,6 +1548,8 @@ const PLATE_FOR = {
   "larson-mod": "lateral",
   "lemaire-mod": "lemaire",
   "lcp-no-anat": "tenodesis",
+  "lcp-sb": "lcpsb",
+  "lcp-db": "lcpdb",
 };
 
 function GraftPlate({ id }) {
@@ -1408,10 +1719,27 @@ function StapleArt() {
   );
 }
 
+function DoubleButtonArt() {
+  return (
+    <g>
+      <rect x="38" y="40" width="44" height="42" rx="9" fill={C.tendon} stroke={C.tendonShade} strokeWidth="1.4" />
+      {[48, 56, 64, 72].map((y) => <line key={y} x1="40" x2="80" y1={y} y2={y} stroke={C.tendonShade} strokeWidth=".9" opacity=".7" />)}
+      <path d="M46 24 L46 44 M74 24 L74 44 M46 80 L46 100 M74 80 L74 100" fill="none" stroke="#2F6DB5" strokeWidth="3.2" strokeLinecap="round" />
+      <rect x="26" y="10" width="68" height="15" rx="7.5" fill="url(#gi-metalV)" stroke="#6b7d82" strokeWidth=".8" />
+      <ellipse cx="46" cy="17.5" rx="5" ry="3.6" fill="#26343a" stroke="#eef4f4" strokeWidth="1" />
+      <ellipse cx="74" cy="17.5" rx="5" ry="3.6" fill="#26343a" stroke="#eef4f4" strokeWidth="1" />
+      <rect x="26" y="98" width="68" height="15" rx="7.5" fill="url(#gi-metalV)" stroke="#6b7d82" strokeWidth=".8" />
+      <ellipse cx="46" cy="105.5" rx="5" ry="3.6" fill="#26343a" stroke="#eef4f4" strokeWidth="1" />
+      <ellipse cx="74" cy="105.5" rx="5" ry="3.6" fill="#26343a" stroke="#eef4f4" strokeWidth="1" />
+    </g>
+  );
+}
+
 function ImplantIcon({ nombre }) {
   const n = nombre.toLowerCase();
   let art;
-  if (n.includes("híbrido")) {
+  if (n.includes("doble botón")) art = <DoubleButtonArt />;
+  else if (n.includes("híbrido")) {
     art = (
       <>
         <g transform="translate(-4 -6) scale(.74)"><ButtonArt /></g>
@@ -1937,16 +2265,20 @@ function LigamentoFilter({ selected, setSelected }) {
 }
 
 function Tecnicas({ ligInicial = "todos" }) {
-  const [open, setOpen] = useState("hth");
+  const [open, setOpen] = useState(ligInicial === "lcp" ? "lcp-sb" : "hth");
   const [vista, setVista] = useState({});
   const [ligamento, setLigamento] = useState(ligInicial);
-  const filtered = useMemo(() => (ligamento === "todos" ? GRAFTS : GRAFTS.filter((g) => g.ligamentos.includes(ligamento))), [ligamento]);
+  const filtered = useMemo(() => {
+    const l = ligamento === "todos" ? GRAFTS : GRAFTS.filter((g) => g.ligamentos.includes(ligamento));
+    return ligamento === "lcp" ? [...l].sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0)) : l;
+  }, [ligamento]);
 
   return (
     <div>
       <h1 className="gi-h2" style={{ fontSize: "clamp(1.8rem,4vw,2.5rem)" }}>Técnicas de armado de injerto</h1>
       <p className="gi-sub">Pasos de preparación en mesa y diámetro objetivo, por tipo de injerto y ligamento. Tocá una técnica para ver el detalle.</p>
       <LigamentoFilter selected={ligamento} setSelected={setLigamento} />
+      {ligamento === "lcp" && <ComparativaLCP />}
       <div className="gi-grid">
         {filtered.map((g) => {
           const isOpen = open === g.id;
@@ -1995,6 +2327,7 @@ function Tecnicas({ ligInicial = "todos" }) {
                   <ol className="gi-steps">
                     {g.pasos.map((p, i) => <li key={i}><span>{p}</span></li>)}
                   </ol>
+                  {g.variantes && <Variantes g={g} />}
                   <button className="gi-btn gi-btn-ghost" style={{ marginTop: 16, padding: "8px 14px" }} onClick={() => setOpen(null)}>
                     <Minus size={16} /> Cerrar
                   </button>
