@@ -37,12 +37,14 @@ const CSS = `
 .gi-header-in { max-width: 1120px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .gi-brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: ${C.ink}; }
 .gi-brand-name { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+.gi-brand-ortho { color: ${C.green}; font-weight: 700; }
+.gi-brand-tag { font-size: 0.8rem; font-weight: 600; color: ${C.inkSoft}; padding-left: 10px; border-left: 1px solid ${C.line}; }
 .gi-nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
 .gi-nav::-webkit-scrollbar { display: none; }
 .gi-nav button { background: none; border: 0; padding: 8px 14px; border-radius: 999px; font-size: 0.93rem; font-weight: 500; color: ${C.inkSoft}; white-space: nowrap; }
 .gi-nav button:hover { background: ${C.drape}; color: ${C.ink}; }
 .gi-nav button[aria-current="page"] { background: ${C.green}; color: #fff; font-weight: 600; }
-@media (max-width: 640px) { .gi-nav { margin-left: 0; width: 100%; justify-content: space-between; } .gi-nav button { padding: 8px 9px; font-size: 0.86rem; } .gi-header-in { gap: 6px; } }
+@media (max-width: 640px) { .gi-brand-tag { display: none; } .gi-nav { margin-left: 0; width: 100%; justify-content: space-between; } .gi-nav button { padding: 8px 9px; font-size: 0.86rem; } .gi-header-in { gap: 6px; } }
 
 .gi-main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
 
@@ -2044,16 +2046,8 @@ function GraftArt({ kind, tip, th, shadow }) {
   );
 }
 
-function BrandMark({ size = 30 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill={C.green} />
-      <path d="M5 16 H27" stroke="#fff" strokeWidth="1.8" strokeDasharray="4 3" strokeLinecap="round" />
-      {[9, 15, 21].map((x) => (
-        <path key={x} d={`M${x} 10 L${x + 4} 22`} stroke={C.tendon} strokeWidth="2.2" strokeLinecap="round" />
-      ))}
-    </svg>
-  );
+function BrandMark({ size = 34 }) {
+  return <img src="/icon-192.png" width={size} height={size} alt="" aria-hidden="true" style={{ display: "block", borderRadius: Math.round(size * 0.22) }} />;
 }
 
 /* ───────── Fotos propias (las imágenes viven en /public/img del repositorio) ───────── */
@@ -2137,7 +2131,8 @@ function Header({ view, setView }) {
       <div className="gi-header-in">
         <button className="gi-brand" onClick={() => setView("inicio")} aria-label="Ir al inicio">
           <BrandMark />
-          <span className="gi-brand-name">Guía de Injertos</span>
+          <span className="gi-brand-name">Graftia <span className="gi-brand-ortho">Ortho</span></span>
+          <span className="gi-brand-tag">guía de injertos</span>
         </button>
         <nav className="gi-nav" aria-label="Secciones">
           {VIEWS.map((v) => (
@@ -2654,7 +2649,7 @@ export default function App() {
         <div className="gi-footer-in">
           <div>
             <div className="gi-footer-logo"><img src="/01%20jose%20cubilla%20IQ%20-%20elegido_Mesa%20de%20trabajo%202.png" alt="José Cubilla, instrumentador quirúrgico" width="129" height="34" /></div>
-            <p>Guía de Injertos es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
+            <p>Graftia Ortho es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
           </div>
           <nav aria-label="Secciones del sitio">
             <h4>Secciones</h4>
