@@ -2090,7 +2090,6 @@ const FOTOS = {
   alo: [
     { src: "/img/public/img/aquiles-banco.webp", cap: "Aloinjerto de tendón de Aquiles tal como llega del banco: el taco de calcáneo es pequeño y el tendón se abre en abanico, mucho más ancho que el hueso. Regla de referencia." },
     { src: "/img/public/img/aquiles-abierto.webp", cap: "Aquiles abierto, con el taco óseo arriba, junto a una tira angosta de tendón. A la derecha, el instrumental de la mesa." },
-    { src: "/img/public/img/aquiles-tabla.webp", cap: "Tira de aloinjerto sobre la tabla de armado, con la regla milimetrada, el calibrador de diámetros, la pinza, el marcador y el bisturí." },
   ],
   hth: [
     { src: "/img/public/img/hth.webp", cap: "Injerto hueso-tendón-hueso con ambos tacos óseos perforados y suturas pasadas." },
