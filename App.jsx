@@ -253,6 +253,13 @@ const CSS = `
 .gi-lock-slim { margin: 0 0 16px; padding: 12px 14px; }
 .gi-lock-slim .gi-lock-form { margin-top: 10px; }
 .gi-chip-lock { background: ${C.green}; color: #fff !important; display: inline-flex; align-items: center; gap: 5px; }
+.gi-suscribir { margin-top: 16px; padding-top: 14px; border-top: 1px solid ${C.line}; }
+.gi-lock-ok { margin: 10px 0 0; color: #1B6B3A; font-size: 0.9rem; font-weight: 600; }
+.gi-linkbtn { background: none; border: 0; padding: 0; color: ${C.green}; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.gi-linkbtn:disabled { opacity: .6; cursor: default; }
+.gi-aviso { background: #E8F3EC; border-bottom: 1px solid #B9D8C4; color: #0B2239; }
+.gi-aviso-in { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; font-size: 0.95rem; }
+.gi-aviso button { background: none; border: 0; font-size: 1.2rem; line-height: 1; cursor: pointer; color: inherit; padding: 0 4px; }
 .gi-footer-acc { margin-top: 8px; font-size: 0.85rem; }
 .gi-footer-acc button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
 `;
@@ -264,6 +271,8 @@ const CSS = `
    CODIGOS: solo guarda la huella (SHA-256) de cada código y su fecha de vencimiento. */
 const PAYWALL_ACTIVO = true;
 const PAGO_URL = "https://mpago.la/1LLyQ4f";
+const AUTO_COBRO = true; // true: suscripción con envío automático del código (usa /api). false: link de pago manual.
+const LLAVE_SRV = "gi_acceso_srv";
 const GRATIS = ["hth", "isq"];
 const LLAVE_ACCESO = "gi_acceso";
 const CODIGOS = [
@@ -312,22 +321,109 @@ function codigoVigente(h) {
 const AccesoCtx = createContext({ premium: true, vencido: false, desbloquear: async () => true, salir: () => {} });
 const useAcceso = () => useContext(AccesoCtx);
 
+async function consultarServidor(codigo) {
+  const r = await fetch("/api/validar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ codigo }) });
+  const d = await r.json();
+  return d && d.ok === true ? true : d && d.ok === false ? false : null;
+}
+
 function ProveedorAcceso({ children }) {
   const [h, setH] = useState(() => { try { return localStorage.getItem(LLAVE_ACCESO) || ""; } catch (e) { return ""; } });
+  const [srv, setSrv] = useState(() => { try { return localStorage.getItem(LLAVE_SRV) || ""; } catch (e) { return ""; } });
+  const [srvVencido, setSrvVencido] = useState(false);
   const vigente = !!h && codigoVigente(h);
-  const premium = !PAYWALL_ACTIVO || vigente;
-  const vencido = PAYWALL_ACTIVO && !!h && !vigente;
+  const premium = !PAYWALL_ACTIVO || vigente || !!srv;
+  const vencido = PAYWALL_ACTIVO && ((!!h && !vigente) || srvVencido);
+
+  // Si el código viene del servidor, se vuelve a consultar al abrir la web: así una cancelación se refleja.
+  useEffect(() => {
+    if (!PAYWALL_ACTIVO || !srv) return;
+    let vivo = true;
+    consultarServidor(srv).then((ok) => {
+      if (vivo && ok === false) {
+        try { localStorage.removeItem(LLAVE_SRV); } catch (e) {}
+        setSrv(""); setSrvVencido(true);
+      }
+    }).catch(() => {});
+    return () => { vivo = false; };
+  }, []);
+
   const desbloquear = async (txt) => {
+    const norm = normalizarCodigo(txt);
     try {
-      const nh = await huella("graftia|" + normalizarCodigo(txt));
-      if (!codigoVigente(nh)) return false;
-      try { localStorage.setItem(LLAVE_ACCESO, nh); } catch (e) {}
-      setH(nh);
-      return true;
-    } catch (e) { return false; }
+      const nh = await huella("graftia|" + norm);
+      if (codigoVigente(nh)) {
+        try { localStorage.setItem(LLAVE_ACCESO, nh); } catch (e) {}
+        setH(nh);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      if (await consultarServidor(norm)) {
+        try { localStorage.setItem(LLAVE_SRV, norm); } catch (e) {}
+        setSrv(norm); setSrvVencido(false);
+        return true;
+      }
+    } catch (e) {}
+    return false;
   };
-  const salir = () => { try { localStorage.removeItem(LLAVE_ACCESO); } catch (e) {} setH(""); };
+  const salir = () => {
+    try { localStorage.removeItem(LLAVE_ACCESO); localStorage.removeItem(LLAVE_SRV); } catch (e) {}
+    setH(""); setSrv(""); setSrvVencido(false);
+  };
   return <AccesoCtx.Provider value={{ premium, vencido, desbloquear, salir }}>{children}</AccesoCtx.Provider>;
+}
+
+function Suscribir() {
+  const id = useId();
+  const [mail, setMail] = useState("");
+  const [msg, setMsg] = useState("");
+  const [ok, setOk] = useState(false);
+  const [ocupado, setOcupado] = useState(false);
+  const emailOk = (m) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
+  const post = async (ruta, email) => {
+    const r = await fetch("/api/" + ruta, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email }) });
+    return { status: r.status, datos: await r.json().catch(() => ({})) };
+  };
+  const ir = async (e) => {
+    e.preventDefault();
+    const m = mail.trim().toLowerCase();
+    setMsg(""); setOk(false);
+    if (!emailOk(m)) { setMsg("Escribí un email válido."); return; }
+    setOcupado(true);
+    try {
+      const { status, datos } = await post("suscribir", m);
+      if (status === 200 && datos.url) { window.location.href = datos.url; return; }
+      if (status === 409) setMsg("Ese email ya tiene acceso. Usá “Ya me suscribí” para que te reenviemos el código.");
+      else setMsg("No pudimos iniciar el pago. Probá de nuevo en unos minutos.");
+    } catch (err) { setMsg("No hay conexión. Probá de nuevo."); }
+    setOcupado(false);
+  };
+  const reenviar = async () => {
+    const m = mail.trim().toLowerCase();
+    setMsg(""); setOk(false);
+    if (!emailOk(m)) { setMsg("Escribí el email con el que te suscribiste."); return; }
+    setOcupado(true);
+    try {
+      const { status } = await post("reenviar", m);
+      if (status === 200) { setOk(true); setMsg("Si ese email tiene una suscripción activa, te reenviamos el código. Revisá también la carpeta de spam."); }
+      else setMsg("No pudimos reenviarlo. Probá de nuevo en unos minutos.");
+    } catch (err) { setMsg("No hay conexión. Probá de nuevo."); }
+    setOcupado(false);
+  };
+  return (
+    <div className="gi-suscribir">
+      <h4 className="gi-lock-title">¿Todavía no tenés código?</h4>
+      <p className="gi-lock-text">Suscribite y lo recibís por email apenas se confirma el pago. En Mercado Pago, usá el mismo email que escribas acá.</p>
+      <form className="gi-lock-form" onSubmit={ir}>
+        <label htmlFor={id} className="gi-lock-label">Tu email</label>
+        <input id={id} type="email" inputMode="email" className="gi-lock-input" style={{ textTransform: "none", letterSpacing: 0 }} value={mail} onChange={(e) => setMail(e.target.value)} autoComplete="email" placeholder="tu@email.com" />
+        <button className="gi-btn gi-btn-primary" type="submit" disabled={ocupado}>{ocupado ? "Un momento…" : "Suscribirme"}</button>
+      </form>
+      {msg && <p role={ok ? "status" : "alert"} className={ok ? "gi-lock-ok" : "gi-lock-err"}>{msg}</p>}
+      <p className="gi-lock-note">¿Ya te suscribiste y no te llegó? <button type="button" className="gi-linkbtn" onClick={reenviar} disabled={ocupado}>Reenviar mi código</button></p>
+    </div>
+  );
 }
 
 function PanelAcceso({ titulo = "Esta ficha es parte del acceso completo", detalle, compacto = false }) {
@@ -360,10 +456,14 @@ function PanelAcceso({ titulo = "Esta ficha es parte del acceso completo", detal
       </form>
       {err && <p role="alert" className="gi-lock-err">{err}</p>}
       {!err && vencido && <p className="gi-lock-err">Tu código anterior venció. Ingresá uno nuevo.</p>}
-      {PAGO_URL
-        ? <><a className="gi-btn gi-btn-ghost" style={{ marginTop: 10 }} href={PAGO_URL} target="_blank" rel="noopener noreferrer">Conseguir acceso <ExternalLink size={15} aria-hidden="true" /></a>
-            <p className="gi-lock-note">Después de suscribirte, te enviamos tu código al email con el que pagaste.</p></>
-        : <p className="gi-lock-note">¿Todavía no tenés código? Pedilo por mensaje directo.</p>}
+      {AUTO_COBRO
+        ? (compacto
+            ? <p className="gi-lock-note">¿Todavía no tenés código? Abrí una ficha con candado y suscribite.</p>
+            : <Suscribir />)
+        : (PAGO_URL
+            ? <><a className="gi-btn gi-btn-ghost" style={{ marginTop: 10 }} href={PAGO_URL} target="_blank" rel="noopener noreferrer">Conseguir acceso <ExternalLink size={15} aria-hidden="true" /></a>
+                <p className="gi-lock-note">Después de suscribirte, te enviamos tu código al email con el que pagaste.</p></>
+            : <p className="gi-lock-note">¿Todavía no tenés código? Pedilo por mensaje directo.</p>)}
     </div>
   );
 }
@@ -2766,6 +2866,8 @@ function PieAcceso() {
 export default function App() {
   const [view, setView] = useState("inicio");
   const [lig, setLig] = useState("todos");
+  const [aviso, setAviso] = useState(() => { try { return new URLSearchParams(window.location.search).get("pago") === "ok"; } catch (e) { return false; } });
+  useEffect(() => { if (aviso) { try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {} } }, []);
   const nav = (v) => { if (v === "tecnicas") setLig("todos"); setView(v); };
   const goTec = (id) => { setLig(id); setView("tecnicas"); };
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
@@ -2786,6 +2888,14 @@ export default function App() {
       <style>{CSS}</style>
       <div className="gi-util"><div className="gi-util-in"><span>Referencia técnica en español para instrumentación quirúrgica</span><span>Cada paper se revisa antes de publicarse</span></div></div>
       <Header view={view} setView={nav} />
+      {aviso && (
+        <div className="gi-aviso" role="status">
+          <div className="gi-aviso-in">
+            <span><b>¡Gracias por suscribirte!</b> Te enviamos tu código de acceso al email que usaste. Puede tardar unos minutos; revisá también la carpeta de spam. Después abrí cualquier ficha con candado y escribilo.</span>
+            <button onClick={() => setAviso(false)} aria-label="Cerrar aviso">×</button>
+          </div>
+        </div>
+      )}
       <main className="gi-main">{renderView()}</main>
       <footer className="gi-footer">
         <div className="gi-footer-in">
