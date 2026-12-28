@@ -1166,6 +1166,15 @@ const PAPERS = [
     resumen: "En 24 rodillas de cadáver, seccionar el LCP aumentó la traslación posterior y la rotación externa, y más aún con lesión asociada de la esquina posterolateral. La reconstrucción monobanda o doble banda sola dejó rotación residual en la lesión combinada. Al sumar la tenodesis posterolateral, la rotación externa y la traslación posterior quedaron sin diferencia con la rodilla intacta. Es un modelo de cadáver con injertos porcinos y faltan estudios clínicos.",
     url: "https://doi.org/10.1177/23259671261442599",
   },
+    {
+    titulo: "Selección de autoinjerto para reconstrucción anatómica de ligamentos laterales del tobillo en inestabilidad crónica: revisión sistemática",
+    revista: "Foot & ankle specialist",
+    fecha: "2027 Jan",
+    tags: ["inestabilidad de tobillo", "autoinjerto", "reconstrucción ligamentaria", "tendones peroneos"],
+    nuevo: true,
+    resumen: "Los tendones peroneos demostraron resultados superiores en medidas de resultado reportadas por pacientes y evaluaciones radiográficas con las tasas de complicaciones más bajas, aunque sin significancia estadística. Los autoinjertos con sitios de cosecha distal, como gracilis u oseo-tendón rotuliano-oseo, presentan mayor riesgo de lesiones relacionadas con la cosecha y lesiones nerviosas comparado con otros autoinjertos.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40598977/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
