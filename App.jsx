@@ -1247,6 +1247,15 @@ const PAPERS = [
     resumen: "En jugadores de rugby, la reconstrucción del ligamento cruzado anterior combinada con un procedimiento extraarticular lateral (reconstrucción del ligamento anterolateral o tenodesis de Lemaire modificada) se asoció con menores tasas de ruptura del injerto (4,7% vs. 15,9% a 8 años) y reintervención (6,4% vs. 11,9%) comparado con reconstrucción aislada. Este beneficio persistió en análisis restringidos a la era quirúrgica contemporánea y a injertos de isquiotibiales.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43216149/",
   },
+    {
+    titulo: "Meniscectomía medial se asocia con estrategia de aterrizaje diferenciada comparada con reparación meniscal medial o ausencia de procedimiento meniscal después de reconstrucción de ligamento cruzado anterior",
+    revista: "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+    fecha: "2026 Dec 19",
+    tags: ["LCA", "meniscectomía medial", "biomecánica de aterrizaje", "reconstrucción ligamentaria"],
+    nuevo: true,
+    resumen: "A los 6 meses post-reconstrucción de LCA con ALL, la meniscectomía medial genera mayor contribución relativa de rodilla durante el aterrizaje en salto comparada con reparación o sin procedimiento meniscal, sin diferencias significativas entre estos últimos dos grupos. Este patrón biomecánico diferenciado podría tener implicancias en la rehabilitación y evaluación de retorno al deporte, aunque requiere confirmación de su relevancia clínica.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43216142/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
