@@ -1202,6 +1202,15 @@ const PAPERS = [
     resumen: "La reconstrucción simultánea de LCA y LCM con autoinjerto de tendón cuadricipital e isquiotibial produjo mejora significativa en la estabilidad anterolateral, medial y anteromedial rotacional, con ausencia de rupturas de injerto y resultados funcionales favorables a los 42 meses de seguimiento medio.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43240441/",
   },
+    {
+    titulo: "Fracturas de Segond como predictor de inestabilidad rotacional residual después de reconstrucción del ligamento cruzado anterior: consideraciones para procedimientos extra-articulares laterales",
+    revista: "Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association",
+    fecha: "2026 Dec 17",
+    tags: ["ligamento cruzado anterior", "fractura de Segond", "inestabilidad rotacional", "procedimientos extra-articulares"],
+    nuevo: true,
+    resumen: "Las fracturas de Segond constituyen un indicador radiográfico directo de trauma extra-articular y pueden predecir inestabilidad rotacional residual persistente a pesar de una reconstrucción del LCA bien ejecutada. Este hallazgo sugiere la necesidad de considerar procedimientos de estabilización extra-articular lateral, como reconstrucción del ligamento anterolateral o tendodesis extra-articular lateral, en el momento de la reconstrucción primaria del LCA.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43202394/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
