@@ -1184,6 +1184,15 @@ const PAPERS = [
     resumen: "Las lesiones de rampa son roturas longitudinales del cuerno posterointerno del menisco medial frecuentemente asociadas a lesiones del LCA, siendo diagnosticadas más precisamente mediante exploración artroscópica sistemática del compartimento posteromedial; las lesiones inestables ≥15 mm requieren reparación, aunque no existe una técnica superior demostrada.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43219253/",
   },
+    {
+    titulo: "Incremento en el uso de procedimientos extra-articulares laterales en reconstrucción primaria de ligamento cruzado anterior en pacientes pediátricos y adolescentes se asocia con reducción de revisiones quirúrgicas a 5 años",
+    revista: "Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association",
+    fecha: "2026 Dec 23",
+    tags: ["LCA", "procedimientos extra-articulares", "pediátricos", "revisión quirúrgica"],
+    nuevo: true,
+    resumen: "El uso de procedimientos extra-articulares laterales como aumentación en reconstrucción de LCA primario en pacientes pediátricos aumentó significativamente (de <0,5% en 2016 a 6,9% en 2023) y se asoció con menor tasa de revisión de injerto a 5 años, aunque con mayor riesgo de reoperación por rigidez de rodilla.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43234749/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
