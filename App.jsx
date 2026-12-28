@@ -1229,6 +1229,15 @@ const PAPERS = [
     resumen: "Las rodillas con lesión de ligamento cruzado anterior (LCA) asociadas a lesiones de rampa meniscal inestable muestran mayor laxitud anterior preoperatoria en comparación con rodillas sin lesión meniscal; sin embargo, después de la reconstrucción del LCA con reparación concomitante de la rampa, la estabilidad anterior postoperatoria es comparable entre ambos grupos.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43208701/",
   },
+    {
+    titulo: "Buenos resultados a medio plazo de la reconstrucción del ligamento cruzado anterior combinada con artroplastia unicompartimental de rodilla",
+    revista: "Journal of experimental orthopaedics",
+    fecha: "2026 Oct",
+    tags: ["LCA", "artroplastia unicompartimental", "rodilla", "isquiotibiales"],
+    nuevo: true,
+    resumen: "La combinación de reconstrucción del LCA con artroplastia unicompartimental de rodilla mediante autoinjerto de isquiotibiales mostró supervivencia del implante del 82% a 12 años con mejora significativa en escalas funcionales y satisfacción del paciente, constituyendo una opción válida en pacientes seleccionados adecuadamente.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43208709/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
