@@ -1259,6 +1259,25 @@ const PAPERS = [
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
+/* Orden de los papers: por fecha de publicación, los más recientes primero.
+   Lee año, mes y día del campo "fecha" (acepta "2026 Dec 19", "Nov 2025", "Ene 2025", "2025"...).
+   Si dos papers tienen la misma fecha, va primero el que se aprobó más tarde. */
+const MESES_FECHA = { ene: 1, jan: 1, feb: 2, mar: 3, abr: 4, apr: 4, may: 5, jun: 6, jul: 7, ago: 8, aug: 8, sep: 9, set: 9, oct: 10, nov: 11, dic: 12, dec: 12 };
+function claveFecha(f) {
+  const s = String(f || "").toLowerCase();
+  const y = s.match(/\b(19|20)\d{2}\b/);
+  if (!y) return 0;
+  let m = 0;
+  for (const w of s.match(/[a-záéíóú]+/g) || []) {
+    if (MESES_FECHA[w.slice(0, 3)]) { m = MESES_FECHA[w.slice(0, 3)]; break; }
+  }
+  const d = s.replace(y[0], "").match(/\b([0-3]?\d)\b/);
+  return Number(y[0]) * 10000 + m * 100 + (d ? Math.min(Number(d[1]), 31) : 0);
+}
+const PAPERS_ORDENADOS = PAPERS.map((p, i) => ({ p, i }))
+  .sort((a, b) => claveFecha(b.p.fecha) - claveFecha(a.p.fecha) || b.i - a.i)
+  .map((x) => x.p);
+
 
 /* ───────── Ilustraciones: láminas técnicas planas (SVG propio, sin derechos de autor) ───────── */
 
@@ -2518,7 +2537,7 @@ function PaperCard({ p }) {
 }
 
 function Inicio({ setView, goTec }) {
-  const latest = useMemo(() => [...PAPERS].reverse().slice(0, 5), []);
+  const latest = useMemo(() => PAPERS_ORDENADOS.slice(0, 5), []);
   const cats = [
     { id: "lca", label: "LCA", thumb: <PlateFootprint compact /> },
     { id: "lcp", label: "LCP", thumb: <PlateTenodesisLCP /> },
@@ -2920,7 +2939,7 @@ function Implantes() {
 
 function Papers() {
   const [filter, setFilter] = useState(null);
-  const ordered = useMemo(() => [...PAPERS].reverse(), []);
+  const ordered = useMemo(() => PAPERS_ORDENADOS, []);
   const topTags = useMemo(() => {
     const count = {};
     PAPERS.forEach((p) => p.tags.forEach((t) => { const k = t.toLowerCase(); count[k] = (count[k] || 0) + 1; }));
