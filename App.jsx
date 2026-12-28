@@ -1220,6 +1220,15 @@ const PAPERS = [
     resumen: "Un programa de investigación de dos décadas integró estudios cadavéricos, pruebas biomecánicas robóticas y métodos diagnósticos objetivos para desarrollar una reconstrucción doble fascículo anatómicamente fundamentada del ligamento cruzado posterior, logrando restauración de estabilidad comparable a la del ligamento cruzado anterior. Esta aproximación traslacional transformó el manejo de esta lesión desafiante mediante conocimiento cuantitativo de la anatomía, optimización de técnicas de fijación y protocolos de rehabilitación validados.",
     url: "https://pubmed.ncbi.nlm.nih.gov/42931031/",
   },
+    {
+    titulo: "Rodillas con lesión de LCA y lesiones de rampa meniscal medial inestables presentan mayor laxitud anterior preoperatoria que aquellas con meniscos íntegros, pero laxitud comparable después de la reconstrucción con reparación de rampa",
+    revista: "Journal of experimental orthopaedics",
+    fecha: "2026 Oct",
+    tags: ["LCA", "lesión de rampa meniscal", "laxitud anterior", "reconstrucción"],
+    nuevo: true,
+    resumen: "Las rodillas con lesión de ligamento cruzado anterior (LCA) asociadas a lesiones de rampa meniscal inestable muestran mayor laxitud anterior preoperatoria en comparación con rodillas sin lesión meniscal; sin embargo, después de la reconstrucción del LCA con reparación concomitante de la rampa, la estabilidad anterior postoperatoria es comparable entre ambos grupos.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43208701/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
