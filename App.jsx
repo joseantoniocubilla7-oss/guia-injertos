@@ -260,6 +260,16 @@ const CSS = `
 .gi-aviso { background: #E8F3EC; border-bottom: 1px solid #B9D8C4; color: #0B2239; }
 .gi-aviso-in { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; font-size: 0.95rem; }
 .gi-aviso button { background: none; border: 0; font-size: 1.2rem; line-height: 1; cursor: pointer; color: inherit; padding: 0 4px; }
+.gi-legal { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; font-size: 0.88rem; }
+.gi-legal a { color: #C9D8E8; }
+.gi-legal a:hover { color: #fff; }
+.gi-plan { margin-top: 18px; background: #fff; border: 1px solid #D5E1EC; border-radius: 16px; padding: 24px; max-width: 560px; box-shadow: 0 8px 24px rgba(0,49,92,.08); }
+.gi-plan h3 { margin: 0; font-family: 'Manrope', sans-serif; font-size: 1.15rem; }
+.gi-plan-precio { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.02em; margin: 8px 0 2px; color: #004884; }
+.gi-plan-precio span { font-size: 1rem; font-weight: 600; color: #4A6078; }
+.gi-plan ul { margin: 14px 0 0; padding-left: 20px; color: #0B2239; }
+.gi-plan li { margin: 5px 0; }
+.gi-plan-nota { margin: 14px 0 0; font-size: 0.88rem; color: #4A6078; }
 .gi-footer-acc { margin-top: 8px; font-size: 0.85rem; }
 .gi-footer-acc button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
 `;
@@ -2608,6 +2618,22 @@ function Inicio({ setView, goTec }) {
         <button className="gi-btn gi-btn-ghost" style={{ marginTop: 18 }} onClick={() => setView("papers")}>Ver todos los papers</button>
       </section>
 
+      <section className="gi-section" id="planes">
+        <h2 className="gi-h2">Planes y precios</h2>
+        <p className="gi-sub">Acceso completo a todas las fichas de armado de injertos, con una suscripción mensual.</p>
+        <div className="gi-plan">
+          <h3>Acceso completo</h3>
+          <div className="gi-plan-precio">USD 2,99 <span>por mes</span></div>
+          <ul>
+            <li>Todas las fichas: pasos de armado, fotos, variantes de fijación, comparativas y capítulos.</li>
+            <li>Se renueva cada mes. Cancelás cuando quieras y conservás el acceso hasta el final del período pagado.</li>
+            <li>Reembolso total en los primeros 10 días.</li>
+            <li>La calculadora, el comparador, los papers y las técnicas de hueso-tendón-hueso e isquiotibiales siguen abiertos.</li>
+          </ul>
+          <p className="gi-plan-nota">Podés pagar en pesos con Mercado Pago (el monto sigue al dólar oficial y lo ves antes de confirmar) o en dólares con tarjeta. Los impuestos que correspondan se muestran antes de pagar.</p>
+        </div>
+      </section>
+
     </div>
   );
 }
@@ -3012,6 +3038,12 @@ export default function App() {
             <div className="gi-footer-logo"><img src="/01%20jose%20cubilla%20IQ%20-%20elegido_Mesa%20de%20trabajo%202.png" alt="José Cubilla, instrumentador quirúrgico" width="129" height="34" /></div>
             <p>Graftia Ortho es un proyecto independiente de José Cubilla, instrumentador quirúrgico. Contenido basado en la literatura.</p>
             <PieAcceso />
+            <div className="gi-legal">
+              <a href="/terminos">Términos de servicio</a>
+              <a href="/privacidad">Política de privacidad</a>
+              <a href="/reembolsos">Política de reembolsos</a>
+              <a href="mailto:contacto@guiadeinjertos.com">contacto@guiadeinjertos.com</a>
+            </div>
           </div>
           <nav aria-label="Secciones del sitio">
             <h4>Secciones</h4>
