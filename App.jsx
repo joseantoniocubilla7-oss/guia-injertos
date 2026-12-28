@@ -1211,6 +1211,15 @@ const PAPERS = [
     resumen: "Las fracturas de Segond constituyen un indicador radiográfico directo de trauma extra-articular y pueden predecir inestabilidad rotacional residual persistente a pesar de una reconstrucción del LCA bien ejecutada. Este hallazgo sugiere la necesidad de considerar procedimientos de estabilización extra-articular lateral, como reconstrucción del ligamento anterolateral o tendodesis extra-articular lateral, en el momento de la reconstrucción primaria del LCA.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43202394/",
   },
+    {
+    titulo: "Enfoque traslacional en el tratamiento de lesiones del ligamento cruzado posterior: desde estudios anatómicos y biomecánicos fundamentales hasta resultados quirúrgicos validados",
+    revista: "The Journal of the American Academy of Orthopaedic Surgeons",
+    fecha: "2026 Dec 15",
+    tags: ["ligamento cruzado posterior", "reconstrucción doble fascículo", "biomecánica", "estabilidad articular"],
+    nuevo: true,
+    resumen: "Un programa de investigación de dos décadas integró estudios cadavéricos, pruebas biomecánicas robóticas y métodos diagnósticos objetivos para desarrollar una reconstrucción doble fascículo anatómicamente fundamentada del ligamento cruzado posterior, logrando restauración de estabilidad comparable a la del ligamento cruzado anterior. Esta aproximación traslacional transformó el manejo de esta lesión desafiante mediante conocimiento cuantitativo de la anatomía, optimización de técnicas de fijación y protocolos de rehabilitación validados.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42931031/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
