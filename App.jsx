@@ -1238,6 +1238,15 @@ const PAPERS = [
     resumen: "La combinación de reconstrucción del LCA con artroplastia unicompartimental de rodilla mediante autoinjerto de isquiotibiales mostró supervivencia del implante del 82% a 12 años con mejora significativa en escalas funcionales y satisfacción del paciente, constituyendo una opción válida en pacientes seleccionados adecuadamente.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43208709/",
   },
+    {
+    titulo: "El aumento extraarticular lateral se asocia con menor tasa de ruptura del injerto tras reconstrucción primaria del LCA en jugadores de rugby: Estudio de cohorte retrospectivo de 742 rodillas",
+    revista: "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+    fecha: "2026 Dec 19",
+    tags: ["LCA", "aumento extraarticular", "rugby", "ruptura del injerto"],
+    nuevo: true,
+    resumen: "En jugadores de rugby, la reconstrucción del ligamento cruzado anterior combinada con un procedimiento extraarticular lateral (reconstrucción del ligamento anterolateral o tenodesis de Lemaire modificada) se asoció con menores tasas de ruptura del injerto (4,7% vs. 15,9% a 8 años) y reintervención (6,4% vs. 11,9%) comparado con reconstrucción aislada. Este beneficio persistió en análisis restringidos a la era quirúrgica contemporánea y a injertos de isquiotibiales.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43216149/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
