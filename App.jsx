@@ -1175,6 +1175,15 @@ const PAPERS = [
     resumen: "Los tendones peroneos demostraron resultados superiores en medidas de resultado reportadas por pacientes y evaluaciones radiográficas con las tasas de complicaciones más bajas, aunque sin significancia estadística. Los autoinjertos con sitios de cosecha distal, como gracilis u oseo-tendón rotuliano-oseo, presentan mayor riesgo de lesiones relacionadas con la cosecha y lesiones nerviosas comparado con otros autoinjertos.",
     url: "https://pubmed.ncbi.nlm.nih.gov/40598977/",
   },
+    {
+    titulo: "Consenso formal EU-Asiático 2026 sobre el manejo de lesiones de rampa y roturas radiales del menisco: iniciativa ESSKA-APKASS. Parte I. Lesiones de rampa",
+    revista: "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+    fecha: "2026 Dec 21",
+    tags: ["lesiones de rampa", "menisco medial", "LCA", "artroscopia"],
+    nuevo: true,
+    resumen: "Las lesiones de rampa son roturas longitudinales del cuerno posterointerno del menisco medial frecuentemente asociadas a lesiones del LCA, siendo diagnosticadas más precisamente mediante exploración artroscópica sistemática del compartimento posteromedial; las lesiones inestables ≥15 mm requieren reparación, aunque no existe una técnica superior demostrada.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43219253/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
