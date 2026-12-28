@@ -1193,6 +1193,15 @@ const PAPERS = [
     resumen: "El uso de procedimientos extra-articulares laterales como aumentación en reconstrucción de LCA primario en pacientes pediátricos aumentó significativamente (de <0,5% en 2016 a 6,9% en 2023) y se asoció con menor tasa de revisión de injerto a 5 años, aunque con mayor riesgo de reoperación por rigidez de rodilla.",
     url: "https://pubmed.ncbi.nlm.nih.gov/43234749/",
   },
+    {
+    titulo: "Resultados clínicos de la reconstrucción combinada del ligamento cruzado anterior y colateral medial mediante autoinjertos de tendón cuadricipital e isquiotibial: Serie de casos retrospectiva con seguimiento mínimo de 2 años",
+    revista: "The Knee",
+    fecha: "2026 Dec 24",
+    tags: ["LCA", "LCM", "autoinjertos", "estabilidad articular"],
+    nuevo: true,
+    resumen: "La reconstrucción simultánea de LCA y LCM con autoinjerto de tendón cuadricipital e isquiotibial produjo mejora significativa en la estabilidad anterolateral, medial y anteromedial rotacional, con ausencia de rupturas de injerto y resultados funcionales favorables a los 42 meses de seguimiento medio.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43240441/",
+  },
   // AGENTE: agregar nuevos papers arriba de esta línea
 ];
 
